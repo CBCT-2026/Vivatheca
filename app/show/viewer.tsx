@@ -81,8 +81,8 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
   const reset = () => {
     const el = viewer.current;
     if (!el) return;
-    el.cameraOrbit = spec.orbit ?? '0deg 75deg auto';
-    el.cameraTarget = spec.target ?? 'auto auto auto';
+    el.cameraOrbit = view.orbit ?? spec.orbit ?? '0deg 75deg auto';
+    el.cameraTarget = view.target ?? spec.target ?? 'auto auto auto';
   };
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -96,8 +96,8 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     alt: `${title}: ${plain(labelOf(view))}`,
     'camera-controls': true,
     'touch-action': 'none',
-    'camera-orbit': spec.orbit ?? '0deg 75deg auto',
-    'camera-target': spec.target,
+    'camera-orbit': view.orbit ?? spec.orbit ?? '0deg 75deg auto',
+    'camera-target': view.target ?? spec.target,
     'shadow-intensity': '0.7',
     'environment-image': 'neutral',
     'interaction-prompt': 'none',

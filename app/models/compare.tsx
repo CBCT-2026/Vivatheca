@@ -6,19 +6,20 @@ import { plain, Ruby } from '../i18n/ruby';
 import { PartsPanel, type ModelViewerElement as PartsViewer } from '../model-parts';
 import { AfterHydration } from '../script-mount';
 
-type Side = { glb: string; alt: string };
+type Side = { glb: string; alt: string; orbit?: string; target?: string; fov?: string };
 type Mode = 'both' | 'impacted' | 'normal';
 
 type ModelViewerElement = PartsViewer;
 
 // Parts that can be hidden on both models at once. Each button drives the material names the two GLBs use for it:
-// the normal model has bone, nerve red, wisdom tooth, teeth; the impacted model (2026-11) has mandible,
-// mandible_cut_faces, nerve, artery, vein, enamel and root (all three teeth share enamel and root).
-const partNames = ['bone', 'nerve red', 'artery', 'vein', 'wisdom tooth', 'teeth'];
+// the normal model has bone, nerve red, wisdom tooth, teeth; the impacted half-head model (v2.0) has ghost_head,
+// gum, skull, mandible, mandible_cut_faces, nerve, artery, vein, wisdom tooth, wisdom root, enamel, root and upper_teeth.
+const partNames = ['ghost_head', 'gum', 'skull', 'bone', 'nerve red', 'artery', 'vein', 'wisdom tooth', 'teeth'];
 const partGroups: Record<string, string[]> = {
   bone: ['bone', 'mandible', 'mandible_cut_faces'],
   'nerve red': ['nerve red', 'nerve'],
-  teeth: ['teeth', 'enamel', 'root'],
+  'wisdom tooth': ['wisdom tooth', 'wisdom root'],
+  teeth: ['teeth', 'enamel', 'root', 'upper_teeth'],
 };
 
 export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Side }) {
@@ -80,8 +81,9 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
     alt: side.alt,
     'camera-controls': true,
     'touch-action': 'pan-y',
-    'camera-orbit': '90deg 80deg auto',
-    'field-of-view': '30deg',
+    'camera-orbit': side.orbit ?? '90deg 80deg auto',
+    ...(side.target ? { 'camera-target': side.target } : {}),
+    'field-of-view': side.fov ?? '30deg',
     'shadow-intensity': '0.6',
     'environment-image': 'neutral',
     'interaction-prompt': 'none',
