@@ -33,7 +33,7 @@
     '/head-neck/scc/': ['head-neck-scc', false], '/head-neck/ameloblastoma/': ['head-neck-ameloblastoma', false],
     '/head-neck/okc/': ['head-neck-okc', false], '/head-neck/mec/': ['head-neck-mec', false],
     '/tmd/': ['tmd', false], '/prosthodontic/': ['prosthodontic', true],
-    '/ectopic-canine/': ['ectopic-canine', false],
+    '/ectopic-canine/': ['ectopic-canine', true], '/vpi/': ['vpi', true], '/dentigerous-cyst/': ['dentigerous-cyst', true],
   };
   const FAV_KEY = 'vivatheca-favourites';
   // Pages with a student guide under /learn get a link to it if they do not have one yet.

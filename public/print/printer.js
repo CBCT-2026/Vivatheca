@@ -11,6 +11,7 @@
   if (!root) return;
   const T = JSON.parse(root.dataset.text);
   const TITLES = JSON.parse(root.dataset.titles);
+  const LICENCES = JSON.parse(root.dataset.licences || '{}');
   const LANG = root.dataset.lang === 'ja' ? 'ja' : 'en';
   const ruby = (s) => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, '<ruby>$1<rp aria-hidden="true">(</rp><rt aria-hidden="true">$2</rt><rp aria-hidden="true">)</rp></ruby>');
   const plain = (s) => String(s).replace(/\{([^{}|]+)\|[^{}]+\}/g, '$1');
@@ -74,14 +75,27 @@
     while ((m = re.exec(text))) v.push(+m[1], +m[2], +m[3]);
     return new Float32Array(v);
   }
-  function stlBinary(parts) {
+  function stlBinary(parts, lic) {
     const tris = parts.reduce((s, p) => s + p.pos.length / 9, 0);
     const buf = new ArrayBuffer(84 + tris * 50), dv = new DataView(buf);
-    const head = 'Vivatheca model, CC BY-SA 4.0, vivatheca.com';
+    const head = ('Vivatheca model, ' + (lic || 'CC BY-SA 4.0') + ', vivatheca.com').slice(0, 80);
     for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
     dv.setUint32(80, tris, true);
     let o = 84;
-    parts.forEach((p) => { for (let i = 0; i < p.pos.length; i += 9) { o += 12; for (let k = 0; k < 9; k++) { dv.setFloat32(o, p.pos[i + k], true); o += 4; } o += 2; } });
+    parts.forEach((p) => {
+      for (let i = 0; i < p.pos.length; i += 9) {
+        const ax = p.pos[i], ay = p.pos[i + 1], az = p.pos[i + 2];
+        const ux = p.pos[i + 3] - ax, uy = p.pos[i + 4] - ay, uz = p.pos[i + 5] - az;
+        const vx = p.pos[i + 6] - ax, vy = p.pos[i + 7] - ay, vz = p.pos[i + 8] - az;
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz);
+        if (len > 0) { nx /= len; ny /= len; nz /= len; }
+        dv.setFloat32(o, nx, true); dv.setFloat32(o + 4, ny, true); dv.setFloat32(o + 8, nz, true);
+        o += 12;
+        for (let k = 0; k < 9; k++) { dv.setFloat32(o, p.pos[i + k], true); o += 4; }
+        o += 2;
+      }
+    });
     return new Uint8Array(buf);
   }
 
@@ -93,13 +107,13 @@
     for (let i = 0; i < pos.length; i += 9) { const a = idx(i), b = idx(i + 3), c = idx(i + 6); if (a !== b && b !== c && a !== c) tris.push('<triangle v1="' + a + '" v2="' + b + '" v3="' + c + '"/>'); }
     return '<mesh><vertices>' + verts.join('') + '</vertices><triangles>' + tris.join('') + '</triangles></mesh>';
   }
-  function threeMf(parts, title, note) {
+  function threeMf(parts, title, note, lic) {
     const colours = [...new Set(parts.map((p) => p.colour))];
     const asm = parts.length + 2;
     const model = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">',
       '<metadata name="Title">' + xml(title) + '</metadata><metadata name="Designer">Vivatheca (vivatheca.com)</metadata>',
-      '<metadata name="License">CC BY-SA 4.0</metadata><metadata name="Description">' + xml(note) + '</metadata>',
+      '<metadata name="License">' + xml(lic || 'CC BY-SA 4.0') + '</metadata><metadata name="Description">' + xml(note) + '</metadata>',
       '<resources><basematerials id="1">' + colours.map((c, i) => '<base name="colour ' + (i + 1) + '" displaycolor="' + c + 'FF"/>').join('') + '</basematerials>',
       ...parts.map((p, i) => '<object id="' + (i + 2) + '" type="model" name="' + xml(p.name) + '" pid="1" pindex="' + colours.indexOf(p.colour) + '">' + meshXml(p.pos) + '</object>'),
       '<object id="' + asm + '" type="model" name="' + xml(title) + '"><components>' + parts.map((p, i) => '<component objectid="' + (i + 2) + '"/>').join('') + '</components></object>',
@@ -281,11 +295,13 @@
     await new Promise((r) => setTimeout(r, 30));
     try {
       const parts = await buildParts();
+      const lic = LICENCES[current.slug] || 'CC BY-SA 4.0';
       const title = plain(TITLES[current.slug] || current.slug) + ' - ' + plain(current.set.label[LANG]);
       const name = 'vivatheca-' + current.slug + '-' + current.set.id + '-' + opts.pct + 'pct';
-      const note = plain(fill(T.credit, { title: plain(TITLES[current.slug] || current.slug) })) + ' ' + root.dataset.status + ' ' + root.dataset.disclaimer + ' https://vivatheca.com/disclaimer';
-      if (kind === '3mf') save(await threeMf(parts, title, note), name + '.3mf');
-      else save(new Blob([stlBinary(parts)], { type: 'model/stl' }), name + '.stl');
+      const credit = plain(fill(T.credit, { title: plain(TITLES[current.slug] || current.slug) })).replace(/CC BY-SA 4\.0/g, lic);
+      const note = credit + ' ' + root.dataset.status + ' ' + root.dataset.disclaimer + ' https://vivatheca.com/disclaimer';
+      if (kind === '3mf') save(await threeMf(parts, title, note, lic), name + '.3mf');
+      else save(new Blob([stlBinary(parts, lic)], { type: 'model/stl' }), name + '.stl');
       status('done');
     } catch (e) { status('failed'); }
   }

@@ -19,7 +19,7 @@ export function SearchUI({ locale, translations }: { locale: string; translation
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = '/pagefind/pagefind-ui.css';
-    document.head.append(css);
+    document.head.appendChild(css);
     const script = document.createElement('script');
     script.src = '/pagefind/pagefind-ui.js';
     script.onload = () => {
@@ -48,7 +48,7 @@ export function SearchUI({ locale, translations }: { locale: string; translation
       const q = new URLSearchParams(window.location.search).get('q')?.trim();
       if (q && ui && typeof ui.triggerSearch === 'function') ui.triggerSearch(q);
     };
-    document.head.append(script);
+    document.head.appendChild(script);
     return () => { cancelled = true; script.remove(); css.remove(); };
   }, [locale, translations]);
   return <div ref={ref} className="search-ui" lang={locale === 'ja' ? 'ja' : 'en'} />;

@@ -34,10 +34,10 @@
     "@fontsource-variable/manrope": "^5.3.0",
     "@google/model-viewer": "^4.3.1",
     "@material-design-icons/svg": "^0.14.15",
-    "next": "16.2.6",
+    "next": "16.5.1",
     "qrcode-generator": "^2.0.4",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@annotorious/openseadragon": "^3.9.5",
@@ -57,12 +57,12 @@
     "@vitejs/plugin-rsc": "0.5.26",
     "draco3dgltf": "^1.5.9",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.1",
     "gltf-validator": "2.0.0-dev.3.10",
     "kanji-data": "1.1.0",
     "openseadragon": "^6.1.1",
     "pagefind": "^1.6.0",
-    "react-server-dom-webpack": "19.2.6",
+    "react-server-dom-webpack": "19.3.1",
     "style-dictionary": "^5.8.0",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
@@ -72,5 +72,11 @@
     "wrangler": "4.92.0"
   },
   "type": "module",
-  "packageManager": "pnpm@10.28.0"
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "overrides": {
+      "source-map-js": ">=1.2.2",
+      "zod": ">=4.6.6"
+    }
+  }
 }

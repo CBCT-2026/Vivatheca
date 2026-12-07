@@ -429,7 +429,8 @@
     "sound-bone.stl",
     "sound-teeth.stl",
     "sound-tooth.stl",
-    "sound-pulp.stl"
+    "sound-pulp.stl",
+    "sound-gum.stl"
    ]
   },
   {
@@ -447,7 +448,8 @@
     "abscess-decay.stl",
     "abscess-pulp.stl",
     "abscess-lesion.stl",
-    "abscess-tract.stl"
+    "abscess-tract.stl",
+    "abscess-gum.stl"
    ]
   }
  ],
@@ -469,8 +471,8 @@
   {
    "id": "palatal",
    "label": {
-    "en": "Palate-side flap",
-    "ja": "{口蓋|こうがい}{側|がわ}の{弁|べん}"
+    "en": "Palate side",
+    "ja": "{上|うわ}あご{側|がわ}"
    },
    "zip": "/ectopic-canine/downloads/vivatheca-ectopic-canine-palatal-1.5x.zip",
    "scale": 1.5,

@@ -61,14 +61,22 @@ const PUBLIC_ICON_PATHS = new Set([
   '/site.webmanifest',
 ]);
 
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
+async function safeEqual(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(a)),
+    crypto.subtle.digest('SHA-256', enc.encode(b)),
+  ]);
+  const timingSafeEqual = (crypto.subtle as SubtleCrypto & { timingSafeEqual?: (x: ArrayBuffer, y: ArrayBuffer) => boolean }).timingSafeEqual;
+  if (timingSafeEqual) return timingSafeEqual.call(crypto.subtle, ha, hb);
+  const va = new Uint8Array(ha);
+  const vb = new Uint8Array(hb);
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < va.length; i++) diff |= va[i] ^ vb[i];
   return diff === 0;
 }
 
-function isAuthorised(request: Request, env: Env): boolean {
+async function isAuthorised(request: Request, env: Env): Promise<boolean> {
   const header = request.headers.get('Authorization') ?? '';
   if (!header.startsWith('Basic ')) return false;
   let decoded = '';
@@ -82,7 +90,8 @@ function isAuthorised(request: Request, env: Env): boolean {
   const username = decoded.slice(0, separator);
   const password = decoded.slice(separator + 1);
   const expectedUser = env.SITE_USERNAME || 'vivatheca';
-  return safeEqual(username, expectedUser) && safeEqual(password, env.SITE_PASSWORD ?? '');
+  const [userOk, passOk] = await Promise.all([safeEqual(username, expectedUser), safeEqual(password, env.SITE_PASSWORD ?? '')]);
+  return userOk && passOk;
 }
 
 // Failed password attempts per address per minute, kept in memory only (a brake on guessing).
@@ -164,7 +173,7 @@ async function serveDownload(request: Request, env: Env, pathname: string): Prom
   if (!object) return notFound();
   const headers = new Headers({
     'Content-Type': object.httpMetadata?.contentType || 'application/octet-stream',
-    'Content-Disposition': `attachment; filename="${(key.split('/').pop() ?? 'download').replace(/"/g, '')}"`,
+    'Content-Disposition': `attachment; filename="${(key.split('/').pop() ?? 'download').replace(/[\r\n"\\]/g, '')}"`,
     'Cache-Control': 'public, max-age=86400',
     'Accept-Ranges': 'bytes',
     ETag: object.httpEtag,
@@ -201,7 +210,7 @@ async function handle(request: Request, workerEnv: Env | undefined, ctx: unknown
         headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' },
       });
     }
-    if (env.SITE_PASSWORD && !isPublicIcon && !isAuthorised(request, env)) {
+    if (env.SITE_PASSWORD && !isPublicIcon && !(await isAuthorised(request, env))) {
       if (request.headers.has('Authorization')) noteFailure(request);
       return new Response(GATE_PAGE, {
         status: 401,

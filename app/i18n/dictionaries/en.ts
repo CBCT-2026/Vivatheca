@@ -6,7 +6,7 @@ import { disclaimerUpdated, fullDisclaimer, modelDisclaimer, siteDisclaimer } fr
 const en = {
   meta: {
     title: 'Vivatheca: Clinical models made clear',
-    description: 'Free 3D dental and oral surgery models, each with a matched normal, for clinicians making patient education materials. View, download and print.',
+    description: 'Free 3D dental and oral surgery models, paired with matched healthy normals where applicable, for clinicians making patient education materials. View, download and print.',
     socialDescription: 'Explore free, browser-based 3D medical models designed for clearer clinical conversations.',
     createTitle: 'Create patient information - Vivatheca',
     createDescription: 'Draft, check and refine patient education materials that match Vivatheca 3D models.',
@@ -248,7 +248,7 @@ const en = {
     uncertainHeading: 'Where the evidence is uncertain',
     uncertain: [
       'The stability hierarchy is a compilation from one centre: the University of North Carolina database of 2,264 patients, almost all operated on by one surgeon. It describes change in the first year after surgery.[7]',
-      'The risk numbers given to patients on the model page come from one hospital’s consent leaflet (about 10 in 100 with lip or chin numbness for several weeks; fewer than 1 in 100 with altered feeling after a year), not from a systematic review.[11]',
+      'Across studies in a systematic review, neurosensory disturbance of the lower lip or chin 2 to 12 months after BSSO ranged from 7.3% to 52.0% with conventional techniques (and 1.8% to 23.0% with piezoelectric surgery), with wide heterogeneity and moderate-to-high risk of bias.[12]',
       'The NHS commissioning policy cited for the treatment pathway is an interim policy from 2013; check for a newer version.[8]',
     ],
     simplifyHeading: 'What the models simplify',
@@ -721,7 +721,7 @@ const en = {
   hero: {
     line1: 'Clinical models',
     line2: 'made clear',
-    lede: 'A free, not-for-profit library of 3D dental and oral surgery models. Each condition comes with a matched normal, so clinicians can show patients what is different, on screen or as a 3D print.',
+    lede: 'A free, not-for-profit library of 3D dental and oral surgery models. Condition models are paired with a matched normal where applicable, so clinicians can show patients what is different, on screen or as a 3D print.',
     explore: 'Browse the models',
     how: 'Try the 3D viewer',
     accessLabel: 'Access commitments',
@@ -841,7 +841,7 @@ const en = {
   },
   footer: {
     backToTop: 'Back to the top of Vivatheca',
-    about: 'Free 3D models of dental and oral and maxillofacial conditions, each with a matched normal, for clinicians making patient education materials.',
+    about: 'Free 3D models of dental and oral and maxillofacial conditions, paired with matched healthy normals where applicable, for clinicians making patient education materials.',
     badge: 'Not-for-profit · Open licence',
     library: 'Model library',
     wisdomTooth: 'Impacted mandibular third molar',
@@ -1156,10 +1156,10 @@ const en = {
   },
   library: {
     title: 'Model library - Vivatheca',
-    description: 'Free 3D models of dental and oral and maxillofacial conditions, each paired with normal anatomy, with GLB and STL downloads.',
+    description: 'Free 3D models of dental and oral and maxillofacial conditions, paired with normal anatomy where applicable, with GLB and STL downloads.',
     eyebrow: 'Model library',
     heading: 'Models with a normal to compare',
-    intro: 'Every condition comes with matching normal anatomy, so you can show a patient what is different and why it matters. All models are free to view, download, print and adapt under',
+    intro: 'Condition models include matching normal anatomy wherever a single healthy comparison applies, so you can show a patient what is different and why it matters. All models are free to view, download, print and adapt under',
     licenceOther: 'Models built from BodyParts3D are CC BY 4.0 instead, which also lets you share what you make under any licence. Each card says which.',
     reviewLead: 'Review status is shown on each model.',
     listLabel: 'Models',
@@ -1424,7 +1424,7 @@ const en = {
     ],
     principlesHeading: 'How we work',
     principles: [
-      { title: 'Always a matched normal', text: 'A condition is easier to understand next to healthy anatomy. Every pathology model ships with a normal built from the same base, so the only difference is the condition.' },
+      { title: 'Paired with a matched normal', text: 'A condition is easier to understand next to healthy anatomy. Wherever a single healthy comparison applies, we aim to pair each pathology model with a normal built from the same base (some models, such as surgical resection cases or rebuilds in progress, note where a matched normal is not yet paired).' },
       { title: 'Published evidence only', text: 'Anatomy and condition details come from peer-reviewed literature and recognised clinical guidance. Each model lists its sources.' },
       { title: 'Open and free', text: 'Models are free to view, download, print and adapt under an open Creative Commons licence. There are no accounts, adverts or paywalls.' },
       { title: 'Honest about limits', text: 'Each model says what is simplified, its version and whether a clinician has reviewed it yet. Nothing is shown as reviewed until it has been.' },

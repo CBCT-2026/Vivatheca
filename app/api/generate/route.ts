@@ -21,6 +21,7 @@ function underCap(visitor: string, limit: number): boolean {
   const day = new Date().toISOString().slice(0, 10);
   const entry = usage.get(visitor);
   if (!entry || entry.day !== day) {
+    if (usage.size > 5000) usage.clear();
     usage.set(visitor, { day, count: 1 });
     return true;
   }
@@ -57,11 +58,14 @@ interface RequestBody {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  // Only Vivatheca's own /create page may spend the platform's AI credits.
-  const origin = request.headers.get('Origin');
-  if (origin && origin !== new URL(request.url).origin) return json({ error: 'Invalid request.' }, 403);
   const { ANTHROPIC_API_KEY, AI_DAILY_LIMIT_PER_VISITOR } = await config();
   if (!ANTHROPIC_API_KEY) return json({ error: 'AI drafting is not set up yet. Use the copy-prompt option instead.' }, 503);
+  // Only Vivatheca's own /create page may spend the platform's AI credits.
+  const expectedOrigin = new URL(request.url).origin;
+  const origin = request.headers.get('Origin');
+  const fetchSite = request.headers.get('Sec-Fetch-Site');
+  const sameOrigin = origin ? origin === expectedOrigin : fetchSite === 'same-origin';
+  if (!sameOrigin) return json({ error: 'Invalid request.' }, 403);
 
   let body: RequestBody;
   try {
