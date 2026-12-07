@@ -200,8 +200,8 @@ def hash_noise(pts, scale=300.0):
     p = pts * scale
     i = np.floor(p).astype(np.int64)
     f = p - i; f = f * f * (3.0 - 2.0 * f)
-    def h(ix, iy, iz):
-        n = ix * 374761393 + iy * 668265263 + iz * 2147483647
+    def h(gx, gy, gz):
+        n = gx * 374761393 + gy * 668265263 + gz * 2147483647
         n = (n ^ (n >> 13)) * 1274126177
         return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
     c000, c100 = h(i[:,0], i[:,1], i[:,2]), h(i[:,0]+1, i[:,1], i[:,2])
@@ -345,9 +345,9 @@ v37e = get_verts(v17_objs['tooth_37_enamel'])
 v38e = get_verts(v17_objs['tooth_38_enamel'])
 v38r = get_verts(v17_objs['tooth_38_root'])
 vner = get_verts(v17_objs['nerve'])
-vart = get_verts(v17_objs['artery'])
+v_art = get_verts(v17_objs['artery'])
 vvei = get_verts(v17_objs['vein'])
-v_bundle = np.vstack([vner, vart, vvei])
+v_bundle = np.vstack([vner, v_art, vvei])
 
 # ---------------------------------------------------------------------------
 # 5. Pure Watertight Z-Anatomy Mandible + Precision Depth-Bounded Buccal Window
@@ -883,12 +883,12 @@ for k in ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35']:
 tmd_ut.data.materials.clear(); tmd_ut.data.materials.append(mat_ut)
 
 def gum_vcol(verts, norms):
-    stip = hash_noise(verts, 900.0)
+    stipple = hash_noise(verts, 900.0)
     d = np.clip(np.abs(verts[:, 2] - 0.000) / 0.015, 0.0, 1.0)
     c_margin = np.array(srgb_to_lin((242, 166, 166)))
     c_mucosa = np.array(srgb_to_lin((218, 118, 122)))
     col = c_margin[None, :] * (1 - d[:, None]) + c_mucosa[None, :] * d[:, None]
-    col = np.clip(col * (0.94 + 0.10 * stip[:, None]), 0.0, 1.0)
+    col = np.clip(col * (0.94 + 0.10 * stipple[:, None]), 0.0, 1.0)
     return np.column_stack([col, np.ones(len(verts))])
 
 paint_vertex_colours(obj_gum, gum_vcol)
