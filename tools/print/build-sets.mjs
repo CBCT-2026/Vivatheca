@@ -5,7 +5,7 @@ import { readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SOURCES = [
-  { slug: 'impacted-wisdom-tooth', dir: 'public/models', match: /^vivatheca-wisdom-tooth-(.+)-stl\.zip$/, scale: 1 },
+  { slug: 'impacted-wisdom-tooth', dir: 'public/models', match: /^vivatheca-wisdom-tooth-(.+)-stl\.zip$/, scale: 1.5 },
   { slug: 'dental-development', dir: 'public/development/downloads', match: /^vivatheca-dental-development-(.+)-([\d.]+)x\.zip$/ },
   { slug: 'periodontitis', dir: 'public/periodontitis/downloads', match: /^vivatheca-periodontitis-(.+)-([\d.]+)x\.zip$/ },
   { slug: 'oroantral', dir: 'public/oroantral/downloads', match: /^vivatheca-oroantral-(.+)-([\d.]+)x\.zip$/ },

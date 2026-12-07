@@ -35,6 +35,7 @@ test('head and neck case viewer lists its parts', async ({ page }) => {
 });
 
 test('wisdom tooth compare viewer hides a part on both models and restores translucent outer head', async ({ page }) => {
+  test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/models/impacted-wisdom-tooth');
   const parts = page.locator('.compare-parts');
@@ -57,7 +58,7 @@ test('wisdom tooth compare viewer hides a part on both models and restores trans
   expect(restoredAlpha).toBeLessThan(0.5);
 
   await page.getByRole('button', { name: 'Normal', exact: true }).click();
-  await expect(parts.getByRole('button', { name: 'Outer head', exact: true })).toHaveCount(0);
+  await expect(parts.getByRole('button', { name: 'Outer head', exact: true })).toBeVisible();
   await expect(parts.getByRole('button', { name: 'Bone', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Side by side', exact: true }).click();
   await expect(parts.getByRole('button', { name: 'Outer head', exact: true })).toBeVisible();

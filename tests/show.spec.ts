@@ -72,3 +72,20 @@ test('vpi, ectopic-canine and dentigerous-cyst open show mode', async ({ page })
   await expect(page.locator('.quick-tile-link', { hasText: 'Palatally displaced maxillary canine' })).toHaveAttribute('href', '/show?model=ectopic-canine');
   await expect(page.locator('.quick-tile-link', { hasText: 'Dentigerous cyst' })).toHaveAttribute('href', '/show?model=dentigerous-cyst');
 });
+
+test('wisdom tooth show mode toggles chairside layers across impacted and normal half-heads', async ({ page }) => {
+  await page.goto('/show?model=impacted-wisdom-tooth');
+  const src = () => page.locator('model-viewer').evaluate((el) => (el as HTMLElement & { src: string }).src);
+  await expect.poll(src).toContain('/models/impacted-molar-half-head.glb');
+  const outerHead = page.locator('.show-layers').getByRole('button', { name: 'Outer head', exact: true });
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'true');
+  await outerHead.click();
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'false');
+
+  await page.locator('.show-views').getByRole('button', { name: 'Normal', exact: true }).click();
+  await expect.poll(src).toContain('/models/wisdom-tooth-normal-half-head.glb');
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'false');
+
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'true');
+});

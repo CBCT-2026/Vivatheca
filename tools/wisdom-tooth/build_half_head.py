@@ -1,15 +1,21 @@
-"""Build high-quality rotatable left half-head impacted wisdom tooth 3D model (v5.0).
+"""Build paired rotatable left half-head wisdom tooth 3D models (impacted + matched normal)
+AND simplified watertight 3D-printable multi-part STL sets (1.5x life size, mm).
+
+Usage:
+  blender --background --python tools/wisdom-tooth/build_half_head.py -- --mode impacted --out-glb /tmp/impacted.glb --out-stl-dir /tmp/stl_impacted
+  blender --background --python tools/wisdom-tooth/build_half_head.py -- --mode normal   --out-glb /tmp/normal.glb   --out-stl-dir /tmp/stl_normal
 
 Sources (all openly licensed):
-- Lower teeth 31-38 & approved impacted 38 + IA neurovascular core: University of Dundee (CC BY 4.0)
-  and STS-Tooth ROI_L_006 (Wang et al., Sci Data 2025, CC BY 4.0), from frozen v17 assembly.
+- Lower teeth 31-38 & IA neurovascular core: University of Dundee (CC BY 4.0) and
+  STS-Tooth ROI_L_006 (Wang et al., Sci Data 2025, CC BY 4.0), from frozen v17 assembly.
 - Uncut left hemi-mandible contour: Z-Anatomy (CC BY-SA 4.0), modified (watertight voxel remesh,
   midsagittal slice at X=0, precision depth-bounded buccal cortical window with intact lingual plate,
   mental foramen).
 - Left half-skull & upper left teeth (21-27): BodyParts3D (DBCLS, CC BY 4.0), sliced at X=0.
 - Outer ghost left half-head shell: MakeHuman base.obj (CC0 1.0 Universal), body group only,
   internal oral/throat cavity removed via BVH raycast, cropped at mid-neck and sliced at X=0.
-- Gingiva & mental nerve/artery/vein branches: smoothly lofted and bone-hugging in Blender.
+- Matched normal erupted tooth 38: derived from University of Dundee tooth 37 scaled to third-molar
+  proportions (Wheeler's Dental Anatomy), upright in occlusion with roots cleanly above the IAN.
 """
 
 import bpy
@@ -18,15 +24,25 @@ import mathutils
 import mathutils.bvhtree as bvhtree
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+import argparse
 import math
 import os
+import sys
 
-V17_PATH = os.environ.get('VT_V17_GLB', '/tmp/hemi_mandible_outline_build_v17.glb')
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+parser = argparse.ArgumentParser()
+parser.add_argument('--mode', choices=['impacted', 'normal'], default='impacted')
+parser.add_argument('--out-glb', default=os.environ.get('VT_OUT_GLB', '/tmp/wisdom_half_head_raw.glb'))
+parser.add_argument('--out-stl-dir', default='')
+args = parser.parse_args(argv)
+
+V17_PATH = os.environ.get('VT_V17_GLB', os.path.expanduser('~/vivatheca-assets/part2/vivatheca-handoff-2026-12-07/project-files/wisdom-tooth-3d/full-jaw-2026-11-24/outline-build/hemi_mandible_outline_build_v17.glb')
 ZANAT_MD = os.environ.get('VT_ZANAT_MANDIBLE_GLB', '/tmp/zanat_mandible_raw.glb')
 TMD_PATH = os.environ.get('VT_TMD_GLB', '/tmp/tmd_raw.glb')
-MH_OBJ = os.environ.get('VT_MAKEHUMAN_OBJ', '/tmp/makehuman_base.obj')
+MH_OBJ = os.environ.get('VT_MAKEHUMAN_OBJ', os.path.expanduser('~/vivatheca-assets/makehuman_base.obj')
 MH_BODY_OBJ = os.environ.get('VT_MAKEHUMAN_BODY_OBJ', '/tmp/makehuman_body_only.obj')
-OUT_GLB = os.environ.get('VT_OUT_GLB', '/tmp/wisdom_half_head_raw.glb'
+OUT_GLB = args.out_glb
+MODE = args.mode
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -75,6 +91,13 @@ def get_verts(obj):
     bpy.context.view_layer.update()
     M = obj.matrix_world
     return np.array([tuple(M @ v.co) for v in obj.data.vertices])
+
+def duplicate_obj(src, name):
+    mesh = src.data.copy()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.matrix_world = src.matrix_world.copy()
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
 
 def bisect_keep_positive_x(obj, x_plane=0.0, fill=True):
     bake_transform(obj)
@@ -322,8 +345,6 @@ M_v17, s_v17, err_v17 = procrustes_sim(
     np.array([tmd_condL, tmd_corL, tmd_symBot, tmd_inc31, tmd_mol37, tmd_gonL]),
     allow_scale=True
 )
-# Rigid seating: -0.4mm X seats 38 roots cleanly inside the natural Z-Anatomy mandible silhouette
-# while exposing 38's full white mesioangular crown cleanly inside the buccal cortical window!
 M_nudge = np.eye(4)
 M_nudge[:3, 3] = [-0.0004, -0.0018, 0.0022]
 for o in v17_objs.values():
@@ -340,36 +361,135 @@ bisect_keep_positive_x(tmd_skull, 0.0, fill=False)
 bisect_keep_positive_x(tmd_ut, 0.0, fill=False)
 bisect_keep_positive_x(z_md, 0.0, fill=True)
 
+# Keep impacted 38 bounds for shared canonical buccal window geometry so impacted & normal compare 1:1!
 v37r = get_verts(v17_objs['tooth_37_root'])
 v37e = get_verts(v17_objs['tooth_37_enamel'])
-v38e = get_verts(v17_objs['tooth_38_enamel'])
-v38r = get_verts(v17_objs['tooth_38_root'])
+v38e_imp = get_verts(v17_objs['tooth_38_enamel'])
+v38r_imp = get_verts(v17_objs['tooth_38_root'])
 vner = get_verts(v17_objs['nerve'])
 v_art = get_verts(v17_objs['artery'])
 vvei = get_verts(v17_objs['vein'])
 v_bundle = np.vstack([vner, v_art, vvei])
 
+# If MODE == 'normal': replace impacted 38 with an upright, fully erupted third molar
+# immediately distal to tooth 37 along the dental arch (slightly smaller third-molar crown &
+# shorter roots per Wheeler's Dental Anatomy, sitting cleanly >= 1.8 mm ABOVE the untouched IA bundle!).
+if MODE == 'normal':
+    old_e_mesh = v17_objs['tooth_38_enamel'].data
+    old_r_mesh = v17_objs['tooth_38_root'].data
+    bpy.data.objects.remove(v17_objs['tooth_38_enamel'], do_unlink=True)
+    bpy.data.objects.remove(v17_objs['tooth_38_root'], do_unlink=True)
+    if old_e_mesh.users == 0:
+        bpy.data.meshes.remove(old_e_mesh)
+    if old_r_mesh.users == 0:
+        bpy.data.meshes.remove(old_r_mesh)
+    n38_e = duplicate_obj(v17_objs['tooth_37_enamel'], 'v17_tooth_38_enamel')
+    n38_r = duplicate_obj(v17_objs['tooth_37_root'], 'v17_tooth_38_root')
+
+    v36e = get_verts(v17_objs['tooth_36_enamel'])
+    c36 = v36e.mean(axis=0)
+    c37 = v37e.mean(axis=0)
+    cej37 = float(v37e[:, 2].min() + 0.0008)
+    pivot = np.array([c37[0], c37[1], cej37])
+
+    # Step distally from 37 along the arch tangent (compact upright 3rd molar in natural occlusion)
+    step_vec = c37 - c36
+    dx = step_vec[0] * 0.50
+    dy = step_vec[1] * 0.78   # places 38 across y ~ [11.3, 20.6]mm, cleanly ahead of ascending ramus canal!
+    dz = step_vec[2] * 0.30
+    target_pivot = pivot + np.array([dx, dy, dz])
+
+    theta_z = math.radians(-5.0)
+    Rz = np.array([
+        [math.cos(theta_z), -math.sin(theta_z), 0.0],
+        [math.sin(theta_z),  math.cos(theta_z), 0.0],
+        [0.0,                0.0,               1.0],
+    ])
+
+    for o, scale_xyz in ((n38_e, np.array([0.86, 0.80, 0.88])), (n38_r, np.array([0.84, 0.78, 0.86]))):
+        verts = get_verts(o)
+        rel = (verts - pivot) * scale_xyz
+        new_v = (rel @ Rz.T) + target_pivot
+        for v, nv in zip(o.data.vertices, new_v):
+            v.co = tuple(nv)
+        o.data.update()
+
+    # Keep full anatomical twin-root silhouette while ensuring >= 2.0 mm vertical clearance above IA bundle
+    vne_now = get_verts(n38_e)
+    vnr_now = get_verts(n38_r)
+    z_cej_new = float(vne_now[:, 2].min() + 0.0006)
+    z_root_min = float(vnr_now[:, 2].min())
+    v_bundle_low = v_bundle[v_bundle[:, 2] < z_cej_new - 0.001]
+    # Compute smooth per-y allowed depth so mesial root stays long (~12mm) and distal root gently clears ascending canal
+    min_gap = 1.0
+    for v in n38_r.data.vertices:
+        if v.co.z < z_cej_new:
+            bm_y = np.abs(v_bundle_low[:, 1] - v.co.y) < 0.0018
+            if np.sum(bm_y):
+                b_top = float(v_bundle_low[bm_y, 2].max())
+                # Measure actual lowest root point at this y-band so only the part that would dip too low scales
+                rm_y = np.abs(vnr_now[:, 1] - v.co.y) < 0.0022
+                local_min = float(vnr_now[rm_y, 2].min()) if np.sum(rm_y) else z_root_min
+                local_len = max(z_cej_new - local_min, 0.004)
+                avail = max(0.0035, z_cej_new - (b_top + 0.0020))
+                if local_len > avail:
+                    depth = z_cej_new - v.co.z
+                    v.co.z = z_cej_new - depth * (avail / local_len)
+                d3 = np.linalg.norm(v_bundle_low - np.array([v.co.x, v.co.y, v.co.z]), axis=1)
+                min_gap = min(min_gap, float(d3.min()))
+    n38_r.data.update()
+    vnr = get_verts(n38_r)
+    vne = get_verts(n38_e)
+    print(f"Normal erupted 38 placed: enamel y=[{vne[:,1].min()*1000:.1f},{vne[:,1].max()*1000:.1f}] z=[{vne[:,2].min()*1000:.1f},{vne[:,2].max()*1000:.1f}]mm, root z=[{vnr[:,2].min()*1000:.1f},{vnr[:,2].max()*1000:.1f}]mm, min 3D canal gap={min_gap*1000:.2f}mm")
+
+    v17_objs['tooth_38_enamel'] = n38_e
+    v17_objs['tooth_38_root'] = n38_r
+
+v38e = get_verts(v17_objs['tooth_38_enamel'])
+v38r = get_verts(v17_objs['tooth_38_root'])
+
 # ---------------------------------------------------------------------------
 # 5. Pure Watertight Z-Anatomy Mandible + Precision Depth-Bounded Buccal Window
-#    (ZERO added lingual/buccal pads, ZERO lingual holes!)
 # ---------------------------------------------------------------------------
+# First remesh to clean manifold
 bpy.context.view_layer.objects.active = z_md
 mod_vr = z_md.modifiers.new("MakeManifold", 'REMESH')
 mod_vr.mode = 'VOXEL'; mod_vr.voxel_size = 0.00040; mod_vr.use_smooth_shade = True
 bpy.ops.object.modifier_apply(modifier=mod_vr.name)
+
+# In normal mode, smoothly retract the anterior border of the ascending ramus posteriorly (~5 mm)
+# to create natural anatomical Pell & Gregory Class I retromolar space behind erupted tooth 38,
+# keeping the condyle, mandibular body, alveolar crest and lingual wall 100% organic and watertight!
+if MODE == 'normal':
+    vne = get_verts(v17_objs['tooth_38_enamel'])
+    z_cej_38 = float(vne[:, 2].min() - 0.0004)
+    y_38_back = float(vne[:, 1].max() + 0.0018)
+    for v in z_md.data.vertices:
+        # Smooth ramp upward above 38's CEJ, fading out toward posterior ramus/condyle (y > 0.036)
+        if v.co.z > z_cej_38 - 0.003 and 0.011 < v.co.y < 0.038:
+            wz = 1.0 / (1.0 + math.exp(-(v.co.z - (z_cej_38 + 0.001)) / 0.0022))
+            # Strongest retraction on the anterior ramus border (y ~ 16..27mm), tapering smoothly to 0 by y=38mm
+            wy_back = 1.0 / (1.0 + math.exp((v.co.y - 0.031) / 0.0028))
+            wy_front = 1.0 / (1.0 + math.exp(-(v.co.y - 0.014) / 0.0020))
+            shift_y = 0.0065 * wz * wy_back * wy_front
+            v.co.y += shift_y
+    z_md.data.update()
+    mod_vr2 = z_md.modifiers.new("RemeshCrest", 'REMESH')
+    mod_vr2.mode = 'VOXEL'; mod_vr2.voxel_size = 0.00040; mod_vr2.use_smooth_shade = True
+    bpy.ops.object.modifier_apply(modifier=mod_vr2.name)
+    keep_largest_component(z_md)
+
 mod_sm = z_md.modifiers.new("LightSmooth", 'SMOOTH')
 mod_sm.factor = 0.40; mod_sm.iterations = 3
 bpy.ops.object.modifier_apply(modifier=mod_sm.name)
 bisect_keep_positive_x(z_md, 0.0, fill=True)
 vz = get_verts(z_md)
 
-# Build BVH of pure watertight mandible so we can raycast exact lingual wall X(y, z) at EVERY point!
 bm_z = bmesh.new(); bm_z.from_mesh(z_md.data)
 bvh_z = bvhtree.BVHTree.FromBMesh(bm_z)
 bm_z.free()
 
 def exact_lingual_x(py, pz):
-    """Exact lingual cortical X of z_md at (py, pz) by raycasting from X=0 outward in +X!"""
     xs = []
     for dy in (-0.0010, 0.0, 0.0010):
         for dz in (-0.0010, 0.0, 0.0010):
@@ -392,30 +512,28 @@ def local_inf_z(py):
 def safe_bot_z(py, desired_z):
     return max(desired_z, local_inf_z(py) + 0.0044)
 
-# Clean buccal window matching Luke's target image:
-# Upper edge sweeps smoothly from 37's mesial CEJ -> cleanly over 38's entire white crown -> ascending IA canal,
-# with posterior edge tucked cleanly along the ascending IA bundle so there is zero ramus breakthrough!
+# Shared canonical buccal window bounds (identical convex contour on both impacted & normal for 1:1 comparison!)
 y_ant = v37r[:, 1].min() - 0.0016
 y_37_dist = v37r[:, 1].max()
-y_38_mes = v38e[:, 1].min()
-y_38_mid = v38e[:, 1].mean()
-y_38_dist = v38r[:, 1].max()
+y_38_mes = v38e_imp[:, 1].min()
+y_38_mid = v38e_imp[:, 1].mean()
+y_38_dist = v38r_imp[:, 1].max()
 y_post_top = v_bundle[np.argmax(v_bundle[:, 2]), 1] + 0.0008
 y_post_mid = v_bundle[:, 1].max() + 0.0008
 
 z_top_37 = v37r[:, 2].max() + 0.0006
-z_top_38_crown = v38e[:, 2].max() + 0.0030
-z_top_canal = max(v38e[:, 2].max() + 0.0028, v_bundle[:, 2].max() - 0.0014)
+z_top_38_win = float(v38e_imp[:, 2].max() + 0.0030)
+z_top_canal = max(v38e_imp[:, 2].max() + 0.0028, v_bundle[:, 2].max() - 0.0014)
 
 z_bot_ant = safe_bot_z(y_ant, v_bundle[:, 2].min() - 0.0014)
 z_bot_mid = safe_bot_z(y_38_mid, v_bundle[:, 2].min() - 0.0008)
-z_bot_post = safe_bot_z(y_38_dist, v38r[:, 2].min() - 0.0018)
+z_bot_post = safe_bot_z(y_38_dist, v38r_imp[:, 2].min() - 0.0018)
 
 win_poly_yz = [
     (y_ant, z_bot_ant),
     (y_ant, z_top_37),
     (y_37_dist + 0.0002, z_top_37 + 0.0038),
-    (y_38_mes + 0.0008, z_top_38_crown + 0.0022),
+    (y_38_mes + 0.0008, z_top_38_win + 0.0022),
     (y_post_top + 0.0006, z_top_canal + 0.0014),
     (y_post_mid + 0.0006, (z_bot_post + z_top_canal) * 0.45),
     (y_38_dist + 0.0008, z_bot_post),
@@ -432,32 +550,28 @@ for _ in range(3):
         new_pts.append(0.25 * p0 + 0.75 * p1)
     pts2d = np.array(new_pts)
 
-# Compute safe depth-bounded back wall with 6 concentric radial rings!
-# Guarantees >= 1.8 mm intact lingual cortical wall EVERYWHERE inside the window
-# while keeping the entire white crown of 38 and roots of 37/38 crisp and unobstructed!
 def cutter_back_x(py, pz):
     xl = exact_lingual_x(py, pz)
     xb = exact_buccal_x(py, pz)
-    return min(max(xl + 0.0018, 0.017), xb - 0.0005) if xb > xl + 0.0023 else xl + 0.0018
+    pad = 0.0024 if (MODE == 'normal' and py > y_37_dist - 0.001) else 0.0018
+    return min(max(xl + pad, 0.017), xb - 0.0005) if xb > xl + pad + 0.0005 else xl + pad
 
 bm_cut = bmesh.new()
 x_out = float(vz[:, 0].max() + 0.030)
 c_yz = pts2d.mean(axis=0)
 n = len(pts2d)
-n_rings = 6  # 6 dense concentric rings from perimeter (r=1.0) to near-center (r=0.14)
+n_rings = 6
 r_vals = np.linspace(1.0, 0.14, n_rings)
 
 ring_out = [bm_cut.verts.new((x_out, float(py), float(pz))) for py, pz in pts2d]
 rings_in = []
 for rv in r_vals:
-    raw_xs = []
-    ring_pts = []
+    raw_xs, ring_pts = [], []
     for py, pz in pts2d:
         ry = c_yz[0] + rv * (py - c_yz[0])
         rz = c_yz[1] + rv * (pz - c_yz[1])
         ring_pts.append((ry, rz))
         raw_xs.append(cutter_back_x(ry, rz))
-    # Gentle wrap-smooth along ring, taking elementwise max with raw_xs so safety margin is NEVER reduced!
     arr = np.array(raw_xs)
     sm = np.convolve(np.pad(arr, 2, mode='wrap'), np.ones(5)/5, mode='valid')
     safe_xs = np.maximum(arr, sm)
@@ -468,12 +582,9 @@ c_out = bm_cut.verts.new((x_out, float(c_yz[0]), float(c_yz[1])))
 
 for i in range(n):
     inext = (i + 1) % n
-    # Side wall from outermost back ring to outer buccal cap
     bm_cut.faces.new((rings_in[0][i], rings_in[0][inext], ring_out[inext], ring_out[i]))
-    # Concentric back-wall quads
     for r_idx in range(n_rings - 1):
         bm_cut.faces.new((rings_in[r_idx + 1][i], rings_in[r_idx + 1][inext], rings_in[r_idx][inext], rings_in[r_idx][i]))
-    # Innermost center cap & outer buccal cap
     bm_cut.faces.new((rings_in[-1][inext], rings_in[-1][i], c_in))
     bm_cut.faces.new((ring_out[i], ring_out[inext], c_out))
 
@@ -494,7 +605,7 @@ mod_bool = z_md.modifiers.new("WindowCut", 'BOOLEAN')
 mod_bool.operation = 'DIFFERENCE'; mod_bool.solver = 'EXACT'; mod_bool.object = win_cutter
 bpy.ops.object.modifier_apply(modifier=mod_bool.name)
 bpy.data.objects.remove(win_cutter, do_unlink=True)
-print(f"Buccal window cut: total={len(z_md.data.polygons)}, outer={sum(p.material_index==0 for p in z_md.data.polygons)}, cut={sum(p.material_index==1 for p in z_md.data.polygons)}")
+print(f"[{MODE}] Buccal window cut: total={len(z_md.data.polygons)}, outer={sum(p.material_index==0 for p in z_md.data.polygons)}, cut={sum(p.material_index==1 for p in z_md.data.polygons)}")
 
 # ---------------------------------------------------------------------------
 # 6. Mental Foramen + Branching Mental Nerve, Artery & Vein
@@ -525,6 +636,65 @@ mod_mf = z_md.modifiers.new("MentalForamen", 'BOOLEAN')
 mod_mf.operation = 'DIFFERENCE'; mod_mf.solver = 'EXACT'; mod_mf.object = mf_cut
 bpy.ops.object.modifier_apply(modifier=mod_mf.name)
 bpy.data.objects.remove(mf_cut, do_unlink=True)
+
+# ---------------------------------------------------------------------------
+# 6b. Optional Simplified Watertight 3D-Printable Multi-Part STL Export (1.5x mm)
+# ---------------------------------------------------------------------------
+if args.out_stl_dir:
+    import struct
+    os.makedirs(args.out_stl_dir, exist_ok=True)
+    PRINT_SCALE = 1500.0  # meters -> 1.5x life-size millimeters (fits 180mm+ build plates!)
+    vz_pr_min = get_verts(z_md).min(axis=0)
+    PRINT_SHIFT_MM = -vz_pr_min * PRINT_SCALE
+
+    def write_binary_stl(mesh, filepath):
+        mesh.calc_loop_triangles()
+        verts = mesh.vertices
+        tris = mesh.loop_triangles
+        header = b'Vivatheca CC BY-SA 4.0 (1.5x life size, mm)'.ljust(80, b'\x00')[:80]
+        with open(filepath, 'wb') as f:
+            f.write(header)
+            f.write(struct.pack('<I', len(tris)))
+            for t in tris:
+                n = t.normal
+                v0, v1, v2 = verts[t.vertices[0]].co, verts[t.vertices[1]].co, verts[t.vertices[2]].co
+                f.write(struct.pack('<12fH', n.x, n.y, n.z, v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, 0))
+
+    def export_watertight_stl(objs_to_clone, out_name, voxel_m=0.00032, thicken_m=0.0):
+        clones = [duplicate_obj(o, f"pr_{i}") for i, o in enumerate(objs_to_clone)]
+        merged = join_objects(clones, f"pr_{out_name}")
+        if thicken_m > 0:
+            for v in merged.data.vertices:
+                v.co += v.normal * thicken_m
+            merged.data.update()
+        bpy.context.view_layer.objects.active = merged
+        mod_r = merged.modifiers.new("PrintRemesh", 'REMESH')
+        mod_r.mode = 'VOXEL'; mod_r.voxel_size = voxel_m; mod_r.use_smooth_shade = False
+        bpy.ops.object.modifier_apply(modifier=mod_r.name)
+        mod_s = merged.modifiers.new("PrintSmooth", 'SMOOTH')
+        mod_s.factor = 0.35; mod_s.iterations = 2
+        bpy.ops.object.modifier_apply(modifier=mod_s.name)
+        decimate_obj(merged, 28000 if out_name == 'bone' else 18000)
+        # Ensure consistent outward normals, 1.5x mm scale & shared build-plate origin (Z >= 0)
+        bm_chk = bmesh.new(); bm_chk.from_mesh(merged.data)
+        bmesh.ops.recalc_face_normals(bm_chk, faces=bm_chk.faces[:])
+        bm_chk.to_mesh(merged.data); bm_chk.free(); merged.data.update()
+        M_pr = np.eye(4)
+        M_pr[0, 0] = PRINT_SCALE; M_pr[1, 1] = PRINT_SCALE; M_pr[2, 2] = PRINT_SCALE
+        M_pr[:3, 3] = PRINT_SHIFT_MM
+        apply_matrix(merged, M_pr)
+        out_path = os.path.join(args.out_stl_dir, f"{out_name}.stl")
+        write_binary_stl(merged.data, out_path)
+        print(f"Exported print STL: {out_path} ({os.path.getsize(out_path)/1024:.1f} KB, tris={len(merged.data.loop_triangles)})")
+        bpy.data.objects.remove(merged, do_unlink=True)
+
+    export_watertight_stl([z_md], 'bone', voxel_m=0.00038)
+    export_watertight_stl(
+        [v17_objs[k] for k in ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35', 'tooth_36_enamel', 'tooth_36_root', 'tooth_37_enamel', 'tooth_37_root']],
+        'teeth', voxel_m=0.00028
+    )
+    export_watertight_stl([v17_objs['tooth_38_enamel'], v17_objs['tooth_38_root']], 'wisdom-tooth', voxel_m=0.00024)
+    export_watertight_stl([v17_objs['nerve'], v17_objs['artery'], v17_objs['vein']], 'nerve', voxel_m=0.00024, thicken_m=0.00025)
 
 vz_surf = get_verts(z_md)
 bucc_mask = (vz_surf[:, 1] < y_mf + 0.006) & (vz_surf[:, 0] > 0.002)
@@ -642,18 +812,19 @@ def build_sleek_gingiva_loft(name, bone_verts, tooth_centers_xyz, is_upper=False
                     w_mf = math.exp(-(d_mf / 0.0055) ** 2)
                     drape_b = drape_b * (1.0 - w_mf) + min(drape_b, max_allowed) * w_mf
             if window_y_start is not None:
-                # Smoothly curve up from 36 into a neat cervical band along 37's buccal crown collar!
                 t_win = 1.0 / (1.0 + math.exp(-(cy - (window_y_start - 0.0008)) / 0.0024))
                 drape_b = drape_b * (1.0 - t_win) + 0.0024 * t_win
             drape_l = 0.0072
 
         dist_taper = 1.0 - max(0.0, (u - 0.93) / 0.07) ** 2
+        bucc_keep = 1.0
+        if not is_upper and MODE == 'normal' and window_y_start is not None:
+            bucc_keep = 1.0 / (1.0 + math.exp((cy - (window_y_start - 0.0018)) / 0.0014))
 
         for iv, v in enumerate(vs):
             if v <= 0.32:
                 t = v / 0.32
                 z = z_marg_l + sign * drape_l * (1.0 - t)
-                # Generous lingual/palatal clearance so bone NEVER pokes through in sagittal view!
                 thick = (0.00085 + 0.00095 * math.sin(t * math.pi * 0.70)) * dist_taper
                 r_nom = -(hw * (0.88 + 0.12 * t) + thick)
                 rb = sample_bone_r(cx, cy, z, nx, ny, -1.0)
@@ -665,21 +836,24 @@ def build_sleek_gingiva_loft(name, bone_verts, tooth_centers_xyz, is_upper=False
                 t = (v - 0.32) / 0.36
                 dip = math.sin(t * math.pi) * 0.0009
                 z = (z_marg_l * (1 - t) + z_marg_b * t) + sign * dip
-                r = ((-hw - 0.0007) * (1 - t) + (hw + 0.0007) * t) * dist_taper
+                r_end = (hw + 0.0007) * bucc_keep - (hw * 0.30) * (1.0 - bucc_keep)
+                r = ((-hw - 0.0007) * (1 - t) + r_end * t) * dist_taper
             else:
                 t = (v - 0.68) / 0.32
-                z = z_marg_b + sign * drape_b * t
-                # Clamp lower buccal gum strictly ABOVE the window top rim over 37!
-                if not is_upper and window_y_start is not None and window_z_top is not None and cy > window_y_start - 0.0002:
-                    z = max(z, window_z_top + 0.0003)
+                if not is_upper and MODE == 'normal' and window_y_start is not None:
+                    z = z_marg_b + sign * (drape_b * bucc_keep) * t
+                else:
+                    z = z_marg_b + sign * drape_b * t
+                    if not is_upper and window_y_start is not None and window_z_top is not None and cy > window_y_start - 0.0002:
+                        z = max(z, window_z_top + 0.0003)
                 thick = (0.00078 * (1.0 - t) + 0.00025 * t + 0.00042 * math.sin(t * math.pi) + eminence * math.sin(t * math.pi)) * dist_taper
                 r_nom = (hw + thick - 0.0004 * t) * dist_taper
                 rb = sample_bone_r(cx, cy, z, nx, ny, +1.0)
                 if rb is not None:
-                    # Keep continuous buccal bone clearance across 31-37 so 36/37 bone never splits the pink gum!
-                    r = max(r_nom, rb + thick) if is_upper else (0.35 * r_nom + 0.65 * max(r_nom, rb + thick))
+                    r_full = max(r_nom, rb + thick) if is_upper else (0.35 * r_nom + 0.65 * max(r_nom, rb + thick))
                 else:
-                    r = r_nom
+                    r_full = r_nom
+                r = r_full * bucc_keep - (hw * 0.30) * dist_taper * (1.0 - bucc_keep)
             grid[iu, iv] = (cx + r * nx, cy + r * ny, z)
 
     for iv in range(n_v):
@@ -712,8 +886,12 @@ def build_sleek_gingiva_loft(name, bone_verts, tooth_centers_xyz, is_upper=False
     bisect_keep_positive_x(gum, 0.0, fill=True)
     return gum
 
+lower_keys = ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35', 'tooth_36_enamel', 'tooth_37_enamel']
+if MODE == 'normal':
+    lower_keys.append('tooth_38_enamel')
+
 lower_tc = []
-for k in ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35', 'tooth_36_enamel', 'tooth_37_enamel']:
+for k in lower_keys:
     vt = get_verts(v17_objs[k])
     if 'enamel' in k:
         z_cej = vt[:, 2].min() + 0.0006
@@ -750,7 +928,7 @@ gum_lower = build_sleek_gingiva_loft('gum_lower', get_verts(z_md), lower_tc, is_
                                      window_y_start=y_ant, window_z_top=z_top_37, mf_pt=mf_pos)
 gum_upper = build_sleek_gingiva_loft('gum_upper', get_verts(tmd_skull), upper_tc, is_upper=True)
 obj_gum = join_objects([gum_upper, gum_lower], 'gum')
-print(f"Bone-hugging anatomical gingiva: faces={len(obj_gum.data.polygons)}")
+print(f"[{MODE}] Bone-hugging anatomical gingiva: faces={len(obj_gum.data.polygons)}")
 
 # ---------------------------------------------------------------------------
 # 8. Ghost Outer Left Half-Head (MakeHuman CC0 1.0 — BVH Internal Cavity Clean!)
@@ -770,8 +948,6 @@ for f in bm.faces:
     if c.z < 5.90:
         to_del.append(f)
     elif abs(c.x) < 0.44 and -1.55 < c.y < -0.50 and 6.25 < c.z < 7.12:
-        # Remove ONLY true internal oral/mouth-bag/nostril cavity faces via BVH self-raycast!
-        # Never touches outer neck, chin, lips, nose, or ear skin!
         hit, _, _, dist = bvh_mh.ray_cast(c + f.normal * 0.005, f.normal, 0.70)
         if hit is not None and dist < 0.65:
             to_del.append(f)
@@ -820,14 +996,15 @@ decimate_obj(tmd_skull, 28000)
 decimate_obj(z_md, 46000)
 decimate_obj(tmd_ut, 12000)
 
-t38_e = v17_objs['tooth_38_enamel']; t38_e.name = 'tooth_38_enamel'
-t38_r = v17_objs['tooth_38_root']; t38_r.name = 'tooth_38_root'
-t37_e = v17_objs['tooth_37_enamel']; t37_e.name = 'tooth_37_enamel'
-t37_r = v17_objs['tooth_37_root']; t37_r.name = 'tooth_37_root'
-t36_e = v17_objs['tooth_36_enamel']; t36_e.name = 'tooth_36_enamel'
-t36_r = v17_objs['tooth_36_root']; t36_r.name = 'tooth_36_root'
+t38_e = v17_objs['tooth_38_enamel']; t38_e.name = 'tooth_38_enamel'; t38_e.data.name = 'tooth_38_enamel'
+t38_r = v17_objs['tooth_38_root']; t38_r.name = 'tooth_38_root'; t38_r.data.name = 'tooth_38_root'
+t37_e = v17_objs['tooth_37_enamel']; t37_e.name = 'tooth_37_enamel'; t37_e.data.name = 'tooth_37_enamel'
+t37_r = v17_objs['tooth_37_root']; t37_r.name = 'tooth_37_root'; t37_r.data.name = 'tooth_37_root'
+t36_e = v17_objs['tooth_36_enamel']; t36_e.name = 'tooth_36_enamel'; t36_e.data.name = 'tooth_36_enamel'
+t36_r = v17_objs['tooth_36_root']; t36_r.name = 'tooth_36_root'; t36_r.data.name = 'tooth_36_root'
 for k in ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35']:
     v17_objs[k].name = k
+    v17_objs[k].data.name = k
 
 def bone_vcol(verts, norms):
     n1 = hash_noise(verts, 260.0)
@@ -919,4 +1096,4 @@ bpy.ops.export_scene.gltf(
     export_colors=True,
     export_normals=True,
 )
-print(f"Exported {OUT_GLB} ({os.path.getsize(OUT_GLB)/1048576:.2f} MB)")
+print(f"[{MODE}] Exported {OUT_GLB} ({os.path.getsize(OUT_GLB)/1048576:.2f} MB)")
