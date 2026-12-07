@@ -29,8 +29,9 @@ const NAMES = {
   '1-pre-op': ['1. Before surgery', '1. {手術|しゅじゅつ}{前|まえ}'], '2-during-braces': ['2. During braces', '2. {矯正|きょうせい}{中|ちゅう}'], '3-long-term': ['3. Long term', '3. {長期|ちょうき}'], '3b-substitution': ['3B. Canine moved into the gap', '3B. {犬歯|けんし}で{隙間|すきま}を{埋|う}める'],
   sound: ['Sound tooth', '{健康|けんこう}な{歯|は}'], abscess: ['Tooth with abscess', 'のうようのある{歯|は}'],
   all: ['All stages', 'すべての{段階|だんかい}'],
+  'ectopic-canine:palatal': ['Palate side', '{上|うわ}あご{側|がわ}'],
 };
-const names = (id) => { const a = id.match(/^age-(\d+)-(\d)$/); if (a) return [`Age ${a[1]}.${a[2]}`, `${a[1]}.${a[2]}{歳|さい}`]; return NAMES[id] || [label(id), label(id)]; };
+const names = (slug, id) => { const a = id.match(/^age-(\d+)-(\d)$/); if (a) return [`Age ${a[1]}.${a[2]}`, `${a[1]}.${a[2]}{歳|さい}`]; return NAMES[`${slug}:${id}`] || NAMES[id] || [label(id), label(id)]; };
 const order = (id) => { const i = ORDER.indexOf(id); return i < 0 ? 50 : i; };
 
 const out = {};
@@ -43,7 +44,7 @@ for (const s of SOURCES) {
     const files = execFileSync('unzip', ['-Z1', join(s.dir, f)]).toString().split('\n').filter((n) => n.endsWith('.stl'));
     const id = s.single ? 'all' : m[1];
     const scale = s.scale ?? Number(s.single ? m[1] : m[2]);
-    const [en, ja] = names(id);
+    const [en, ja] = names(s.slug, id);
     sets.push({ id, label: { en, ja }, zip: '/' + join(s.dir, f).replace(/^public\//, ''), scale, files });
   }
   sets.sort((a, b) => order(a.id) - order(b.id) || a.id.localeCompare(b.id, 'en', { numeric: true }));

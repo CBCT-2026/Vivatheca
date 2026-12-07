@@ -65,3 +65,10 @@ test('head and neck tiles open the full page viewer', async ({ page }) => {
   await page.goto('/show');
   await expect(page.locator('.quick-tile-link', { hasText: 'Ameloblastoma' })).toHaveAttribute('href', '/head-neck/ameloblastoma/#viewer');
 });
+
+test('vpi, ectopic-canine and dentigerous-cyst open show mode', async ({ page }) => {
+  await page.goto('/show');
+  await expect(page.locator('.quick-tile-link', { hasText: 'Velopharyngeal insufficiency' })).toHaveAttribute('href', '/show?model=vpi');
+  await expect(page.locator('.quick-tile-link', { hasText: 'Palatally displaced maxillary canine' })).toHaveAttribute('href', '/show?model=ectopic-canine');
+  await expect(page.locator('.quick-tile-link', { hasText: 'Dentigerous cyst' })).toHaveAttribute('href', '/show?model=dentigerous-cyst');
+});

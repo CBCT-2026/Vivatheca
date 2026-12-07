@@ -88,7 +88,7 @@ export function SlicesUI({ volumes, views, windows, labels }: Props) {
       script.src = '/vendor/niivue/niivue.umd.js';
       script.onload = ready;
       script.onerror = () => setStatus('failed');
-      document.head.append(script);
+      document.head.appendChild(script);
     }
     return () => { cancelled = true; };
   }, []);

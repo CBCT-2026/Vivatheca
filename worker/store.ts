@@ -179,11 +179,19 @@ function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
 }
 
-// Compares in constant time for equal lengths, so response timing does not reveal the token.
-function sameSecret(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
+// Compares SHA-256 digests in constant time, so response timing does not reveal token content or length.
+async function sameSecret(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(a)),
+    crypto.subtle.digest('SHA-256', enc.encode(b)),
+  ]);
+  const timingSafeEqual = (crypto.subtle as SubtleCrypto & { timingSafeEqual?: (x: ArrayBuffer, y: ArrayBuffer) => boolean }).timingSafeEqual;
+  if (timingSafeEqual) return timingSafeEqual.call(crypto.subtle, ha, hb);
+  const va = new Uint8Array(ha);
+  const vb = new Uint8Array(hb);
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < va.length; i++) diff |= va[i] ^ vb[i];
   return diff === 0;
 }
 
@@ -194,9 +202,16 @@ async function hash(text: string) {
   return [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function voterCookie(request: Request) {
+function readVoterCookie(request: Request): string | null {
   const m = (request.headers.get('Cookie') ?? '').match(/(?:^|;\s*)vt-voter=([a-f0-9-]{36})/);
-  return m ? { id: m[1], set: '' } : (() => { const id = crypto.randomUUID(); return { id, set: `vt-voter=${id}; Path=/; Max-Age=63072000; SameSite=Lax; Secure; HttpOnly` }; })();
+  return m ? m[1] : null;
+}
+
+function voterCookie(request: Request) {
+  const existing = readVoterCookie(request);
+  if (existing) return { id: existing, set: '' };
+  const id = crypto.randomUUID();
+  return { id, set: `vt-voter=${id}; Path=/; Max-Age=63072000; SameSite=Lax; Secure; HttpOnly` };
 }
 
 async function body(request: Request): Promise<Record<string, unknown>> {
@@ -223,10 +238,16 @@ export async function handleStoreApi(request: Request, env: StoreEnv): Promise<R
   if (!env.STORE) return json({ error: 'unavailable' }, 503);
   const store = client(env.STORE);
   const method = request.method;
-  // Writes must come from Vivatheca's own pages.
+  // Writes must come from Vivatheca's own pages (admin API uses explicit token header).
   if (method === 'POST') {
     const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return json({ error: 'origin' }, 403);
+    const fetchSite = request.headers.get('Sec-Fetch-Site');
+    if (path.startsWith('/api/admin')) {
+      if (origin && origin !== url.origin) return json({ error: 'origin' }, 403);
+    } else {
+      const sameOrigin = origin ? origin === url.origin : fetchSite === 'same-origin';
+      if (!sameOrigin) return json({ error: 'origin' }, 403);
+    }
   }
 
   if (path === '/api/stats' && method === 'GET') return json(await store.stats());
@@ -240,9 +261,9 @@ export async function handleStoreApi(request: Request, env: StoreEnv): Promise<R
   }
 
   if (path === '/api/requests' && method === 'GET') {
-    const voter = voterCookie(request);
-    const data = await store.requests(await hash(voter.id));
-    return json(data, 200, voter.set ? { 'Set-Cookie': voter.set } : {});
+    const existing = readVoterCookie(request);
+    const data = await store.requests(existing ? await hash(existing) : '');
+    return json(data);
   }
   if (path === '/api/requests/vote' && method === 'POST') {
     if (!allowed(request, 30)) return json({ ok: false }, 429);
@@ -300,7 +321,7 @@ export async function handleStoreApi(request: Request, env: StoreEnv): Promise<R
     // Authorization header while it is on. A Bearer header still works when the gate is off.
     const bearer = request.headers.get('Authorization') ?? '';
     const token = request.headers.get('X-Admin-Token') ?? (bearer.startsWith('Bearer ') ? bearer.slice(7) : '');
-    if (!allowed(request, 30) || !sameSecret(token, env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401);
+    if (!allowed(request, 30) || !(await sameSecret(token, env.ADMIN_TOKEN))) return json({ error: 'auth' }, 401);
     if (path === '/api/admin/pending' && method === 'GET') return json({ items: await store.pending() });
     if (path === '/api/admin/survey' && method === 'GET') return json(await store.survey());
     if (path === '/api/admin/survey/remove' && method === 'POST') {

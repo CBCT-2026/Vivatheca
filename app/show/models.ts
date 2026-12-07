@@ -41,6 +41,19 @@ export const showSpecs: Record<string, ShowSpec> = {
   prosthodontic: { orbit: '20deg 65deg auto', views: [
     ['dentate', 'withTeeth'], ['edentulous', 'noTeeth'], ['denture', 'denture'], ['overdenture', 'implantDenture'],
   ].map(([id, label]) => ({ id, glb: `/prosthodontic/models/${id}-whole.glb`, label })) },
+  vpi: { orbit: '-90deg 85deg auto', views: [
+    ['speech', 'Speaking'], ['rest', 'Breathing'], ['vpi', 'Speaking with VPI'],
+    ['furlow', 'Palate re-repair'], ['flap', 'Pharyngeal flap'], ['sphincter', 'Sphincter pharyngoplasty'],
+  ].map(([id, label]) => ({ id, glb: `/vpi/models/${id}-cut.glb`, label })) },
+  'ectopic-canine': { orbit: '-40deg 100deg auto', views: [
+    ['normal', 'normal'], ['palatal', 'Palate side'], ['extracted', 'Baby tooth out'],
+  ].map(([id, label]) => ({ id, glb: `/ectopic-canine/models/${id}.glb`, label })) },
+  'dentigerous-cyst': { orbit: '30deg 60deg auto', views: [
+    { id: 'normal', glb: '/dentigerous-cyst/models/normal-whole.glb', label: 'normal' },
+    { id: 'cyst', glb: '/dentigerous-cyst/models/cyst-whole.glb', label: 'Cyst' },
+    { id: 'normal-cut', glb: '/dentigerous-cyst/models/normal-cut.glb', label: 'Normal, cut open' },
+    { id: 'cyst-cut', glb: '/dentigerous-cyst/models/cyst-cut.glb', label: 'Cyst, cut open' },
+  ] },
   'alveolar-bone-graft': { views: [
     { id: 'before', glb: '/models/abg/abg-1-pre-op.glb', label: 'abgBefore' },
     { id: 'graft', glb: '/models/abg/abg-2-during-braces.glb', label: 'abgGraft' },

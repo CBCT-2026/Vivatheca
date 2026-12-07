@@ -72,6 +72,7 @@ export const orthoSources: Source[] = [
   { id: 9, text: 'Australian Society of Orthodontists (Orthodontics Australia). Jaw surgery and braces. (Accessed 5 November 2026.)', href: 'https://orthodonticsaustralia.org.au/jaw-surgery-braces' },
   { id: 10, text: 'Ireland AJ, Cunningham SJ, Petrie A, et al. An index of orthognathic functional treatment need (IOFTN). J Orthod. 2014;41(2):77-83.', href: 'https://doi.org/10.1179/1465313314Y.0000000100' },
   { id: 11, text: 'Cambridge University Hospitals NHS Foundation Trust. Jaw or chin corrective surgery (orthognathic surgery): patient information and consent. (Accessed 5 November 2026.)', href: 'https://www.cuh.nhs.uk/patient-information/patient-information-and-consent-to-jaw-or-chin-corrective-surgery-orthognathic-surgery/' },
+  { id: 12, text: 'Rude K, Svensson P, Starch-Jensen T. Neurosensory disturbances after bilateral sagittal split osteotomy using piezoelectric surgery: a systematic review. J Oral Maxillofac Surg. 2019;77(2):380-390.', href: 'https://doi.org/10.1016/j.joms.2018.06.029' },
 ];
 
 // Sources for the student guide to oroantral communication and fistula (/learn/oroantral).

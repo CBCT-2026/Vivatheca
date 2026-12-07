@@ -24,7 +24,8 @@ export function Moderation() {
   }
 
   async function act(item: Pending, action: 'approve' | 'remove') {
-    await fetch('/api/admin/moderate', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': key }, body: JSON.stringify({ kind: item.kind, id: item.id, action }) });
+    const res = await fetch('/api/admin/moderate', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': key }, body: JSON.stringify({ kind: item.kind, id: item.id, action }) }).catch(() => null);
+    if (!res || !res.ok) { setState(res?.status === 503 ? 'off' : 'wrong'); return; }
     setItems((list) => (list ?? []).filter((x) => x.id !== item.id));
   }
 

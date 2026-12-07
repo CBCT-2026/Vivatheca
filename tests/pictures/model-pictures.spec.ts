@@ -76,7 +76,7 @@ for (const shot of SHOTS) {
     await box.evaluate((keep: HTMLElement) => {
       const style = document.createElement('style');
       style.textContent = '[data-pictures-hide]{visibility:hidden!important}';
-      document.head.append(style);
+      document.head.appendChild(style);
       for (const el of document.body.querySelectorAll<HTMLElement>('*')) {
         if (el === keep || el.contains(keep) || (keep.contains(el) && el.tagName === 'CANVAS')) continue;
         el.setAttribute('data-pictures-hide', '');
