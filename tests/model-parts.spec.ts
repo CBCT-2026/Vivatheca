@@ -55,4 +55,10 @@ test('wisdom tooth compare viewer hides a part on both models and restores trans
   });
   expect(restoredAlpha).toBeGreaterThan(0.1);
   expect(restoredAlpha).toBeLessThan(0.5);
+
+  await page.getByRole('button', { name: 'Normal', exact: true }).click();
+  await expect(parts.getByRole('button', { name: 'Outer head', exact: true })).toHaveCount(0);
+  await expect(parts.getByRole('button', { name: 'Bone', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Side by side', exact: true }).click();
+  await expect(parts.getByRole('button', { name: 'Outer head', exact: true })).toBeVisible();
 });

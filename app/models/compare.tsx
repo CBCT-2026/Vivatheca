@@ -125,7 +125,7 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
           </figure>
         ))}
       </div>
-      <div className="compare-parts"><PartsPanel getViewers={() => [left, right]} names={partNames} groups={partGroups} version={loads} /></div>
+      <div className="compare-parts"><PartsPanel getViewers={() => (mode === 'impacted' ? [left] : mode === 'normal' ? [right] : [left, right])} names={partNames} groups={partGroups} version={`${loads}:${mode}`} /></div>
       <p className="model-help compare-help"><Ruby text={c.help} /></p>
     </div>
   );

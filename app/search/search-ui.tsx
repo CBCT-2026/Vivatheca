@@ -42,8 +42,15 @@ export function SearchUI({ locale, translations }: { locale: string; translation
           return result;
         },
       });
+      const form = element.querySelector('form');
+      if (form) form.addEventListener('submit', (e) => e.preventDefault());
+      const clearBtn = element.querySelector<HTMLButtonElement>('.pagefind-ui__search-clear');
+      if (clearBtn) clearBtn.type = 'button';
       const input = element.querySelector('input');
-      if (input) input.focus();
+      if (input) {
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+        input.focus();
+      }
       // /search?q=… opens with that search already run, so a search can be linked or bookmarked.
       const q = new URLSearchParams(window.location.search).get('q')?.trim();
       if (q && ui && typeof ui.triggerSearch === 'function') ui.triggerSearch(q);

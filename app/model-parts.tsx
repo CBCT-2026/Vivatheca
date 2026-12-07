@@ -100,7 +100,7 @@ const colourOf = (material?: Material) => {
 // Buttons to hide or show each named part on one or more viewers (side-by-side viewers share the choice).
 // `names` lists the parts that get a button, in order; parts missing from the current model are left out.
 // `groups` lets one button drive several materials (a part that is named differently in each model).
-export function PartsPanel({ getViewers, names, version, groups }: { getViewers: () => (ModelViewerElement | null)[]; names: string[]; version: number; groups?: Record<string, string[]> }) {
+export function PartsPanel({ getViewers, names, version, groups }: { getViewers: () => (ModelViewerElement | null)[]; names: string[]; version: number | string; groups?: Record<string, string[]> }) {
   const { t } = useI18n();
   const p = t.parts;
   const [hidden, setHidden] = useState<string[]>([]);

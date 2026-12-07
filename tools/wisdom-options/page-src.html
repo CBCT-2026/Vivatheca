@@ -23,7 +23,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('/development/vendor/d
 <link rel="stylesheet" href="/development/style.css">
 <style>
   /* Show only the visitor's language (the language switcher buttons always show). */
-  html[lang="en"] [lang="ja"]:not(#langs button), html[lang="ja"] [lang="en"]:not(#langs button), html[lang="vi"] [lang="ja"]:not(#langs button) { display: none !important; }
+  html[lang="en"] [lang="ja"]:not(#langs *), html[lang="en"] [lang="vi"]:not(#langs *), html[lang="ja"] [lang="en"]:not(#langs *), html[lang="ja"] [lang="vi"]:not(#langs *), html[lang="vi"] [lang="ja"]:not(#langs *) { display: none !important; }
   main { max-width: 1120px; }
   main > section, main > p, main > h1, .intro { max-width: 760px; }
   main > section.options, main > section.compare-wrap { max-width: none; }
@@ -396,7 +396,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('/development/vendor/d
     <p lang="en"><span class="status">Not yet clinically reviewed.</span> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></p>
     <p lang="vi"><span class="status">Chưa được thẩm định lâm sàng.</span> Mô hình chỉ dùng cho giáo dục. Mô hình thể hiện giải phẫu hoặc bệnh lý điển hình, không phải của bệnh nhân thật nào, đã được đơn giản hóa và có thể có sai sót. Không dùng để chẩn đoán, lập kế hoạch điều trị, làm máng hướng dẫn phẫu thuật hoặc dùng trong hay trên cơ thể. <a href="/disclaimer">Toàn văn tuyên bố miễn trừ trách nhiệm</a></p>
     <p lang="ja" class="small"><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a>　この{日本語|にほんご}{訳|やく}は{参考|さんこう}{訳|やく}です。{英語|えいご}{版|ばん}と{内容|ないよう}が{異|こと}なる{場合|ばあい}は、{英語|えいご}{版|ばん}が{優先|ゆうせん}します。このページの{日本語|にほんご}はまだ{日本語|にほんご}を{母語|ぼご}とする{医療者|いりょうしゃ}の{確認|かくにん}を{受|う}けていません。</p>
-    <p lang="en" class="small">Vietnamese on this page is an unreviewed draft; the English version prevails.</p>
+    <p lang="vi" class="small">Vietnamese on this page is an unreviewed draft; the English version prevails.</p>
     <p class="small credit">3D models: made by Vivatheca from its impacted wisdom tooth model (modelled from scratch; no third-party mesh). Changed: the wisdom tooth is cut, moved or removed, and a shape marking the removed bone is added. These models are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Downloads of the base model: <a href="/models/impacted-wisdom-tooth">impacted wisdom tooth page</a>.</p>
   </section>
 

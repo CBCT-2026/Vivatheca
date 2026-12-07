@@ -24,7 +24,9 @@ export default async function PrintPage() {
       <p className="prototype-note"><strong><Ruby text={t.disclaimer.notReviewed} /></strong> <Ruby text={t.disclaimer.model} /> <a href={disclaimerHref}><Ruby text={t.disclaimer.full} /></a></p>
       <p className="detail-note"><strong><Ruby text={p.notTested} /></strong> <Ruby text={p.safety} /></p>
       <div id="vt-printer" className="printer" data-lang={locale} data-text={JSON.stringify(p)} data-titles={JSON.stringify(titles)} data-licences={JSON.stringify(licences)}
-        data-status={plainText(t.disclaimer.notReviewed)} data-disclaimer={plainText(t.disclaimer.model)} />
+        data-status={plainText(t.disclaimer.notReviewed)} data-disclaimer={plainText(t.disclaimer.model)}>
+        <p className="detail-note" role="status"><Ruby text={t.compare.loading} /></p>
+      </div>
       <AfterHydration src="/print/printer.js" />
       <section aria-labelledby="print-settings">
         <h2 id="print-settings"><Ruby text={p.settingsHeading} /></h2>

@@ -144,6 +144,37 @@
   if (langs) {
     new MutationObserver(buildMenu).observe(langs, { childList: true });
     buildMenu();
+    const ensureLangs = () => {
+      if (langs.children.length) return;
+      const cur = document.documentElement.lang === 'ja' ? 'ja' : document.documentElement.lang === 'vi' ? 'vi' : 'en';
+      const setCookie = (n, v) => { document.cookie = n + '=' + v + '; path=/; max-age=31536000; samesite=lax'; };
+      [['en', 'English'], ['ja', '日本語'], ['vi', 'Tiếng Việt']].forEach(([code, name]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.lang = code; b.textContent = name;
+        b.setAttribute('aria-pressed', String(code === cur));
+        b.addEventListener('click', () => {
+          if (code === cur) return;
+          setCookie('vivatheca-lang', code);
+          location.reload();
+        });
+        langs.append(b);
+      });
+      if (cur === 'ja') {
+        const f = document.createElement('button');
+        f.type = 'button'; f.textContent = 'ふりがな';
+        f.setAttribute('aria-pressed', String(document.documentElement.dataset.furigana !== 'off'));
+        f.addEventListener('click', () => {
+          const on = document.documentElement.dataset.furigana === 'off';
+          document.documentElement.dataset.furigana = on ? 'on' : 'off';
+          setCookie('vivatheca-furigana', on ? 'on' : 'off');
+          f.setAttribute('aria-pressed', String(on));
+        });
+        langs.append(f);
+      }
+      buildMenu();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(ensureLangs, 0));
+    else setTimeout(ensureLangs, 0);
     document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.vt-lang-menu')) closeMenu(); });
     document.addEventListener('keydown', (e) => {
       const trigger = langs.querySelector('.vt-lang-trigger');

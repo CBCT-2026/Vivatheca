@@ -1351,7 +1351,7 @@ window.VT_VIDEOS = {
      ]
     },
     {
-     "text": "The red part is the nerve.",
+     "text": "The yellow part is the nerve.",
      "cite": []
     },
     {

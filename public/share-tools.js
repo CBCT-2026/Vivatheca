@@ -37,6 +37,7 @@
     offline: ['Save for offline', 'オフライン{用|よう}に{保存|ほぞん}', 'Lưu để dùng ngoại tuyến'],
     offlineBusy: ['Saving this model on this device…', 'この{端末|たんまつ}に{保存|ほぞん}しています…', 'Đang lưu mô hình này trên thiết bị…'],
     offlineDone: ['Saved on this device. This page and its model now open without internet. Nothing is sent to Vivatheca.', 'この{端末|たんまつ}に{保存|ほぞん}しました。インターネットがなくても、このページと{模型|もけい}を{開|ひら}けます。Vivathecaには{何|なに}も{送|おく}られません。', 'Đã lưu trên thiết bị này. Trang này và mô hình của nó giờ mở được khi không có internet. Không có gì được gửi đến Vivatheca.'],
+    offlineSaved: ['Saved for offline', 'オフライン{保存|ほぞん}{済|ず}み', 'Đã lưu ngoại tuyến'],
     offlineNo: ['This browser cannot save pages for offline use.', 'このブラウザはオフライン{保存|ほぞん}に{対応|たいおう}していません。', 'Trình duyệt này không lưu được trang để dùng ngoại tuyến.'],
     pictureDone: ['Picture saved. The credit and disclaimer are printed under the model.', '{画像|がぞう}を{保存|ほぞん}しました。{模型|もけい}の{下|した}にクレジットと{免責|めんせき}{事項|じこう}が{入|はい}っています。', 'Đã lưu ảnh. Ghi công và tuyên bố miễn trừ trách nhiệm được in bên dưới mô hình.'],
     steps: ['Picture steps (no words)', '{絵|え}だけの{手順|てじゅん}{図|ず}', 'Ảnh từng bước (không có chữ)'],
@@ -181,9 +182,14 @@
       visible: () => mv.offsetParent !== null && !mv.closest('[hidden]'),
       capture: async () => {
         // On a slow device model-viewer lowers its render scale (a static on the element class), and toBlob
-        // then returns a cropped, off-centre picture. Render at full scale for the capture, then restore it.
+        // then returns a cropped, off-centre picture. Render at full scale and wait two frames before capture.
         const C = mv.constructor, scale = C.minimumRenderScale;
-        if (scale !== 1) { C.minimumRenderScale = 1; if (mv.jumpCameraToGoal) mv.jumpCameraToGoal(); await sleep(400); }
+        if (scale !== 1) {
+          C.minimumRenderScale = 1;
+          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          await sleep(250);
+        }
         const blob = await mv.toBlob({ mimeType: 'image/png', idealAspect: false }).finally(() => { if (scale === undefined) delete C.minimumRenderScale; else C.minimumRenderScale = scale; });
         return await createImageBitmap(blob);
       },
@@ -336,6 +342,7 @@
     const footer = pad * 2 + lines.length * fs * 1.45;
     c.width = W; c.height = Math.round(rows * ch + footer);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#edf1f5'; ctx.fillRect(0, 0, W, Math.round(rows * ch));
     images.forEach((img, k) => {
       const x = (k % cols) * cell, y = Math.floor(k / cols) * ch;
       ctx.drawImage(img, x, y, cell, ch);
@@ -391,7 +398,7 @@
     if (pack.length >= PACK_MAX) return 0;
     const k = Math.min(1, 1200 / src.width);
     const c = doc.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
-    const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#edf1f5'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
     pack.push({ ...item, img: c.toDataURL('image/jpeg', 0.85), added: Date.now() });
     try { sessionStorage.setItem(PACK_KEY, JSON.stringify(pack)); } catch (e) { return -1; }
     return pack.length;
@@ -403,7 +410,7 @@
     const shot = await captureVisible(group);
     const k = Math.min(1, 1600 / shot.width);
     const base = doc.createElement('canvas'); base.width = Math.round(shot.width * k); base.height = Math.round(shot.height * k);
-    const bctx = base.getContext('2d'); bctx.fillStyle = '#ffffff'; bctx.fillRect(0, 0, base.width, base.height); bctx.drawImage(shot, 0, 0, base.width, base.height);
+    const bctx = base.getContext('2d'); bctx.fillStyle = '#edf1f5'; bctx.fillRect(0, 0, base.width, base.height); bctx.drawImage(shot, 0, 0, base.width, base.height);
     const label = viewLabel(group);
     const view = after.viewUrl();
     const box = doc.createElement('div');
@@ -650,6 +657,8 @@
           const page = new URL(location.href); page.hash = '';
           await (await caches.open('vt-pages')).add(new Request(page.toString(), { credentials: 'same-origin' }));
           await Promise.all([...urls].map((u) => fetch(u, { credentials: 'same-origin' }).catch(() => {})));
+          b.setAttribute('aria-pressed', 'true');
+          b.innerHTML = say('offlineSaved');
           tell('offlineDone');
         } catch (err) { tell('failed'); }
         b.disabled = false;

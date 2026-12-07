@@ -446,6 +446,11 @@
     // An opened label (tapped on a phone) is placed first, so it gets the room it needs.
     const rank = (it) => (it.c.classList.contains('open') ? -1 : it.prio);
     live.sort((a, c) => rank(a) - rank(c));
+    // On narrow phone viewers, keep the 4 highest-priority labels so callouts never crowd controls.
+    if (compact && live.length > 4) {
+      live.slice(4).forEach(hideItem);
+      live.length = 4;
+    }
     const placed = [], lines = [];
     live.forEach((it) => {
       const { x, y, w, h } = it;
@@ -462,11 +467,13 @@
       cands.forEach((r) => {
         r.w = w; r.h = h;
         if (r.x < pad || r.y < pad || r.x + w > W - pad || r.y + h > H - pad) return;
-        if (blocks.some((o) => hit(r, o, 4)) || placed.some((o) => hit(r, o, 4))) return;
+        if (blocks.some((o) => hit(r, o, 10)) || placed.some((o) => hit(r, o, 6))) return;
         const a = [x, y], e = near(r, x, y);
         const len = Math.hypot(e[0] - x, e[1] - y);
         if (len < 24) return;
-        let cost = cover(r) * 400 + len * 0.35;
+        let cost = cover(r) * 400 + len * (compact ? 0.75 : 0.45);
+        // Keep labels on the same horizontal side as their spot on narrow viewers instead of crossing the jaw.
+        if (compact && ((x < W * 0.45 && r.x > W * 0.52) || (x > W * 0.55 && r.x + w < W * 0.48))) cost += 220;
         live.forEach((o) => { if (o !== it && o.x > r.x - 4 && o.x < r.x + w + 4 && o.y > r.y - 4 && o.y < r.y + h + 4) cost += 300; });
         placed.forEach((o) => { if (segRect(a, e, o)) cost += 250; });
         lines.forEach(([p, q]) => { if (cross2(a, e, p, q)) cost += 120; });

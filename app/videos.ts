@@ -1356,7 +1356,7 @@ export const videos: Record<string, ModelVideo> = {
      ]
     },
     {
-     "text": "The red part is the nerve.",
+     "text": "The yellow part is the nerve.",
      "cite": []
     },
     {

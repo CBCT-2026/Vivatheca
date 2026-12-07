@@ -1148,7 +1148,7 @@ const en = {
     heading: 'Watch: a short video about this model',
     meta: '{s} seconds · computer voice · subtitles',
     says: 'What the video says',
-    voice: 'The voice is made by a computer (Kokoro-82M text to speech). The video shows the same 3D model as this page. It is made in the same way as the narrated video for the Vivatheca wisdom tooth model.',
+    voice: 'The voice is made by a computer (Kokoro-82M text to speech). The video shows an educational 3D view of this condition and may show an earlier version of the model on this page.',
     sources: 'Sources for the video',
     label: 'Narrated video: ',
     noVideo: 'Your browser cannot play this video.',
