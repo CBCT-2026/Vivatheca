@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: fsfe/reuse-action@v5
+      - uses: fsfe/reuse-action@v6
   search-index:
     # The Pagefind index in public/pagefind is committed; this job rebuilds it and fails if it is stale.
     runs-on: ubuntu-latest
