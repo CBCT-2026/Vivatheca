@@ -7,17 +7,27 @@ import { catalogue } from '../models/catalogue';
 // Models whose viewer needs its own code (the three.js head and neck cases) have no entry
 // and open their full page at the viewer instead (quickHref).
 export type ShowView = { id: string; glb: string; label: string; age?: string; step?: number; hide?: string[]; orbit?: string; target?: string };
-export type ShowSpec = { orbit?: string; target?: string; views: ShowView[] };
+export type ShowLayer = { key: string; materials: string[] };
+export type ShowSpec = { orbit?: string; target?: string; views: ShowView[]; layers?: ShowLayer[] };
 
 const d = '/development/models/';
 const ortho = '/orthognathic/models/';
 const abgOptions = ['option-implant', 'option-bridge', 'option-denture'];
 
 export const showSpecs: Record<string, ShowSpec> = {
-  'impacted-wisdom-tooth': { orbit: '90deg 80deg auto', views: [
-    { id: 'impacted', glb: '/models/impacted-molar-half-head.glb', label: 'impacted', orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m' },
-    { id: 'normal', glb: '/models/wisdom-tooth-normal.glb', label: 'normal', orbit: '90deg 80deg auto', target: 'auto auto auto' },
-  ] },
+  'impacted-wisdom-tooth': {
+    orbit: '86deg 88deg 0.25m',
+    target: '0.028m 0.004m -0.002m',
+    views: [
+      { id: 'impacted', glb: '/models/impacted-molar-half-head.glb', label: 'impacted', orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m' },
+      { id: 'normal', glb: '/models/wisdom-tooth-normal-half-head.glb', label: 'normal', orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m' },
+    ],
+    layers: [
+      { key: 'ghost_head', materials: ['ghost_head'] },
+      { key: 'gum', materials: ['gum'] },
+      { key: 'bone', materials: ['mandible', 'mandible_cut_faces', 'skull'] },
+    ],
+  },
   'dental-development': { orbit: '-90deg 80deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age })) },
   periodontitis: { orbit: '-35deg 75deg auto', views: [
     { id: 'healthy', glb: '/periodontitis/models/healthy.glb', label: 'healthy' },

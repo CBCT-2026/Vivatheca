@@ -114,10 +114,18 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Vivatheca", "Tooth models: University of Dundee, School of Dentistry (Sketchfab), CC BY 4.0", "Mandible, teeth and canal geometry derived from STS-Tooth CBCT ROI_L_006 (Wang et al., Sci Data 2025, CC BY 4.0), segmented with DentalSegmentator (Dot et al., J Dent 2024, CC BY 4.0). Modified: smoothed, filled, recontoured, sockets added, cut with a window"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Impacted wisdom tooth left half-head model (version 2.0): combines CC BY 4.0, CC0 1.0 and Z-Anatomy CC BY-SA 4.0,
-# so the derived GLB, label anchors and render are licensed under CC BY-SA 4.0.
+# Impacted and matched normal wisdom tooth left half-head models and multi-part STL sets (version 2.1):
+# combines CC BY 4.0, CC0 1.0 and Z-Anatomy CC BY-SA 4.0, so the derived GLBs, label anchors, STL zips and render are CC BY-SA 4.0.
 [[annotations]]
-path = ["public/models/impacted-molar-half-head.glb", "public/model-labels/models/impacted-molar-half-head.json", "public/assets/renders/wisdom-tooth-half-head.webp"]
+path = [
+  "public/models/impacted-molar-half-head.glb",
+  "public/model-labels/models/impacted-molar-half-head.json",
+  "public/models/wisdom-tooth-normal-half-head.glb",
+  "public/model-labels/models/wisdom-tooth-normal-half-head.json",
+  "public/models/vivatheca-wisdom-tooth-impacted-stl.zip",
+  "public/models/vivatheca-wisdom-tooth-normal-stl.zip",
+  "public/assets/renders/wisdom-tooth-half-head.webp",
+]
 precedence = "override"
 SPDX-FileCopyrightText = [
   "2026 Vivatheca",

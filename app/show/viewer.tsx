@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { disclaimerHref } from '../disclaimer-text';
 import { useI18n } from '../i18n/context';
 import { format } from '../i18n/dictionaries';
@@ -28,7 +28,10 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
   const [canFull, setCanFull] = useState(false);
   const start = Math.max(0, spec.views.findIndex((v) => v.id === initialView));
   const [index, setIndex] = useState(start);
+  const [hiddenLayers, setHiddenLayers] = useState<string[]>([]);
+  const hiddenLayersRef = useRef<string[]>([]);
   const view = spec.views[index];
+  const layers = useMemo(() => spec.layers ?? [], [spec.layers]);
 
   const labelOf = useCallback((v: ShowView) => {
     if (v.age) return format(s.age, { n: v.age.replace('.5', '½') });
@@ -46,17 +49,25 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     return () => { active = false; document.removeEventListener('fullscreenchange', onFull); };
   }, []);
 
-  // Hide the overlays the full page only shows on request, each time a model loads.
+  // Hide default overlays and reapply any toggled quick layers each time a model loads.
   useEffect(() => {
     const el = viewer.current;
     if (!el || !ready) return;
-    const onLoad = () => { (view.hide ?? []).forEach((name) => showPart(el, name, false)); setLoading(false); setFailed(false); };
+    const onLoad = () => {
+      (view.hide ?? []).forEach((name) => showPart(el, name, false));
+      const hidden = hiddenLayersRef.current;
+      layers.forEach((layer) => {
+        if (hidden.includes(layer.key)) layer.materials.forEach((m) => showPart(el, m, false));
+      });
+      setLoading(false);
+      setFailed(false);
+    };
     const onError = () => { setLoading(false); setFailed(true); };
     el.addEventListener('load', onLoad);
     el.addEventListener('error', onError);
     if (el.loaded) onLoad();
     return () => { el.removeEventListener('load', onLoad); el.removeEventListener('error', onError); };
-  }, [ready, view]);
+  }, [ready, view, layers]);
 
   // Keep the chosen view in the address, so a bookmark or shared link opens on it.
   const choose = useCallback((i: number) => {
@@ -78,11 +89,25 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     return () => window.removeEventListener('keydown', onKey);
   }, [choose, index]);
 
+  const toggleLayer = (key: string) => {
+    const next = hiddenLayers.includes(key) ? hiddenLayers.filter((k) => k !== key) : [...hiddenLayers, key];
+    hiddenLayersRef.current = next;
+    setHiddenLayers(next);
+    const el = viewer.current;
+    const layer = layers.find((l) => l.key === key);
+    if (el && layer) layer.materials.forEach((m) => showPart(el, m, !next.includes(key)));
+  };
+
   const reset = () => {
     const el = viewer.current;
     if (!el) return;
     el.cameraOrbit = view.orbit ?? spec.orbit ?? '0deg 75deg auto';
     el.cameraTarget = view.target ?? spec.target ?? 'auto auto auto';
+    if (hiddenLayersRef.current.length) {
+      hiddenLayersRef.current = [];
+      setHiddenLayers([]);
+      layers.forEach((layer) => layer.materials.forEach((m) => showPart(el, m, true)));
+    }
   };
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -126,9 +151,22 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
       </div>
 
       <div className="show-controls">
-        {spec.views.length > 1 ? (
-          <div className="show-views" role="group" aria-label={plain(s.viewsLabel)}>
-            {spec.views.map((v, i) => <button key={v.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}><Ruby text={labelOf(v)} /></button>)}
+        {spec.views.length > 1 || layers.length > 0 ? (
+          <div className="show-controls-row">
+            {spec.views.length > 1 ? (
+              <div className="show-views" role="group" aria-label={plain(s.viewsLabel)}>
+                {spec.views.map((v, i) => <button key={v.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}><Ruby text={labelOf(v)} /></button>)}
+              </div>
+            ) : null}
+            {layers.length > 0 ? (
+              <div className="show-layers" role="group" aria-label={plain(t.parts.group)}>
+                {layers.map((layer) => (
+                  <button key={layer.key} type="button" aria-pressed={!hiddenLayers.includes(layer.key)} onClick={() => toggleLayer(layer.key)}>
+                    <Ruby text={t.parts.names[layer.key] ?? layer.key} />
+                  </button>
+                ))}
+              </div>
+            ) : null}
           </div>
         ) : null}
         <p className="show-hint"><Ruby text={s.hint} /></p>

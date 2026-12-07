@@ -7,9 +7,12 @@
     "ja": "{正常|せいじょう}"
    },
    "zip": "/models/vivatheca-wisdom-tooth-normal-stl.zip",
-   "scale": 1,
+   "scale": 1.5,
    "files": [
-    "wisdom-tooth-normal.stl"
+    "bone.stl",
+    "teeth.stl",
+    "wisdom-tooth.stl",
+    "nerve.stl"
    ]
   },
   {
@@ -19,9 +22,12 @@
     "ja": "{埋伏|まいふく}"
    },
    "zip": "/models/vivatheca-wisdom-tooth-impacted-stl.zip",
-   "scale": 1,
+   "scale": 1.5,
    "files": [
-    "impacted-molar.stl"
+    "bone.stl",
+    "teeth.stl",
+    "wisdom-tooth.stl",
+    "nerve.stl"
    ]
   }
  ],

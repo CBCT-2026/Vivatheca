@@ -19,7 +19,7 @@ test('wisdom tooth page compares impacted and normal models with downloads and d
   await expect(page.getByRole('heading', { name: 'Mesioangular impacted mandibular third molar', level: 1 })).toBeVisible();
   const viewers = page.locator('model-viewer');
   await expect(viewers).toHaveCount(2);
-  await expect.poll(() => viewers.nth(1).evaluate((element) => (element as HTMLElement & { src: string }).src), { timeout: 20_000 }).toContain('/models/wisdom-tooth-normal.glb');
+  await expect.poll(() => viewers.nth(1).evaluate((element) => (element as HTMLElement & { src: string }).src), { timeout: 20_000 }).toContain('/models/wisdom-tooth-normal-half-head.glb');
 
   await page.getByRole('button', { name: 'Normal', exact: true }).click();
   await expect(page.locator('.compare').getByText('Impacted (mesioangular)', { exact: true })).toBeHidden();
@@ -27,7 +27,7 @@ test('wisdom tooth page compares impacted and normal models with downloads and d
   await page.getByRole('button', { name: 'Side by side' }).click();
   await expect(page.getByRole('checkbox', { name: 'Turn both together' })).toBeChecked();
 
-  for (const href of ['/models/impacted-molar-half-head.glb', '/models/vivatheca-wisdom-tooth-impacted-stl.zip', '/models/wisdom-tooth-normal.glb', '/models/vivatheca-wisdom-tooth-normal-stl.zip']) {
+  for (const href of ['/models/impacted-molar-half-head.glb', '/models/vivatheca-wisdom-tooth-impacted-stl.zip', '/models/wisdom-tooth-normal-half-head.glb', '/models/vivatheca-wisdom-tooth-normal-stl.zip']) {
     await expect(page.locator(`a[href="${href}"][download]`)).toHaveCount(1);
     const response = await page.request.get(href);
     expect(response.status()).toBe(200);
