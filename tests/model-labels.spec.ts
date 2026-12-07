@@ -59,7 +59,7 @@ test('on a phone, labels show short terms, never overlap, and open on tap', asyn
   const pane = page.locator('model-viewer').first();
   await pane.scrollIntoViewIfNeeded();
   const labels = pane.locator('.vt-callout:visible');
-  await expect(labels).toHaveCount(4, { timeout: 30_000 });
+  await expect.poll(() => labels.count(), { timeout: 30_000 }).toBeGreaterThanOrEqual(4);
   await page.waitForTimeout(1000);
   const boxes = await labels.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {

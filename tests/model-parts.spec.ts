@@ -34,11 +34,25 @@ test('head and neck case viewer lists its parts', async ({ page }) => {
   await expect(panel.getByRole('button', { name: 'Teeth' })).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('wisdom tooth compare viewer hides a part on both models', async ({ page }) => {
+test('wisdom tooth compare viewer hides a part on both models and restores translucent outer head', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/models/impacted-wisdom-tooth');
   const parts = page.locator('.compare-parts');
   await expect(parts.getByRole('button', { name: 'Bone', exact: true })).toBeVisible({ timeout: 30_000 });
   await parts.getByRole('button', { name: 'Bone', exact: true }).click();
   await expect(parts.getByRole('button', { name: 'Bone', exact: true })).toHaveAttribute('aria-pressed', 'false');
+
+  const outerHead = parts.getByRole('button', { name: 'Outer head', exact: true });
+  await expect(outerHead).toBeVisible();
+  await outerHead.click();
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'false');
+  await outerHead.click();
+  await expect(outerHead).toHaveAttribute('aria-pressed', 'true');
+  const restoredAlpha = await page.locator('model-viewer').first().evaluate((el) => {
+    const mv = el as HTMLElement & { model?: { materials: Array<{ name: string; pbrMetallicRoughness: { baseColorFactor: number[] } }> } };
+    const mat = mv.model?.materials.find((m) => m.name === 'ghost_head');
+    return mat?.pbrMetallicRoughness.baseColorFactor[3] ?? -1;
+  });
+  expect(restoredAlpha).toBeGreaterThan(0.1);
+  expect(restoredAlpha).toBeLessThan(0.5);
 });

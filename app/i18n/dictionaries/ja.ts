@@ -1356,6 +1356,7 @@ const ja: Dictionary = {
     sourcesNote: 'Vivathecaの{創設者|そうせつしゃ}、CBCT-2026が{一|いち}から{作成|さくせい}しました。{他|ほか}の{団体|だんたい}やライブラリの{形状|けいじょう}データは{使|つか}っていません。{下|した}の{出典|しゅってん}は、この{模型|もけい}が{示|しめ}す{解剖|かいぼう}と{用語|ようご}の{裏付|うらづ}けです。{患者|かんじゃ}のスキャンや、これらの{研究|けんきゅう}の{計測値|けいそくち}から{作|つく}ったものではありません。{出典|しゅってん}は{英語|えいご}です。',
     changelogHeading: '{変更|へんこう}{履歴|りれき}',
     changelog: [
+      { version: '2.0', text: 'Rebuilt the impacted wisdom tooth model as a full rotatable left half-head with a toggleable translucent outer head profile (MakeHuman CC0), left half-skull and opposing upper teeth (BodyParts3D CC BY 4.0), smooth left mandible with an unbroken buccal window and mental foramen (Z-Anatomy CC BY-SA 4.0), scalloped upper and lower gums, branching mental nerve and vessels, and the University of Dundee lower teeth with the impacted third molar and inferior alveolar nerve, artery and vein.' },
       { version: '1.4', text: 'The impacted model is rebuilt from a CBCT scan and real scanned teeth: jaw bone with a cut-away window, the inferior alveolar nerve, artery and vein passing between the roots, and erupted first and second molars with the bone crest 1.06 mm below the cement-enamel junction. The matched normal and the STL download are unchanged. The gum is not shown yet. The page text, sources and licence for the impacted GLB (CC BY 4.0) are updated.' },
       { version: '1.3', text: '{歯|は}を{自然|しぜん}な{白|しろ}い{歯|は}の{色|いろ}に、{下歯槽|かしそう}{神経|しんけい}を{黄色|きいろ}にしました。{骨|ほね}の{色|いろ}は{変|か}わりません。' },
       { version: '1.2', text: '{歯|は}を{骨|ほね}より{少|すこ}し{明|あか}るい{歯|は}の{色|いろ}にしました（ほかのVivatheca{模型|もけい}と{同|おな}じ）。STLファイルは、{確認|かくにん}{状況|じょうきょう}・{免責|めんせき}{事項|じこう}・ライセンスを{書|か}いた{説明書|せつめいしょ}{付|つ}きのZIPになりました。' },
@@ -1375,6 +1376,8 @@ const ja: Dictionary = {
     group: '{模型|もけい}の{部分|ぶぶん}',
     all: 'すべて{表示|ひょうじ}',
     names: {
+      ghost_head: 'Outer head',
+      gum: 'Gums',
       bone: '{骨|ほね}',
       teeth: '{歯|は}',
       canine: '{犬歯|けんし}',

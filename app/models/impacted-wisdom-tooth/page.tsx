@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.wisdom.title,
     description: t.wisdom.description,
     alternates: { canonical: '/models/impacted-wisdom-tooth' },
-    openGraph: { url: '/models/impacted-wisdom-tooth', images: ['/assets/renders/wisdom-tooth-compare-2026-11.webp'] },
+    openGraph: { url: '/models/impacted-wisdom-tooth', images: ['/assets/renders/wisdom-tooth-half-head.webp'] },
   };
 }
 
@@ -50,7 +50,10 @@ export default async function WisdomToothPage() {
           <p><Ruby text={item.summary} /></p>
         </div>
 
-        <CompareViewer impacted={{ glb: wisdomTooth.impacted.glb, alt: plain(w.impactedAlt) }} normal={{ glb: wisdomTooth.normal.glb, alt: plain(w.normalAlt) }} />
+        <CompareViewer
+          impacted={{ glb: wisdomTooth.impacted.glb, alt: plain(w.impactedAlt), orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m', fov: '26deg' }}
+          normal={{ glb: wisdomTooth.normal.glb, alt: plain(w.normalAlt) }}
+        />
         {/* "Use this model" panel: links to a view, pictures, credit, embed (public/share-tools.js). */}
         <div data-vt-share="" data-vt-scope=".compare" />
         <AfterHydration src="/share-tools.js" />

@@ -35,14 +35,27 @@ export const baseName = (name: string) => name.replace(/\.\d+$/, '');
 export const materialsNamed = (viewer: ModelViewerElement | null | undefined, name: string) =>
   (viewer?.model?.materials ?? []).filter((m) => baseName(m.name) === name);
 
+const defaultAlpha = new WeakMap<Material, number>();
+
+function initialAlpha(material: Material) {
+  let alpha = defaultAlpha.get(material);
+  if (alpha === undefined) {
+    const current = material.pbrMetallicRoughness.baseColorFactor[3];
+    alpha = typeof current === 'number' && current > 0 ? current : 1;
+    defaultAlpha.set(material, alpha);
+  }
+  return alpha;
+}
+
 export function setAlpha(material: Material, alpha: number) {
+  initialAlpha(material);
   const colour = material.pbrMetallicRoughness.baseColorFactor.slice(0, 3);
   material.setAlphaMode(alpha >= 1 ? 'OPAQUE' : 'BLEND');
   material.pbrMetallicRoughness.setBaseColorFactor([...colour, alpha]);
 }
 
 export function showPart(viewer: ModelViewerElement | null | undefined, name: string, on: boolean) {
-  materialsNamed(viewer, name).forEach((m) => setAlpha(m, on ? 1 : 0));
+  materialsNamed(viewer, name).forEach((m) => setAlpha(m, on ? initialAlpha(m) : 0));
 }
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
