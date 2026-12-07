@@ -51,7 +51,7 @@ jobs:
           pnpm exec playwright test -c playwright.pictures.config.ts
       - name: Upload pictures
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: model-pictures
           path: |
