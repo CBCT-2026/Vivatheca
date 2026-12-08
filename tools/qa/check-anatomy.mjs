@@ -94,17 +94,17 @@ function boundsOf(verts) {
 // shooting a ray in +X hits the outer ghost_head surface an ODD number of times if inside, EVEN if outside.
 function buildYZRayGrid(verts, tris, cell = 0.012) {
   const cells = new Map();
-  const key = (iy, iz) => `${iy},${iz}`;
+  const key = (gy, gz) => `${gy},${gz}`;
   for (let t = 0; t < tris.length; t += 3) {
     const i0 = tris[t] * 3, i1 = tris[t + 1] * 3, i2 = tris[t + 2] * 3;
     const ay = verts[i0 + 1], az = verts[i0 + 2];
     const by = verts[i1 + 1], bz = verts[i1 + 2];
     const cy = verts[i2 + 1], cz = verts[i2 + 2];
-    const iy0 = Math.floor(Math.min(ay, by, cy) / cell), iy1 = Math.floor(Math.max(ay, by, cy) / cell);
-    const iz0 = Math.floor(Math.min(az, bz, cz) / cell), iz1 = Math.floor(Math.max(az, bz, cz) / cell);
-    for (let iy = iy0; iy <= iy1; iy++) {
-      for (let iz = iz0; iz <= iz1; iz++) {
-        const k = key(iy, iz);
+    const gy0 = Math.floor(Math.min(ay, by, cy) / cell), gy1 = Math.floor(Math.max(ay, by, cy) / cell);
+    const gz0 = Math.floor(Math.min(az, bz, cz) / cell), gz1 = Math.floor(Math.max(az, bz, cz) / cell);
+    for (let gy = gy0; gy <= gy1; gy++) {
+      for (let gz = gz0; gz <= gz1; gz++) {
+        const k = key(gy, gz);
         let list = cells.get(k);
         if (!list) { list = []; cells.set(k, list); }
         list.push(t);
@@ -148,7 +148,7 @@ function isInsideGhostHead(rayGrid, px, py, pz) {
 // 2D (Y, Z) spatial index of mandible lingual minimum X (glTF Y-up: +X = lateral, X->0 = lingual)
 function buildLingualMap(mandibleVerts, cell = 0.0025) {
   const minXByCell = new Map();
-  const key = (iy, iz) => `${iy},${iz}`;
+  const key = (gy, gz) => `${gy},${gz}`;
   for (let i = 0; i < mandibleVerts.length; i += 3) {
     const x = mandibleVerts[i], y = mandibleVerts[i + 1], z = mandibleVerts[i + 2];
     const k = key(Math.floor(y / cell), Math.floor(z / cell));
@@ -164,11 +164,11 @@ function checkLingualPerforation(lingualMap, verts, tolMeters = 0.00015) {
   let maxMm = 0;
   for (let i = 0; i < verts.length; i += 3) {
     const x = verts[i], y = verts[i + 1], z = verts[i + 2];
-    const iy = Math.floor(y / cell), iz = Math.floor(z / cell);
+    const gy = Math.floor(y / cell), gz = Math.floor(z / cell);
     let localMinX = Infinity;
     for (let dy = -1; dy <= 1; dy++) {
       for (let dz = -1; dz <= 1; dz++) {
-        const v = minXByCell.get(key(iy + dy, iz + dz));
+        const v = minXByCell.get(key(gy + dy, gz + dz));
         if (v !== undefined && v < localMinX) localMinX = v;
       }
     }
