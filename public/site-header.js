@@ -15,11 +15,11 @@
   // {漢字|かな} marks furigana, as in the dictionaries.
   const ruby = (s) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, (_, k, r) => (furigana ? '<ruby>' + k + '<rp aria-hidden="true">(</rp><rt aria-hidden="true">' + r + '</rt><rp aria-hidden="true">)</rp></ruby>' : k));
   const L = ja
-    ? { howItWorks: '{使|つか}い{方|かた}', models: '{模型|もけい}コレクション', evidence: '{根拠|こんきょ}', create: '{資料|しりょう}{作成|さくせい}', students: '{学生|がくせい}の{方|かた}へ', about: 'Vivathecaについて', search: '検索', tryViewer: '3Dビューアーを{試|ため}す', report: '{誤|あやま}りを{報告|ほうこく}', contact: 'お{問|と}い{合|あ}わせ', primary: 'メインナビゲーション', open: 'メニューを開く', close: 'メニューを閉じる', crumbs: '現在地' }
-    : vi ? { howItWorks: 'Cách sử dụng', models: 'Bộ sưu tập mô hình', evidence: 'Bằng chứng', create: 'Soạn', students: 'Sinh viên', about: 'Giới thiệu', search: 'Tìm kiếm', tryViewer: 'Dùng thử trình xem 3D', report: 'Báo lỗi', contact: 'Liên hệ', primary: 'Điều hướng chính', open: 'Mở menu', close: 'Đóng menu', crumbs: 'Vị trí hiện tại' }
-    : { howItWorks: 'How it works', models: 'Model collection', evidence: 'Evidence', create: 'Create', students: 'Students', about: 'About', search: 'Search', tryViewer: 'Try the 3D viewer', report: 'Report an inaccuracy', contact: 'Contact us', primary: 'Primary navigation', open: 'Open navigation', close: 'Close navigation', crumbs: 'You are here' };
+    ? { models: '{模型|もけい}コレクション', show: '{患者|かんじゃ}に{見|み}せる', print: '3D{印刷|いんさつ}', create: '{資料|しりょう}{作成|さくせい}', students: '{学生|がくせい}の{方|かた}へ', about: 'Vivathecaについて', search: '検索', tryViewer: '3Dビューアーを{試|ため}す', report: '{誤|あやま}りを{報告|ほうこく}', contact: 'お{問|と}い{合|あ}わせ', primary: 'メインナビゲーション', open: 'メニューを開く', close: 'メニューを閉じる', crumbs: '現在地' }
+    : vi ? { models: 'Bộ sưu tập mô hình', show: 'Chiếu cho bệnh nhân', print: 'In 3D', create: 'Soạn', students: 'Sinh viên', about: 'Giới thiệu', search: 'Tìm kiếm', tryViewer: 'Dùng thử trình xem 3D', report: 'Báo lỗi', contact: 'Liên hệ', primary: 'Điều hướng chính', open: 'Mở menu', close: 'Đóng menu', crumbs: 'Vị trí hiện tại' }
+    : { models: 'Model collection', show: 'Show a patient', print: '3D print', create: 'Create', students: 'Students', about: 'About', search: 'Search', tryViewer: 'Try the 3D viewer', report: 'Report an inaccuracy', contact: 'Contact us', primary: 'Primary navigation', open: 'Open navigation', close: 'Close navigation', crumbs: 'You are here' };
   const primary = [
-    ['/#how-it-works', L.howItWorks], ['/models', L.models], ['/#publications', L.evidence],
+    ['/models', L.models], ['/show', L.show], ['/print', L.print],
     ['/create', L.create], ['/learn', L.students], ['/about', L.about],
   ];
   const link = ([href, label]) => '<a href="' + href + '">' + ruby(label) + '</a>';

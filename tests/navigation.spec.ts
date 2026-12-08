@@ -65,9 +65,9 @@ test('inner pages share the same top bar order as the homepage', async ({ page }
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/about');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(nav.getByRole('link')).toHaveText(['How it works', 'Model collection', 'Evidence', 'Create', 'Students', 'About']);
-  await nav.getByRole('link', { name: 'How it works' }).click();
-  await expect(page).toHaveURL(/\/#how-it-works$/);
+  await expect(nav.getByRole('link')).toHaveText(['Model collection', 'Show a patient', '3D print', 'Create', 'Students', 'About']);
+  await nav.getByRole('link', { name: '3D print' }).click();
+  await expect(page).toHaveURL(/\/print$/);
 });
 
 test('unknown addresses show a branded 404 page with a way home', async ({ page }) => {
@@ -95,7 +95,7 @@ test('static model pages use the site top bar on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/oroantral/index.html');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(nav.getByRole('link')).toHaveText(['How it works', 'Model collection', 'Evidence', 'Create', 'Students', 'About']);
+  await expect(nav.getByRole('link')).toHaveText(['Model collection', 'Show a patient', '3D print', 'Create', 'Students', 'About']);
   await expect(page.locator('header #theme')).toBeVisible();
   // Languages in their own names, alphabetical by English name; Chinese is not translated yet.
   await expect(languageButton(page)).toHaveAccessibleName('Language: English');

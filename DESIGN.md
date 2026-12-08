@@ -199,19 +199,21 @@ Controls use gently curved 12px corners; immersive product surfaces use 16px cor
 
 ### Navigation
 
-Navigation is centred 1rem Manrope on desktop with five evenly spaced destinations, then collapses behind a labelled 44px control below 1100px. The supplied logo remains intact and uses a tightened viewBox only to remove unused canvas; its path geometry and colours are unchanged.
+Navigation is centred 1rem Manrope on desktop with six action-driven destinations (`Model collection`, `Show a patient`, `3D print`, `Create`, `Students`, `About`) shared across app and static pages, then collapses behind a labelled 44px control below 1100px. The supplied logo remains intact and uses a tightened viewBox only to remove unused canvas; its path geometry and colours are unchanged.
 
-### Consultation Light Table
+### Hero Theatre and Consultation Light Table
 
-The signature model component pairs a deep-navy 3D viewing field with a Teaching Film explanation panel. The supplied GLB loads directly into a poster-free live stage after a text loading state, using a close default orbit that makes the anatomy immediately legible. The explanation panel gives its toggle, step label, title, body and action links a comfortably readable scale rather than treating guidance as secondary metadata. Auto-rotation starts only when motion is allowed, remains immediately interruptible through a labelled pause/resume control, and defaults off when reduced motion is requested. The component also includes visible prototype status, a plain/clinical explanation toggle, guided steps, local favourite state, fullscreen action, download and an AR availability note.
+Above the fold on the homepage, the hero pairs editorial typography with a Deep Theatre Navy (`#001a37`) interactive 3D viewing frame (`HeroModelStage`) displaying the v2.1 wisdom tooth half-head pair. An instant centered poster (`wisdom-tooth-hero.webp`) prevents layout shift before WebGL loads; visitors can immediately switch between `Impacted` and `Normal` models, toggle `Outer head`, `Gums`, and `Bone` layers, or jump to side-by-side comparison and full-screen Show Mode. Below `#quick-show`, a hairline-ruled four-column Clinical Toolkit (`#how-it-works`) links directly to paired 3D comparison, Show Mode and Visit Pack, the browser 3D print customiser (`/print`), and the patient information builder (`/create`).
+
+Further down, the signature Consultation Light Table (`ModelExperience` in `#collection`) pairs a deep-navy 3D viewing field with a Teaching Film explanation panel for the three-stage alveolar bone graft series, with preset views, labels, plain/clinical detail toggle, full-screen action, and download links.
 
 ### Impact Map
 
 The impact map is a labelled data visualization on a deep-navy field. A public-domain map (for example Natural Earth) supplies cartographic context beneath independently rendered HTML markers. Creator, donor, reviewer and translator roles use cyan, amber, coral and violet respectively, while letters, legend text and a location list repeat the meaning without colour.
 
-### Origin and Mission Strips
+### Origin Strip
 
-Two independent horizontal strips sit beneath the hero. The upper paper strip left-aligns a 56px-wide complete official flag with 1rem origin copy. The cyan strip beneath uses slightly enlarged mission copy and carries the three access modes. The strips must remain visually separate.
+Beneath the hero, a clean paper strip left-aligns the complete official Australian National Flag with origin copy and pairs directly with the core access commitments (`Free · CC BY-SA 4.0`, `Open access`, `View digitally or print`, `Matched normal pairs`) in the hero column.
 
 ### Research Records
 
