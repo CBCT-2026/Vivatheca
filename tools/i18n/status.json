@@ -1,6 +1,6 @@
 {
  "dictionary": {
-  "total": 1992,
+  "total": 2003,
   "extraInJa": [
    "builder.models.oroantral",
    "builder.models.periodontitis",
@@ -94,6 +94,13 @@
    "learnCracked.evidence.0.study",
    "learnCracked.evidence.3.study",
    "learnCracked.evidence.4.study",
+   "understanding.explore.cta",
+   "understanding.explain.cta",
+   "understanding.further.cta",
+   "understanding.handouts.title",
+   "understanding.handouts.text",
+   "understanding.handouts.cta",
+   "print.customise",
    "wisdom.changelog.0.text",
    "wisdom.changelog.1.text",
    "wisdom.changelog.2.text",
@@ -102,7 +109,7 @@
   "byStatus": {
    "reviewed": 0,
    "changed": 0,
-   "unreviewed": 2002
+   "unreviewed": 2013
   },
   "changed": []
  },

@@ -14,6 +14,11 @@ import { currentReview } from './reviews';
 import { FavouriteStar, MyModels } from '../show/quick';
 import { disciplineHref, disciplines, isDiscipline, modelDisciplines } from './disciplines';
 
+import { showSpecs } from '../show/models';
+import printSets from '../../public/print/sets.json';
+
+const printableSlugs = new Set(Object.keys(printSets));
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return {
@@ -66,6 +71,8 @@ export default async function ModelsPage({ searchParams }: { searchParams?: Prom
             const item = l.items[model.slug];
             const reviewed = currentReview(model.slug);
             const video = videos[model.slug]?.[locale === 'ja' ? 'ja' : 'en'];
+            const canPrint = printableSlugs.has(model.slug);
+            const canShow = Boolean(showSpecs[model.slug]);
             return (
               <li key={model.slug} className="library-card">
                 <CardLink href={model.href}>
@@ -79,6 +86,8 @@ export default async function ModelsPage({ searchParams }: { searchParams?: Prom
                     <p><Ruby text={item.summary} /></p>
                     <ul className="library-tags" aria-label={plain(l.factsLabel)}>
                       <li><Ruby text={item.pairing} /></li>
+                      {canPrint ? <li className="tag-capability"><Ruby text={l.printReady} /></li> : null}
+                      {canShow ? <li className="tag-capability"><Ruby text={l.showReady} /></li> : null}
                       <li>{format(l.version, { v: model.version })}</li>
                       <li>{reviewed ? <Ruby text={format(t.review.reviewed, { name: reviewed.reviewer, credentials: reviewed.credentials, date: reviewed.date })} /> : <Ruby text={l.notReviewed} />}</li>
                       <li lang="en">{(model.licence ?? licence).name}</li>

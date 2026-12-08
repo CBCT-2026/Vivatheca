@@ -1,14 +1,13 @@
 import type { Dictionary } from './i18n/dictionaries';
 
 // One list for the top bar on every page (homepage, inner pages and the phone menu).
-// Order (Luke, 2026-11-06): How it works, Model collection, then the rest, with Students before About.
-// On the homepage, section links stay as #anchors; elsewhere they point back to the homepage section.
+// Surfaces the platform's core clinical tools directly from every page.
 export function primaryLinks(t: Dictionary, onHome = false) {
-  const home = onHome ? '' : '/';
+  void onHome;
   return [
-    { label: t.nav.howItWorks, href: `${home}#how-it-works` },
     { label: t.nav.models, href: '/models' },
-    { label: t.nav.evidence, href: `${home}#publications` },
+    { label: t.nav.show, href: '/show' },
+    { label: t.nav.print, href: '/print' },
     { label: t.nav.create, href: '/create' },
     { label: t.nav.students, href: '/learn' },
     { label: t.nav.about, href: '/about' },

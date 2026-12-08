@@ -20,9 +20,9 @@ test('visitor can reach and use the featured model explanation', async ({ page }
   await expect(page.getByText('View digitally or print', { exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: /Try the 3D viewer/ }).click();
-  await expect(page.getByRole('heading', { name: 'See the explanation from every angle.' })).toBeVisible();
-  await expect(page.getByText('Interactive Example', { exact: true })).toBeVisible();
-  const viewer = page.locator('model-viewer');
+  await expect(page.getByRole('heading', { name: 'Try an interactive model' })).toBeVisible();
+  await expect(page.locator('#collection .section-label')).toHaveText('Interactive model');
+  const viewer = page.locator('#collection model-viewer');
   // The interactive section shows the alveolar bone graft series; React sets src as a property, not an attribute.
   const src = () => viewer.evaluate((element) => (element as HTMLElement & { src: string }).src);
   await expect.poll(src).toContain('/models/abg/abg-1-pre-op.glb');
@@ -38,7 +38,7 @@ test('visitor can reach and use the featured model explanation', async ({ page }
   await expect(page.getByText(/^Left unilateral alveolar cleft in the mixed dentition/)).toBeVisible();
   await page.getByText('Sources and how this model was made').click();
   await expect(page.locator('#model-ref-10')).toContainText('Kokich');
-  await expect(page.locator('#collection').getByText('Not yet clinically reviewed.', { exact: true })).toBeVisible();
+  await expect(page.locator('#collection strong').filter({ hasText: 'Not yet clinically reviewed.' })).toBeVisible();
 
   await page.getByRole('button', { name: 'After the graft' }).click();
   await expect.poll(src).toContain('/models/abg/abg-2-during-braces.glb');
@@ -62,9 +62,18 @@ test('visitor can reach and use the featured model explanation', async ({ page }
   await parts.getByRole('button', { name: 'Show all parts' }).click();
   await expect(parts.getByRole('button', { name: 'Bone', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
-  // The wisdom tooth stays the hero; the picker shows at least eight models first, rounded up to
+  // The wisdom tooth stays the interactive hero; the picker shows at least eight models first, rounded up to
   // whole rows of the grid (no half-empty last row), with a button for the rest.
   await expect(page.locator('.hero-visual img')).toHaveAttribute('src', '/assets/renders/wisdom-tooth-hero.webp');
+  const heroMv = page.locator('.hero-theatre model-viewer');
+  const heroSrc = () => heroMv.evaluate((element) => (element as HTMLElement & { src: string }).src);
+  await expect.poll(heroSrc).toContain('/models/impacted-molar-half-head.glb');
+  await page.locator('.hero-mode-switch').getByRole('button', { name: 'Normal', exact: true }).click();
+  await expect.poll(heroSrc).toContain('/models/wisdom-tooth-normal-half-head.glb');
+  const heroOuter = page.locator('.hero-layer-pills').getByRole('button', { name: 'Outer head', exact: true });
+  await heroOuter.click();
+  await expect(heroOuter).toHaveAttribute('aria-pressed', 'false');
+
   const quick = page.locator('#quick-show');
   const tiles = quick.locator('.quick-grid > li');
   const columns = () => quick.locator('.quick-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -81,12 +90,14 @@ test('homepage navigation, evidence and contribution paths', async ({ page }) =>
   await page.goto('/');
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(primaryNavigation.getByRole('link')).toHaveText(['How it works', 'Model collection', 'Evidence', 'Create', 'Students', 'About']);
+  await expect(primaryNavigation.getByRole('link')).toHaveText(['Model collection', 'Show a patient', '3D print', 'Create', 'Students', 'About']);
   await expect(primaryNavigation.getByRole('link', { name: 'Create', exact: true })).toHaveAttribute('href', '/create');
   await expect(primaryNavigation.getByRole('link', { name: 'Model collection', exact: true })).toHaveAttribute('href', '/models');
+  await expect(primaryNavigation.getByRole('link', { name: 'Show a patient', exact: true })).toHaveAttribute('href', '/show');
+  await expect(primaryNavigation.getByRole('link', { name: '3D print', exact: true })).toHaveAttribute('href', '/print');
 
   const origin = page.locator('.origin-band');
-  await expect(origin.getByText('Founded and operated in Australia.')).toBeVisible();
+  await expect(origin).toContainText('Founded and operated in Australia');
   await expect(origin.getByRole('img', { name: 'Australian National Flag' })).toBeVisible();
 
   const publications = page.locator('#publications');
@@ -117,6 +128,7 @@ test('trust section explains transparent and privacy-preserving clinical review'
 test('print section offers the STL download and sponsorship contact', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Print a model on a desktop 3D printer' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Customise & export 3MF/ })).toHaveAttribute('href', '/print?model=impacted-wisdom-tooth');
   await expect(page.getByRole('link', { name: /Download both STL files/ })).toHaveAttribute('href', '/models/impacted-wisdom-tooth');
   const sponsor = page.locator('#sponsor');
   await expect(sponsor.getByRole('heading', { name: 'Sponsor a model' })).toBeVisible();
@@ -137,7 +149,7 @@ test('landing-page images are model screenshots, not AI illustrations', async ({
 test('model rotation starts paused when reduced motion is requested', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('model-viewer')).not.toHaveAttribute('auto-rotate');
+  await expect(page.locator('#collection model-viewer')).not.toHaveAttribute('auto-rotate');
   await expect(page.getByRole('button', { name: 'Resume rotation' })).toBeVisible();
 });
 
@@ -148,8 +160,9 @@ test('landing page remains usable on mobile', async ({ page }) => {
   const mobileNavigation = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(mobileNavigation).toBeVisible();
   await expect(mobileNavigation.getByRole('link', { name: 'Create', exact: true })).toHaveAttribute('href', '/create');
-  await mobileNavigation.getByRole('link', { name: 'How it works', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'What a model page includes' })).toBeVisible();
+  await expect(mobileNavigation.getByRole('link', { name: '3D print', exact: true })).toHaveAttribute('href', '/print');
+  await mobileNavigation.getByRole('link', { name: 'Try the 3D viewer', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Built for the consultation chair' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 

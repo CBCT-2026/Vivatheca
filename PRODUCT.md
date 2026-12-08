@@ -28,10 +28,10 @@ The product is used in clinical conversations, classrooms, independent patient r
 
 ## Capabilities and Constraints
 
-- The landing experience must lead visitors into the collection and demonstrate an impacted wisdom tooth model using the supplied GLB.
+- The landing experience must lead visitors immediately into interactive 3D anatomy: the hero renders an interactive Deep Theatre Navy 3D stage of the v2.1 impacted and matched normal wisdom tooth left half-head models (with an instant poster, Impacted/Normal switcher, and Outer head/Gums/Bone peel-back layer controls). Global navigation links directly to `Model collection` (`/models`), `Show a patient` (`/show`), `3D print` (`/print`), `Create` (`/create`), `Students` (`/learn`), and `About` (`/about`).
 - Core model experiences require keyboard-accessible 3D controls, text alternatives, guided tours, full-screen presentation, QR sharing, AR where compatible, plain-language and clinician-detail views, teach-back prompts, downloads, and known-limitations information.
 - Favourites and prototype roadmap votes are stored only on the current device.
-- Busy clinicians must be able to show a patient any model in as few taps as possible: the homepage "Show a patient now" grid opens a model full screen in one tap (`/show?model=<slug>`), with the full model page one tap further. Starred models ("My models", no login, this browser only) sit at the top of the homepage, `/models` and `/show`.
+- Busy clinicians must be able to show a patient any model in as few taps as possible: the homepage "Show a patient now" grid opens a model full screen in one tap (`/show?model=<slug>`), with the full model page one tap further, followed by a four-column Clinical Toolkit linking directly to paired 3D comparison, Show Mode and Visit Pack, the browser multi-colour 3MF/STL print customiser (`/print`), and the patient information builder (`/create`). Starred models ("My models", no login, this browser only) sit at the top of the homepage, `/models` and `/show`, and `/models` cards surface `3D print (3MF/STL)` and `Show mode` capability badges.
 - Production submissions need secure storage, moderation, and notification; the prototype must not imply that placeholder workflows are production-ready.
 - No patient-identifying information may be collected.
 - Medical claims, reviewers, dates, translations, licences, DOIs, and download files remain clearly identified as placeholders until verified.

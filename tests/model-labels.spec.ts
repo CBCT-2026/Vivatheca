@@ -48,7 +48,7 @@ test('show mode labels the models whose full pages have their own labels, on by 
 
 test('homepage show section says it is the short version and links to the full collection', async ({ page }) => {
   await page.goto('/');
-  const note = page.locator('#quick-show .quick-full');
+  const note = page.locator('#quick-show .quick-header');
   await expect(note).toContainText('short version');
   await expect(note.locator('a[href="/models"]')).toBeVisible();
 });

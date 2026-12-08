@@ -125,6 +125,7 @@ path = [
   "public/models/vivatheca-wisdom-tooth-impacted-stl.zip",
   "public/models/vivatheca-wisdom-tooth-normal-stl.zip",
   "public/assets/renders/wisdom-tooth-half-head.webp",
+  "public/assets/renders/wisdom-tooth-hero.webp",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = [

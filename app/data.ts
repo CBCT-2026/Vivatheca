@@ -52,9 +52,10 @@ export function footerGroups(t: Dictionary) {
 export function understandingPaths(t: Dictionary) {
   const u = t.understanding;
   return [
-    { icon: '3d_rotation', ...u.explore },
-    { icon: 'menu_book', ...u.explain },
-    { icon: 'print', ...u.further },
+    { icon: '3d_rotation', href: '/models/impacted-wisdom-tooth', ...u.explore },
+    { icon: 'fullscreen', href: '/show', ...u.explain },
+    { icon: 'print', href: '/print', ...u.further },
+    { icon: 'menu_book', href: '/create', ...u.handouts },
   ];
 }
 

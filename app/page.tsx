@@ -9,6 +9,7 @@ import { getI18n } from './i18n/server';
 import { plain, Ruby } from './i18n/ruby';
 import { LanguageSwitcher } from './i18n/switcher';
 import { MobileNavigation, ModelExperience, ThemeToggle } from './ui';
+import { HeroModelStage } from './hero-stage';
 import { MyModels, QuickPick } from './show/quick';
 
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
@@ -16,7 +17,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 }
 
 export default async function Home() {
-  const { t, locale, furigana } = await getI18n();
+  const { t, furigana } = await getI18n();
   return (
     <>
       <JsonLd data={siteJsonLd()} />
@@ -44,25 +45,29 @@ export default async function Home() {
             <div className="hero-actions">
               <a className="button" href="#quick-show"><Ruby text={t.show.heroButton} /></a>
               <a className="button button-secondary" href="/models"><Ruby text={t.hero.explore} /> <Icon name="arrow_forward" /></a>
-              <a className="button button-secondary" href="#collection"><Ruby text={t.hero.how} /></a>
+              <a className="text-link hero-quiet-link" href="#collection"><Ruby text={t.hero.how} /></a>
             </div>
             <ul className="access-list" aria-label={plain(t.hero.accessLabel)}>{t.hero.access.map((item) => <li key={item}><Ruby text={item} /></li>)}</ul>
           </div>
-          <figure className="hero-visual">
-            <img src="/assets/renders/wisdom-tooth-hero.webp" alt={plain(t.hero.imageAlt)} width="1536" height="1024" fetchPriority="high" />
-            <figcaption><Ruby text={t.hero.caption} /></figcaption>
-          </figure>
+          <HeroModelStage />
         </section>
+
+        <aside className="origin-band" aria-label={plain(t.origin.label)}>
+          <a href="https://www.pmc.gov.au/resources/flag-images-and-template-files-download" target="_blank" rel="noreferrer" aria-label={plain(t.origin.flagLink)}>
+            <img src="/assets/australian-national-flag.jpg" alt={plain(t.origin.flagAlt)} width="120" height="60" />
+          </a>
+          <p><Ruby text={t.origin.text} /></p>
+        </aside>
 
         {/* Show a patient: every model one tap from home, opening full screen (app/show). */}
         <section className="quick-section" id="quick-show" aria-labelledby="quick-show-title">
           <div className="quick-inner">
-            <h2 id="quick-show-title"><Ruby text={t.show.homeHeading} /></h2>
-            <p className="quick-intro"><Ruby text={t.show.homeText} /></p>
-            {/* Says plainly that these are quick, simplified views, so visitors go on to the full collection. */}
-            <div className="quick-full">
-              <p><Ruby text={t.show.homeFullNote} /></p>
-              <a className="button" href="/models"><Ruby text={t.show.homeFullLink} /> <Icon name="arrow_forward" /></a>
+            <div className="quick-header">
+              <div>
+                <h2 id="quick-show-title"><Ruby text={t.show.homeHeading} /></h2>
+                <p className="quick-intro"><Ruby text={t.show.homeText} /> <Ruby text={t.show.homeFullNote} /></p>
+              </div>
+              <a className="button button-secondary quick-all-btn" href="/models"><Ruby text={t.show.homeFullLink} /> <Icon name="arrow_forward" /></a>
             </div>
             {/* The first eight tiles, with a button for the rest, keep the homepage short on phones. */}
             <QuickPick headingLevel={3} limit={8} />
@@ -74,36 +79,30 @@ export default async function Home() {
           </div>
         </section>
 
-        <aside className="origin-band" aria-label={plain(t.origin.label)}>
-          <a href="https://www.pmc.gov.au/resources/flag-images-and-template-files-download" target="_blank" rel="noreferrer" aria-label={plain(t.origin.flagLink)}>
-            <img src="/assets/australian-national-flag.jpg" alt={plain(t.origin.flagAlt)} width="120" height="60" />
-          </a>
-          <p><Ruby text={t.origin.text} /></p>
-        </aside>
-
-
-        <section className="audience-section" id="audiences" aria-label={plain(t.audiences.label)}>
-          <h2><Ruby text={t.audiences.heading} /></h2>
-          <div className="audience-paths">
-            <article>
-              <p className="eyebrow"><Ruby text={t.audiences.clinicians.eyebrow} /></p>
-              <h3><Ruby text={t.audiences.clinicians.title} /></h3>
-              <p><Ruby text={t.audiences.clinicians.text} /></p>
-              <div className="audience-actions">
-                <a className="button" href="/models"><Ruby text={t.audiences.clinicians.primary} /></a>
-                <a className="button button-secondary" href="/create"><Ruby text={t.audiences.clinicians.secondary} /></a>
-              </div>
-            </article>
-            <article>
-              <p className="eyebrow"><Ruby text={t.audiences.students.eyebrow} /></p>
-              <h3><Ruby text={t.audiences.students.title} /></h3>
-              <p><Ruby text={t.audiences.students.text} /></p>
-              <div className="audience-actions">
-                <a className="button" href="/learn"><Ruby text={t.audiences.students.primary} /> <Icon name="arrow_forward" /></a>
-              </div>
-            </article>
+        <section className="understanding-section" id="how-it-works">
+          <div className="section-heading compact-heading"><h2><Ruby text={t.understanding.heading} /></h2><p><Ruby text={t.understanding.text} /></p></div>
+          <div className="understanding-paths">
+            {understandingPaths(t).map((path) => (
+              <article key={path.href}>
+                <Icon name={path.icon} size={28} />
+                <h3><Ruby text={path.title} /></h3>
+                <p><Ruby text={path.text} /></p>
+                <a className="text-link" href={path.href}><Ruby text={path.cta} /> <Icon name="arrow_forward" /></a>
+              </article>
+            ))}
           </div>
-          <p className="audience-note"><Ruby text={t.audiences.note} /></p>
+        </section>
+
+        <section className="print-section">
+          <figure className="print-compare"><div className="print-compare-images"><img src="/assets/renders/wisdom-tooth-print-buccal.webp" alt={plain(t.print.imageAlt)} width="1616" height="500" /><img src="/assets/renders/wisdom-tooth-print-lingual.webp" alt={plain(t.print.imageAltLingual)} width="1616" height="500" loading="lazy" /></div><figcaption className="figure-note"><Ruby text={t.print.caption} /></figcaption></figure>
+          <div className="print-copy">
+            <h2><Ruby text={t.print.heading} /></h2>
+            <p><Ruby text={t.print.text} /></p>
+            <div className="print-actions">
+              <a className="button button-light" href="/print?model=impacted-wisdom-tooth"><Ruby text={t.print.customise} /> <Icon name="arrow_forward" /></a>
+              <a className="text-link" href="/models/impacted-wisdom-tooth"><Ruby text={t.print.download} /> <Icon name="download" /></a>
+            </div>
+          </div>
         </section>
 
         <section className="collection-section" id="collection">
@@ -114,18 +113,26 @@ export default async function Home() {
           <ModelExperience />
         </section>
 
-        <section className="understanding-section" id="how-it-works">
-          <div className="section-heading compact-heading"><h2><Ruby text={t.understanding.heading} /></h2><p><Ruby text={t.understanding.text} /></p></div>
-          <div className="understanding-paths">
-            {understandingPaths(t).map((path) => (
-              <article key={path.icon}><Icon name={path.icon} size={30} /><h3><Ruby text={path.title} /></h3><p><Ruby text={path.text} /></p></article>
-            ))}
+        <section className="audience-section" id="audiences" aria-label={plain(t.audiences.label)}>
+          <h2><Ruby text={t.audiences.heading} /></h2>
+          <div className="audience-paths">
+            <article>
+              <h3><Ruby text={t.audiences.clinicians.title} /></h3>
+              <p><Ruby text={t.audiences.clinicians.text} /></p>
+              <div className="audience-actions">
+                <a className="button" href="/models"><Ruby text={t.audiences.clinicians.primary} /></a>
+                <a className="button button-secondary" href="/create"><Ruby text={t.audiences.clinicians.secondary} /></a>
+              </div>
+            </article>
+            <article>
+              <h3><Ruby text={t.audiences.students.title} /></h3>
+              <p><Ruby text={t.audiences.students.text} /></p>
+              <div className="audience-actions">
+                <a className="button" href="/learn"><Ruby text={t.audiences.students.primary} /> <Icon name="arrow_forward" /></a>
+              </div>
+            </article>
           </div>
-        </section>
-
-        <section className="print-section">
-          <figure className="print-compare"><div className="print-compare-images"><img src="/assets/renders/wisdom-tooth-print-buccal.webp" alt={plain(t.print.imageAlt)} width="1616" height="500" /><img src="/assets/renders/wisdom-tooth-print-lingual.webp" alt={plain(t.print.imageAltLingual)} width="1616" height="500" loading="lazy" /></div><figcaption className="figure-note"><Ruby text={t.print.caption} /></figcaption></figure>
-          <div className="print-copy"><h2><Ruby text={t.print.heading} /></h2><p><Ruby text={t.print.text} /></p><a className="text-link" href="/models/impacted-wisdom-tooth"><Ruby text={t.print.download} /> <Icon name="download" /></a></div>
+          <p className="audience-note"><Ruby text={t.audiences.note} /></p>
         </section>
 
         <section className="trust-section" id="trust">
