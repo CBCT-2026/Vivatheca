@@ -1410,6 +1410,12 @@ const en = {
     failed: 'The 3D viewer could not load. Use the download links below to open the model.',
     loading: 'Loading 3D model…',
     help: 'Drag to rotate · Scroll or pinch to zoom · On a phone, tap the AR icon to place the model on a table',
+    viewsLabel: 'Anatomical views',
+    viewSide: 'Side view',
+    viewCloseup: 'Tooth & nerve',
+    viewLingual: 'Inside',
+    viewOblique: 'Front angle',
+    reset: 'Reset view',
   },
   search: {
     title: 'Search | Vivatheca',
@@ -1833,6 +1839,8 @@ const en = {
     slot: 'filament {n}',
     noFiles: 'This model has no print files yet.',
     credit: 'Made from the Vivatheca model “{title}” (CC BY-SA 4.0, vivatheca.com). Customised prints stay under CC BY-SA 4.0.',
+    resetView: 'Reset view',
+    previewHint: 'Drag to rotate · Scroll or pinch to zoom',
   },
   report: {
     title: 'Report an inaccuracy - Vivatheca',

@@ -1394,6 +1394,35 @@ html[data-furigana="off"] rt, html[data-furigana="off"] rp { display: none; }
   .hero-stage-canvas { min-height: 280px; }
 }
 
+/* ---- Wave 3: Compare presets/reset, Dark Show Mode theatre, and side-by-side /print workbench ---- */
+.compare-right-controls { display: inline-flex; align-items: center; gap: .5rem; }
+.compare-reset { min-height: 40px; border: 1px solid rgba(255,255,255,.26); border-radius: 999px; background: rgba(255,255,255,.08); padding: 0 .95rem; color: var(--white); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: border-color 150ms ease, background 150ms ease; }
+.compare-reset:hover { border-color: var(--cyan-500); background: rgba(20,201,215,.14); }
+.compare-reset:focus-visible, .compare-presets button:focus-visible, .show-presets button:focus-visible, .pr-reset:focus-visible { outline: 3px solid var(--cyan-500); outline-offset: 2px; }
+.compare-presets { display: flex; flex-wrap: wrap; gap: .45rem; padding: .75rem 1.25rem 0; }
+.compare-presets button { min-height: 36px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.06); padding: 0 .9rem; color: rgba(255,255,255,.88); font: inherit; font-size: .82rem; font-weight: 680; cursor: pointer; transition: background 150ms ease, color 150ms ease, border-color 150ms ease; }
+.compare-presets button:hover { border-color: var(--cyan-500); }
+.compare-presets button[aria-pressed='true'] { border-color: var(--cyan-500); background: var(--cyan-500); color: var(--navy-950); }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1rem; }
+
+.show-stage.is-dark { background: var(--navy-950); }
+.show-stage.is-dark .show-status { color: rgba(255,255,255,.82); }
+.show-stage.is-dark .show-reset { border-color: rgba(255,255,255,.28); background: rgba(0,26,55,.86); color: var(--white); }
+.show-stage.is-dark .show-reset:hover { border-color: var(--cyan-500); }
+.show-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+.show-presets button { flex: none; min-height: 40px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); padding: 0 .9rem; color: var(--heading); font: inherit; font-size: .88rem; font-weight: 680; cursor: pointer; }
+.show-presets button:hover { border-color: var(--accent); }
+.show-presets button[aria-pressed='true'] { border-color: var(--heading); background: var(--heading); color: var(--surface); }
+
+.pr-view { border-color: rgba(0,36,77,.18); background: var(--navy-950); box-shadow: var(--shadow-lg); }
+.pr-hint { position: absolute; left: 1rem; bottom: .85rem; z-index: 2; margin: 0; border-radius: 999px; background: rgba(0,26,55,.82); padding: .35rem .75rem; color: rgba(255,255,255,.82); font-size: .78rem; font-weight: 600; pointer-events: none; }
+.pr-reset { position: absolute; right: 1rem; bottom: .85rem; z-index: 2; min-height: 38px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(0,26,55,.88); padding: 0 .9rem; color: var(--white); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.pr-reset:hover { border-color: var(--cyan-500); background: rgba(20,201,215,.16); }
+@media (min-width: 960px) {
+  .pr-grid { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); align-items: start; gap: 1.75rem; }
+  .pr-view { position: sticky; top: 5.5rem; height: 540px; }
+}
+
 @media print {
   @page { size: A4; margin: 10mm; }
   /* Only the sheet and the elements that hold it. */

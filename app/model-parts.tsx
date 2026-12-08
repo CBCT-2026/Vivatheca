@@ -18,6 +18,8 @@ export type ModelViewerElement = HTMLElement & {
   loaded?: boolean;
   cameraOrbit: string;
   cameraTarget: string;
+  fieldOfView?: string;
+  jumpCameraToGoal?: () => void;
   autoRotate?: boolean;
   turntableRotation?: number;
   resetTurntableRotation?: (theta?: number) => void;

@@ -6,9 +6,10 @@ import { catalogue } from '../models/catalogue';
 // hide: materials made invisible on load (overlays the full page only shows on request).
 // Models whose viewer needs its own code (the three.js head and neck cases) have no entry
 // and open their full page at the viewer instead (quickHref).
-export type ShowView = { id: string; glb: string; label: string; age?: string; step?: number; hide?: string[]; orbit?: string; target?: string };
+export type ShowView = { id: string; glb: string; label: string; age?: string; step?: number; hide?: string[]; orbit?: string; target?: string; fov?: string };
 export type ShowLayer = { key: string; materials: string[] };
-export type ShowSpec = { orbit?: string; target?: string; views: ShowView[]; layers?: ShowLayer[] };
+export type ShowPreset = { id: string; labelKey: 'viewSide' | 'viewCloseup' | 'viewLingual' | 'viewOblique'; orbit: string; target: string; fov?: string };
+export type ShowSpec = { orbit?: string; target?: string; fov?: string; stage?: 'dark'; views: ShowView[]; layers?: ShowLayer[]; presets?: ShowPreset[] };
 
 const d = '/development/models/';
 const ortho = '/orthognathic/models/';
@@ -16,16 +17,23 @@ const abgOptions = ['option-implant', 'option-bridge', 'option-denture'];
 
 export const showSpecs: Record<string, ShowSpec> = {
   'impacted-wisdom-tooth': {
-    orbit: '86deg 88deg 0.25m',
-    target: '0.028m 0.004m -0.002m',
+    stage: 'dark',
+    orbit: '86deg 88deg 0.36m',
+    target: '0.025m 0.020m -0.028m',
+    fov: '28deg',
     views: [
-      { id: 'impacted', glb: '/models/impacted-molar-half-head.glb', label: 'impacted', orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m' },
-      { id: 'normal', glb: '/models/wisdom-tooth-normal-half-head.glb', label: 'normal', orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m' },
+      { id: 'impacted', glb: '/models/impacted-molar-half-head.glb', label: 'impacted', orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' },
+      { id: 'normal', glb: '/models/wisdom-tooth-normal-half-head.glb', label: 'normal', orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' },
     ],
     layers: [
       { key: 'ghost_head', materials: ['ghost_head'] },
       { key: 'gum', materials: ['gum'] },
       { key: 'bone', materials: ['mandible', 'mandible_cut_faces', 'skull'] },
+    ],
+    presets: [
+      { id: 'side', labelKey: 'viewSide', orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' },
+      { id: 'closeup', labelKey: 'viewCloseup', orbit: '86deg 88deg 0.15m', target: '0.030m -0.006m -0.014m', fov: '26deg' },
+      { id: 'lingual', labelKey: 'viewLingual', orbit: '-92deg 84deg 0.18m', target: '0.026m -0.002m -0.010m', fov: '28deg' },
     ],
   },
   'dental-development': { orbit: '-90deg 80deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age })) },

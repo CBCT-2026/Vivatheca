@@ -1412,6 +1412,12 @@ const ja: Dictionary = {
     failed: '3Dビューアーを{読|よ}み{込|こ}めませんでした。{下|した}のダウンロードリンクから{模型|もけい}を{開|ひら}いてください。',
     loading: '3D{模型|もけい}を{読|よ}み{込|こ}んでいます…',
     help: 'ドラッグで{回転|かいてん} · スクロールまたはピンチで{拡大|かくだい} · スマートフォンではARアイコンで{模型|もけい}を{机|つくえ}の{上|うえ}に{置|お}けます',
+    viewsLabel: 'Anatomical views',
+    viewSide: 'Side view',
+    viewCloseup: 'Tooth & nerve',
+    viewLingual: 'Inside',
+    viewOblique: 'Front angle',
+    reset: 'Reset view',
   },
   search: {
     title: '{検索|けんさく} | Vivatheca',
@@ -1835,6 +1841,8 @@ const ja: Dictionary = {
     slot: 'フィラメント{n}',
     noFiles: 'この{模型|もけい}にはまだ{印刷|いんさつ}{用|よう}ファイルがありません。',
     credit: 'Vivathecaの{模型|もけい}「{title}」（CC BY-SA 4.0、vivatheca.com）をもとに{作成|さくせい}。カスタマイズした{模型|もけい}もCC BY-SA 4.0です。',
+    resetView: 'Reset view',
+    previewHint: 'Drag to rotate · Scroll or pinch to zoom',
   },
   report: {
     title: '誤りを報告 - Vivatheca',

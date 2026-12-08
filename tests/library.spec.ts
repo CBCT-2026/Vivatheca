@@ -21,11 +21,18 @@ test('wisdom tooth page compares impacted and normal models with downloads and d
   await expect(viewers).toHaveCount(2);
   await expect.poll(() => viewers.nth(1).evaluate((element) => (element as HTMLElement & { src: string }).src), { timeout: 20_000 }).toContain('/models/wisdom-tooth-normal-half-head.glb');
 
+  await expect(page.locator('.show-actions a[href="/print?model=impacted-wisdom-tooth"]')).toBeVisible();
+  await expect(page.locator('.show-actions a[href="/models/impacted-wisdom-tooth/options/"]')).toBeVisible();
+
   await page.getByRole('button', { name: 'Normal', exact: true }).click();
   await expect(page.locator('.compare').getByText('Impacted (mesioangular)', { exact: true })).toBeHidden();
   await expect(page.locator('.compare').getByText('Matched normal (erupted)', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Side by side' }).click();
   await expect(page.getByRole('checkbox', { name: 'Turn both together' })).toBeChecked();
+  await page.locator('.compare-presets').getByRole('button', { name: 'Tooth & nerve', exact: true }).click();
+  await expect(page.locator('.compare-presets').getByRole('button', { name: 'Tooth & nerve', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.compare-reset').click();
+  await expect(page.locator('.compare-presets').getByRole('button', { name: 'Side view', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
   for (const href of ['/models/impacted-molar-half-head.glb', '/models/vivatheca-wisdom-tooth-impacted-stl.zip', '/models/wisdom-tooth-normal-half-head.glb', '/models/vivatheca-wisdom-tooth-normal-stl.zip']) {
     await expect(page.locator(`a[href="${href}"][download]`)).toHaveCount(1);
@@ -93,7 +100,7 @@ test('bone graft page is in the collection and shows the staged model with its d
   await expect(page.locator('header a[href="/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/models"]:visible').first()).toBeVisible();
   await expect.poll(() => page.locator('model-viewer').evaluate((element) => (element as HTMLElement & { src: string }).src)).toContain('/models/abg/abg-1-pre-op.glb');
-  await expect(page.getByText('Not yet clinically reviewed.', { exact: true }).first()).toBeVisible();
+  await expect(page.locator('strong').filter({ hasText: 'Not yet clinically reviewed.' }).first()).toBeVisible();
   await expect(page.locator('.prototype-note').getByRole('link', { name: 'Full disclaimer' }).first()).toHaveAttribute('href', '/disclaimer');
 });
 
