@@ -27,7 +27,9 @@
     "tokens": "node tools/tokens/build.mjs",
     "offline:sw": "node tools/offline/build-sw.mjs",
     "test:pictures": "playwright test -c playwright.pictures.config.ts",
-    "i18n:sheet": "node tools/i18n/review-sheet.mjs"
+    "i18n:sheet": "node tools/i18n/review-sheet.mjs",
+    "qa:anatomy": "node tools/qa/check-anatomy.mjs",
+    "qa:sheet": "node tools/qa/render-qa-sheet.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.5.0",
