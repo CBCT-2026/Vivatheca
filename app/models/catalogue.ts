@@ -24,7 +24,7 @@ export function licenceOf(slug: string) {
 }
 
 export const catalogue: CatalogueModel[] = [
-  { slug: 'impacted-wisdom-tooth', href: '/models/impacted-wisdom-tooth', image: '/assets/renders/wisdom-tooth-half-head.webp', version: '2.2', updated: '2026-12-08', icon: 'general-surgery', terms: [{ text: 'Juodzbalys G, Daugela P. Mandibular third molar impaction: review of literature and a proposal of a classification. J Oral Maxillofac Res. 2013;4(2):e1. (Winter angulation: mesioangular.)', href: 'https://doi.org/10.5037/jomr.2013.4201' }] },
+  { slug: 'impacted-wisdom-tooth', href: '/models/impacted-wisdom-tooth', image: '/assets/renders/wisdom-tooth-half-head.webp', version: '2.3', updated: '2026-12-08', icon: 'general-surgery', terms: [{ text: 'Juodzbalys G, Daugela P. Mandibular third molar impaction: review of literature and a proposal of a classification. J Oral Maxillofac Res. 2013;4(2):e1. (Winter angulation: mesioangular.)', href: 'https://doi.org/10.5037/jomr.2013.4201' }] },
   { slug: 'dental-development', href: '/development/', image: '/assets/renders/dental-development.webp', version: '0.5', updated: '2026-11-06', icon: 'child-care', terms: [{ text: 'AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.', href: 'https://doi.org/10.1002/ajpa.21258' }] },
   { slug: 'periodontitis', href: '/periodontitis/', image: '/assets/renders/periodontitis.webp', version: '0.1', updated: '2026-11-05', icon: 'mouth', terms: [{ text: 'Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182.', href: 'https://doi.org/10.1002/JPER.17-0721' }] },
   { slug: 'oroantral', href: '/oroantral/', image: '/assets/renders/oroantral.webp', version: '0.2', updated: '2026-11-06', icon: 'general-surgery', terms: [{ text: 'Parvini P, Obreja K, Begic A, et al. Decision-making in closure of oroantral communication and fistula. Int J Implant Dent. 2019;5(1):13.', href: 'https://doi.org/10.1186/s40729-019-0165-7' }] },
@@ -63,7 +63,7 @@ export const wisdomTooth = {
   // Labels for these files are wisdom.files in the dictionaries, in the same order.
   files: [
     { href: '/models/impacted-molar-half-head.glb', size: '1.2 MB' },
-    { href: '/models/vivatheca-wisdom-tooth-impacted-stl.zip', size: '3.4 MB' },
+    { href: '/models/vivatheca-wisdom-tooth-impacted-stl.zip', size: '3.3 MB' },
     { href: '/models/wisdom-tooth-normal-half-head.glb', size: '1.2 MB' },
     { href: '/models/vivatheca-wisdom-tooth-normal-stl.zip', size: '3.2 MB' },
   ] satisfies ModelFile[],
@@ -89,6 +89,6 @@ export const wisdomTooth = {
     { text: 'Z-Anatomy, licensed under CC BY-SA 4.0. (Source of the left half-mandible outer contour, modified with a buccal cortical window and mental foramen.)', href: 'https://www.z-anatomy.com/' },
     { text: 'MakeHuman Community. MakeHuman base mesh (base.obj), licensed under CC0 1.0 Universal. (Source of the translucent outer left half-head profile, body group cropped at mid-neck and sliced at the midline.)', href: 'https://github.com/makehumancommunity/makehuman' },
   ] satisfies Source[],
-  changelogDates: { '2.2': '2026-12-08', '2.1': '2026-12-07', '2.0': '2026-12-07', '1.4': '2026-11-20', '1.3': '2026-11-06', '1.2': '2026-11-06', '1.1': '2026-11-05', '1.0': '2026-11-05' } as Record<string, string>,
-  citation: 'CBCT-2026 (Founder & Director). Vivatheca: Impacted lower wisdom tooth and matched normal, version 2.2. 2026. https://vivatheca.com/models/impacted-wisdom-tooth. Licensed under CC BY-SA 4.0. Left half-head paired models and multi-part STL sets sources: lower teeth by University of Dundee, School of Dentistry (Sketchfab, CC BY 4.0); mandibular canal path from STS-Tooth CBCT ROI_L_006 (Wang et al., Sci Data 2025, CC BY 4.0), segmented with DentalSegmentator (Dot et al., J Dent 2024, CC BY 4.0); left half-skull and upper teeth from BodyParts3D (© DBCLS, CC BY 4.0); left half-mandible outer contour from Z-Anatomy (CC BY-SA 4.0), modified with a buccal cortical window and mental foramen; translucent outer half-head shell from MakeHuman base.obj (CC0 1.0). Accessed [date].',
+  changelogDates: { '2.3': '2026-12-08', '2.2': '2026-12-08', '2.1': '2026-12-07', '2.0': '2026-12-07', '1.4': '2026-11-20', '1.3': '2026-11-06', '1.2': '2026-11-06', '1.1': '2026-11-05', '1.0': '2026-11-05' } as Record<string, string>,
+  citation: 'CBCT-2026 (Founder & Director). Vivatheca: Impacted lower wisdom tooth and matched normal, version 2.3. 2026. https://vivatheca.com/models/impacted-wisdom-tooth. Licensed under CC BY-SA 4.0. Left half-head paired models and multi-part STL sets sources: lower teeth by University of Dundee, School of Dentistry (Sketchfab, CC BY 4.0); mandibular canal path from STS-Tooth CBCT ROI_L_006 (Wang et al., Sci Data 2025, CC BY 4.0), segmented with DentalSegmentator (Dot et al., J Dent 2024, CC BY 4.0); left half-skull and upper teeth from BodyParts3D (© DBCLS, CC BY 4.0); left half-mandible outer contour from Z-Anatomy (CC BY-SA 4.0), modified with a buccal cortical window and mental foramen; translucent outer half-head shell from MakeHuman base.obj (CC0 1.0). Accessed [date].',
 };

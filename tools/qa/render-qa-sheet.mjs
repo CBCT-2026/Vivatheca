@@ -46,9 +46,9 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <style>
-html, body { margin: 0; width: 100%; height: 100%; background: #001a37; overflow: hidden; font-family: system-ui, sans-serif; }
-model-viewer { width: 100%; height: 100%; background: #001a37; --poster-color: #001a37; }
-#lbl { position: fixed; left: 12px; top: 10px; z-index: 10; background: rgba(0,26,55,0.88); color: #fff; border: 1px solid rgba(20,201,215,0.65); border-radius: 6px; padding: 4px 10px; font-size: 14px; font-weight: 700; }
+html, body { margin: 0; width: 100%; height: 100%; background: #090b0f; overflow: hidden; font-family: system-ui, sans-serif; }
+model-viewer { width: 100%; height: 100%; background: #090b0f; --poster-color: #090b0f; }
+#lbl { position: fixed; left: 12px; top: 10px; z-index: 10; background: rgba(9,11,15,0.88); color: #fff; border: 1px solid rgba(20,201,215,0.65); border-radius: 6px; padding: 4px 10px; font-size: 14px; font-weight: 700; }
 </style>
 <script>self.ModelViewerElement = { dracoDecoderLocation: '/development/vendor/draco/' };</script>
 <script type="module" src="/development/vendor/model-viewer/model-viewer.min.js"></script>
