@@ -124,12 +124,13 @@ export function QuickPick({ headingLevel = 2, limit }: { headingLevel?: 2 | 3; l
   );
 }
 
-// "Show to a patient" link and star, for the top of a model page.
-export function ShowActions({ slug }: { slug: string }) {
+// "Show to a patient" link, optional workflow shortcuts, and star for the top of a model page.
+export function ShowActions({ slug, children }: { slug: string; children?: React.ReactNode }) {
   const { t } = useI18n();
   return (
     <div className="show-actions">
       <a className="button button-compact" href={quickHref(slug)}><Ruby text={t.show.showLink} /></a>
+      {children}
       <FavouriteStar slug={slug} className="fav-star-inline" />
     </div>
   );

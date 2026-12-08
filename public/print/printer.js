@@ -310,7 +310,10 @@
     await loadTokens();
     root.innerHTML = '';
     root.appendChild(el('<div class="pr-grid">' +
-      '<div class="pr-view" aria-busy="false"></div>' +
+      '<div class="pr-view" aria-busy="false">' +
+      '<p class="pr-hint" data-justify-skip="">' + ruby(T.previewHint || 'Drag to rotate · Scroll or pinch to zoom') + '</p>' +
+      '<button type="button" class="pr-reset">' + ruby(T.resetView || 'Reset view') + '</button>' +
+      '</div>' +
       '<form class="report-form pr-form" onsubmit="return false">' +
       '<label>' + ruby(T.model) + '<select class="pr-model"></select></label>' +
       '<label>' + ruby(T.set) + '<select class="pr-set"></select></label>' +
@@ -327,6 +330,13 @@
       '</form></div>'));
     try { await loadScripts(); SETS = await (await fetch('/print/sets.json')).json(); } catch (e) { status('loadFailed'); return; }
     setupView(root.querySelector('.pr-view'));
+    root.querySelector('.pr-reset').addEventListener('click', () => {
+      if (!group) return;
+      const box = new THREE.Box3().setFromObject(group), size = box.getSize(new THREE.Vector3()).length() || 50, c = box.getCenter(new THREE.Vector3());
+      camera.position.copy(c).add(new THREE.Vector3(0.45, 0.55, 0.7).normalize().multiplyScalar(size * 1.5));
+      controls.target.copy(c);
+      controls.update();
+    });
     const mSel = root.querySelector('.pr-model'), sSel = root.querySelector('.pr-set');
     const slugs = Object.keys(SETS).filter((s) => SETS[s].length);
     mSel.innerHTML = slugs.map((s) => '<option value="' + s + '">' + esc(plain(TITLES[s] || s)) + '</option>').join('');

@@ -1,6 +1,6 @@
 {
  "dictionary": {
-  "total": 2003,
+  "total": 2011,
   "extraInJa": [
    "builder.models.oroantral",
    "builder.models.periodontitis",
@@ -104,12 +104,19 @@
    "wisdom.changelog.0.text",
    "wisdom.changelog.1.text",
    "wisdom.changelog.2.text",
-   "parts.names.ghost_head"
+   "parts.names.ghost_head",
+   "compare.viewsLabel",
+   "compare.viewSide",
+   "compare.viewCloseup",
+   "compare.viewOblique",
+   "compare.reset",
+   "printing.resetView",
+   "printing.previewHint"
   ],
   "byStatus": {
    "reviewed": 0,
    "changed": 0,
-   "unreviewed": 2013
+   "unreviewed": 2021
   },
   "changed": []
  },

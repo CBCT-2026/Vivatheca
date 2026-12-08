@@ -32,6 +32,8 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
   const hiddenLayersRef = useRef<string[]>([]);
   const view = spec.views[index];
   const layers = useMemo(() => spec.layers ?? [], [spec.layers]);
+  const presets = useMemo(() => spec.presets ?? [], [spec.presets]);
+  const [activePreset, setActivePreset] = useState<string>(presets[0]?.id ?? '');
 
   const labelOf = useCallback((v: ShowView) => {
     if (v.age) return format(s.age, { n: v.age.replace('.5', '½') });
@@ -75,8 +77,9 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     if (next === index) return;
     setLoading(true);
     setIndex(next);
+    setActivePreset(presets[0]?.id ?? '');
     try { history.replaceState(null, '', `/show?model=${slug}&view=${spec.views[next].id}`); } catch { /* ignore */ }
-  }, [index, slug, spec.views]);
+  }, [index, slug, spec.views, presets]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -98,11 +101,24 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     if (el && layer) layer.materials.forEach((m) => showPart(el, m, !next.includes(key)));
   };
 
+  const applyPreset = (id: string, orbit: string, target: string, fov?: string) => {
+    const el = viewer.current;
+    setActivePreset(id);
+    if (!el) return;
+    el.cameraOrbit = orbit;
+    el.cameraTarget = target;
+    if (fov) el.fieldOfView = fov;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.jumpCameraToGoal?.();
+  };
+
   const reset = () => {
     const el = viewer.current;
+    setActivePreset(presets[0]?.id ?? '');
     if (!el) return;
     el.cameraOrbit = view.orbit ?? spec.orbit ?? '0deg 75deg auto';
     el.cameraTarget = view.target ?? spec.target ?? 'auto auto auto';
+    el.fieldOfView = view.fov ?? spec.fov ?? '30deg';
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.jumpCameraToGoal?.();
     if (hiddenLayersRef.current.length) {
       hiddenLayersRef.current = [];
       setHiddenLayers([]);
@@ -123,6 +139,8 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     'touch-action': 'none',
     'camera-orbit': view.orbit ?? spec.orbit ?? '0deg 75deg auto',
     'camera-target': view.target ?? spec.target,
+    ...(view.fov ?? spec.fov ? { 'field-of-view': view.fov ?? spec.fov } : {}),
+    'max-camera-orbit': 'auto auto 1.2m',
     'shadow-intensity': '0.7',
     'environment-image': 'neutral',
     'interaction-prompt': 'none',
@@ -144,18 +162,27 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
         </div>
       </header>
 
-      <div className="show-stage">
+      <div className={spec.stage === 'dark' ? 'show-stage is-dark' : 'show-stage'}>
         {ready && !failed ? modelViewer : null}
         {failed ? <p className="show-status" role="alert"><Ruby text={s.failed} /> <a href={pageHref}><Ruby text={s.details} /></a></p> : loading ? <p className="show-status" role="status"><Ruby text={s.loading} /></p> : null}
         <button type="button" className="show-button show-reset" onClick={reset}><Ruby text={s.reset} /></button>
       </div>
 
       <div className="show-controls">
-        {spec.views.length > 1 || layers.length > 0 ? (
+        {spec.views.length > 1 || presets.length > 0 || layers.length > 0 ? (
           <div className="show-controls-row">
             {spec.views.length > 1 ? (
               <div className="show-views" role="group" aria-label={plain(s.viewsLabel)}>
                 {spec.views.map((v, i) => <button key={v.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}><Ruby text={labelOf(v)} /></button>)}
+              </div>
+            ) : null}
+            {presets.length > 0 ? (
+              <div className="show-presets" role="group" aria-label={plain(t.compare.viewsLabel)}>
+                {presets.map((preset) => (
+                  <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} onClick={() => applyPreset(preset.id, preset.orbit, preset.target, preset.fov)}>
+                    <Ruby text={t.compare[preset.labelKey]} />
+                  </button>
+                ))}
               </div>
             ) : null}
             {layers.length > 0 ? (

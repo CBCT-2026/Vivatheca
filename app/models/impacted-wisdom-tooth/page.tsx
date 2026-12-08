@@ -46,13 +46,23 @@ export default async function WisdomToothPage() {
           <p className="eyebrow"><Ruby text={item.specialty} /></p>
           <h1><Ruby text={item.title} /></h1>
           <TermSources label={t.library.termsLabel} terms={model.terms} />
-          <ShowActions slug="impacted-wisdom-tooth" />
+          <ShowActions slug="impacted-wisdom-tooth">
+            <a className="button button-secondary button-compact" href="/print?model=impacted-wisdom-tooth"><Ruby text={t.nav.print} /></a>
+            <a className="button button-secondary button-compact" href="/models/impacted-wisdom-tooth/options/"><Ruby text={w.optionsLink} /></a>
+            <a className="button button-secondary button-compact" href="/create?model=impacted-molar"><Ruby text={w.makeInfo} /></a>
+          </ShowActions>
           <p><Ruby text={item.summary} /></p>
         </div>
 
         <CompareViewer
-          impacted={{ glb: wisdomTooth.impacted.glb, alt: plain(w.impactedAlt), orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m', fov: '26deg' }}
-          normal={{ glb: wisdomTooth.normal.glb, alt: plain(w.normalAlt), orbit: '86deg 88deg 0.25m', target: '0.028m 0.004m -0.002m', fov: '26deg' }}
+          impacted={{ glb: wisdomTooth.impacted.glb, alt: plain(w.impactedAlt), orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' }}
+          normal={{ glb: wisdomTooth.normal.glb, alt: plain(w.normalAlt), orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' }}
+          presets={[
+            { id: 'side', label: t.compare.viewSide, orbit: '86deg 88deg 0.36m', target: '0.025m 0.020m -0.028m', fov: '28deg' },
+            { id: 'closeup', label: t.compare.viewCloseup, orbit: '86deg 88deg 0.15m', target: '0.030m -0.006m -0.014m', fov: '26deg' },
+            { id: 'lingual', label: t.compare.viewLingual, orbit: '-92deg 84deg 0.18m', target: '0.026m -0.002m -0.010m', fov: '28deg' },
+            { id: 'oblique', label: t.compare.viewOblique, orbit: '42deg 82deg 0.24m', target: '0.024m -0.002m -0.005m', fov: '28deg' },
+          ]}
         />
         {/* "Use this model" panel: links to a view, pictures, credit, embed (public/share-tools.js). */}
         <div data-vt-share="" data-vt-scope=".compare" />
@@ -76,7 +86,10 @@ export default async function WisdomToothPage() {
             </ul>
             {reviewNote}
             <p className="detail-note"><Ruby text={w.licence} /> <a href={licence.href} target="_blank" rel="noreferrer">{licence.name}</a>. <Ruby text={w.licenceText} /></p>
-            <a className="button button-compact" href="/create?model=impacted-molar"><Ruby text={w.makeInfo} /></a>
+            <div className="detail-actions">
+              <a className="button button-compact" href="/print?model=impacted-wisdom-tooth"><Ruby text={t.print.customise} /></a>
+              <a className="button button-secondary button-compact" href="/create?model=impacted-molar"><Ruby text={w.makeInfo} /></a>
+            </div>
           </section>
 
           <section aria-labelledby="details-title" className="detail-block">

@@ -73,8 +73,9 @@ test('vpi, ectopic-canine and dentigerous-cyst open show mode', async ({ page })
   await expect(page.locator('.quick-tile-link', { hasText: 'Dentigerous cyst' })).toHaveAttribute('href', '/show?model=dentigerous-cyst');
 });
 
-test('wisdom tooth show mode toggles chairside layers across impacted and normal half-heads', async ({ page }) => {
+test('wisdom tooth show mode toggles chairside layers and presets on a dark theatre stage', async ({ page }) => {
   await page.goto('/show?model=impacted-wisdom-tooth');
+  await expect(page.locator('.show-stage.is-dark')).toBeVisible();
   const src = () => page.locator('model-viewer').evaluate((el) => (el as HTMLElement & { src: string }).src);
   await expect.poll(src).toContain('/models/impacted-molar-half-head.glb');
   const outerHead = page.locator('.show-layers').getByRole('button', { name: 'Outer head', exact: true });
@@ -82,10 +83,15 @@ test('wisdom tooth show mode toggles chairside layers across impacted and normal
   await outerHead.click();
   await expect(outerHead).toHaveAttribute('aria-pressed', 'false');
 
+  const closeup = page.locator('.show-presets').getByRole('button', { name: 'Tooth & nerve', exact: true });
+  await closeup.click();
+  await expect(closeup).toHaveAttribute('aria-pressed', 'true');
+
   await page.locator('.show-views').getByRole('button', { name: 'Normal', exact: true }).click();
   await expect.poll(src).toContain('/models/wisdom-tooth-normal-half-head.glb');
   await expect(outerHead).toHaveAttribute('aria-pressed', 'false');
 
   await page.getByRole('button', { name: 'Reset view' }).click();
   await expect(outerHead).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.show-presets').getByRole('button', { name: 'Side view', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });

@@ -3,10 +3,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/context';
 import { plain, Ruby } from '../i18n/ruby';
-import { PartsPanel, type ModelViewerElement as PartsViewer } from '../model-parts';
+import { PartsPanel, showPart, type ModelViewerElement as PartsViewer } from '../model-parts';
 import { AfterHydration } from '../script-mount';
 
 type Side = { glb: string; alt: string; orbit?: string; target?: string; fov?: string };
+export type ComparePreset = { id: string; label: string; orbit: string; target: string; fov?: string };
 type Mode = 'both' | 'impacted' | 'normal';
 
 type ModelViewerElement = PartsViewer;
@@ -22,7 +23,7 @@ const partGroups: Record<string, string[]> = {
   teeth: ['teeth', 'enamel', 'root', 'upper_teeth'],
 };
 
-export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Side }) {
+export function CompareViewer({ impacted, normal, presets = [] }: { impacted: Side; normal: Side; presets?: ComparePreset[] }) {
   const { t } = useI18n();
   const c = t.compare;
   const frame = useRef<HTMLDivElement>(null);
@@ -38,6 +39,8 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
   const [left, setLeft] = useState<ModelViewerElement | null>(null);
   const [right, setRight] = useState<ModelViewerElement | null>(null);
   const [loads, setLoads] = useState(0);
+  const [activePreset, setActivePreset] = useState<string>(presets[0]?.id ?? '');
+  const [resetKey, setResetKey] = useState(0);
 
   // Count model loads so the parts buttons can list and re-apply the parts of both models.
   useEffect(() => {
@@ -75,6 +78,54 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
     };
   }, [ready, linked, left, right]);
 
+  const queryViewers = () => {
+    const nodes = Array.from(frame.current?.querySelectorAll('model-viewer') ?? []) as ModelViewerElement[];
+    return { l: nodes[0] ?? null, r: nodes[1] ?? null };
+  };
+
+  const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const applyCamera = (orbit: string, target: string, fov?: string) => {
+    const { l, r } = queryViewers();
+    const targets = mode === 'impacted' ? [l] : mode === 'normal' ? [r] : [l, r];
+    const instant = reducedMotion();
+    targets.forEach((v) => {
+      if (!v) return;
+      v.cameraOrbit = orbit;
+      v.cameraTarget = target;
+      if (fov) v.fieldOfView = fov;
+      if (instant) v.jumpCameraToGoal?.();
+    });
+  };
+
+  const choosePreset = (preset: ComparePreset) => {
+    setActivePreset(preset.id);
+    applyCamera(preset.orbit, preset.target, preset.fov);
+  };
+
+  const resetView = () => {
+    setActivePreset(presets[0]?.id ?? '');
+    const { l, r } = queryViewers();
+    const instant = reducedMotion();
+    if (l) {
+      l.cameraOrbit = impacted.orbit ?? '90deg 80deg auto';
+      l.cameraTarget = impacted.target ?? 'auto auto auto';
+      l.fieldOfView = impacted.fov ?? '30deg';
+      if (instant) l.jumpCameraToGoal?.();
+    }
+    if (r) {
+      r.cameraOrbit = normal.orbit ?? '90deg 80deg auto';
+      r.cameraTarget = normal.target ?? 'auto auto auto';
+      r.fieldOfView = normal.fov ?? '30deg';
+      if (instant) r.jumpCameraToGoal?.();
+    }
+    [l, r].forEach((v) => {
+      if (!v) return;
+      partNames.forEach((name) => (partGroups[name] ?? [name]).forEach((m) => showPart(v, m, true)));
+    });
+    setResetKey((n) => n + 1);
+  };
+
   const viewer = (side: Side, ref: (element: ModelViewerElement | null) => void) => React.createElement('model-viewer', {
     ref,
     src: side.glb,
@@ -84,6 +135,7 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
     'camera-orbit': side.orbit ?? '90deg 80deg auto',
     ...(side.target ? { 'camera-target': side.target } : {}),
     'field-of-view': side.fov ?? '30deg',
+    'max-camera-orbit': 'auto auto 1.2m',
     'shadow-intensity': '0.6',
     'environment-image': 'neutral',
     'interaction-prompt': 'none',
@@ -110,12 +162,24 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
             <Ruby text={c.together} />
           </label>
         ) : null}
-        {canFullscreen ? (
-          <button type="button" className="icon-button on-dark compare-fullscreen" onClick={toggleFullscreen} aria-label={plain(t.model.fullscreen)} title={plain(t.model.fullscreen)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" /></svg>
-          </button>
-        ) : null}
+        <div className="compare-right-controls">
+          <button type="button" className="compare-reset" onClick={resetView}><Ruby text={c.reset} /></button>
+          {canFullscreen ? (
+            <button type="button" className="icon-button on-dark compare-fullscreen" onClick={toggleFullscreen} aria-label={plain(t.model.fullscreen)} title={plain(t.model.fullscreen)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" /></svg>
+            </button>
+          ) : null}
+        </div>
       </div>
+      {presets.length ? (
+        <div className="compare-presets" role="group" aria-label={plain(c.viewsLabel)}>
+          {presets.map((preset) => (
+            <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} onClick={() => choosePreset(preset)}>
+              <Ruby text={preset.label} />
+            </button>
+          ))}
+        </div>
+      ) : null}
       <p className="compare-diff"><strong><Ruby text={c.diffLead} /></strong> <Ruby text={c.diff} /></p>
       <div className={`compare-stage compare-${mode}`}>
         {(['impacted', 'normal'] as const).map((key) => (
@@ -125,7 +189,7 @@ export function CompareViewer({ impacted, normal }: { impacted: Side; normal: Si
           </figure>
         ))}
       </div>
-      <div className="compare-parts"><PartsPanel getViewers={() => (mode === 'impacted' ? [left] : mode === 'normal' ? [right] : [left, right])} names={partNames} groups={partGroups} version={`${loads}:${mode}`} /></div>
+      <div className="compare-parts"><PartsPanel key={resetKey} getViewers={() => (mode === 'impacted' ? [left] : mode === 'normal' ? [right] : [left, right])} names={partNames} groups={partGroups} version={`${loads}:${mode}:${resetKey}`} /></div>
       <p className="model-help compare-help"><Ruby text={c.help} /></p>
     </div>
   );
