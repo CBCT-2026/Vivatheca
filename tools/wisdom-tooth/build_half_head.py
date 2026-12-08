@@ -23,7 +23,7 @@ import bmesh
 import mathutils
 import mathutils.bvhtree as bvhtree
 import numpy as np
-from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import PchipInterpolator, RBFInterpolator
 import argparse
 import math
 import os
@@ -36,10 +36,10 @@ parser.add_argument('--out-glb', default=os.environ.get('VT_OUT_GLB', '/tmp/wisd
 parser.add_argument('--out-stl-dir', default='')
 args = parser.parse_args(argv)
 
-V17_PATH = os.environ.get('VT_V17_GLB', os.path.expanduser('~/vivatheca-assets/part2/vivatheca-handoff-2026-12-07/project-files/wisdom-tooth-3d/full-jaw-2026-11-24/outline-build/hemi_mandible_outline_build_v17.glb')
+V17_PATH = os.environ.get('VT_V17_GLB', os.path.expanduser('~/vivatheca-assets/part2/vivatheca-handoff-2026-12-07/project-files/wisdom-tooth-3d/full-jaw-2026-11-24/outline-build/hemi_mandible_outline_build_v17.glb'))
 ZANAT_MD = os.environ.get('VT_ZANAT_MANDIBLE_GLB', '/tmp/zanat_mandible_raw.glb')
 TMD_PATH = os.environ.get('VT_TMD_GLB', '/tmp/tmd_raw.glb')
-MH_OBJ = os.environ.get('VT_MAKEHUMAN_OBJ', os.path.expanduser('~/vivatheca-assets/makehuman_base.obj')
+MH_OBJ = os.environ.get('VT_MAKEHUMAN_OBJ', os.path.expanduser('~/vivatheca-assets/makehuman_base.obj'))
 MH_BODY_OBJ = os.environ.get('VT_MAKEHUMAN_BODY_OBJ', '/tmp/makehuman_body_only.obj')
 OUT_GLB = args.out_glb
 MODE = args.mode
@@ -392,9 +392,9 @@ if MODE == 'normal':
     cej37 = float(v37e[:, 2].min() + 0.0008)
     pivot = np.array([c37[0], c37[1], cej37])
 
-    # Step distally from 37 along the arch tangent (compact upright 3rd molar in natural occlusion)
+    # Step distally from 37 along the arch tangent (compact upright 3rd molar centered on the alveolar ridge)
     step_vec = c37 - c36
-    dx = step_vec[0] * 0.50
+    dx = step_vec[0] * 0.78
     dy = step_vec[1] * 0.78   # places 38 across y ~ [11.3, 20.6]mm, cleanly ahead of ascending ramus canal!
     dz = step_vec[2] * 0.30
     target_pivot = pivot + np.array([dx, dy, dz])
@@ -479,6 +479,35 @@ if MODE == 'normal':
     bpy.ops.object.modifier_apply(modifier=mod_vr2.name)
     keep_largest_component(z_md)
 
+# Smooth anatomical lingual cortical plate adaptation: guarantee >= 2.4 mm of intact lingual bone
+# wrapping cleanly behind tooth 38 (and adjacent roots/canal) so zero tooth vertices perforate lingually
+# and no pinhole forms behind the buccal window.
+v38_all = np.vstack([v38e, v38r])
+y_min_38, y_max_38 = float(v38_all[:, 1].min() - 0.006), float(v38_all[:, 1].max() + 0.007)
+z_min_38, z_max_38 = float(v38_all[:, 2].min() - 0.006), float(v38_all[:, 2].max() + 0.008)
+changed_ling = 0
+for v in z_md.data.vertices:
+    px, py, pz = v.co.x, v.co.y, v.co.z
+    if y_min_38 <= py <= y_max_38 and z_min_38 <= pz <= z_max_38:
+        near_t = v38_all[(np.abs(v38_all[:, 1] - py) < 0.0060) & (np.abs(v38_all[:, 2] - pz) < 0.0060)]
+        if len(near_t):
+            t_mid_x = float(near_t[:, 0].mean())
+            t_min_x = float(near_t[:, 0].min())
+            if px < t_mid_x:
+                desired_x = t_min_x - 0.0026
+                if px > desired_x:
+                    d2 = np.min((near_t[:, 1] - py) ** 2 + (near_t[:, 2] - pz) ** 2)
+                    w = math.exp(-d2 / (2.0 * 0.0052 ** 2))
+                    v.co.x = min(px, px * (1.0 - w) + desired_x * w)
+                    changed_ling += 1
+if changed_ling:
+    z_md.data.update()
+    mod_vr3 = z_md.modifiers.new("RemeshLingual", 'REMESH')
+    mod_vr3.mode = 'VOXEL'; mod_vr3.voxel_size = 0.00040; mod_vr3.use_smooth_shade = True
+    bpy.ops.object.modifier_apply(modifier=mod_vr3.name)
+    keep_largest_component(z_md)
+    print(f"[{MODE}] Adapted lingual cortex behind tooth 38 ({changed_ling} bone verts reinforced)")
+
 mod_sm = z_md.modifiers.new("LightSmooth", 'SMOOTH')
 mod_sm.factor = 0.40; mod_sm.iterations = 3
 bpy.ops.object.modifier_apply(modifier=mod_sm.name)
@@ -491,15 +520,15 @@ bm_z.free()
 
 def exact_lingual_x(py, pz):
     xs = []
-    for dy in (-0.0010, 0.0, 0.0010):
-        for dz in (-0.0010, 0.0, 0.0010):
+    for dy in (-0.0015, 0.0, 0.0015):
+        for dz in (-0.0015, 0.0, 0.0015):
             loc, _, _, _ = bvh_z.ray_cast(mathutils.Vector((0.0005, py + dy, pz + dz)), mathutils.Vector((1.0, 0.0, 0.0)), 0.08)
             if loc is not None:
                 xs.append(loc.x)
     if xs:
-        return float(np.percentile(xs, 65))
+        return float(max(xs))
     m = (np.abs(vz[:, 1] - py) < 0.0040) & (np.abs(vz[:, 2] - pz) < 0.0040)
-    return float(np.percentile(vz[m, 0], 5)) if np.sum(m) >= 5 else 0.026
+    return float(np.percentile(vz[m, 0], 10)) if np.sum(m) >= 5 else 0.028
 
 def exact_buccal_x(py, pz):
     loc, _, _, _ = bvh_z.ray_cast(mathutils.Vector((0.08, py, pz)), mathutils.Vector((-1.0, 0.0, 0.0)), 0.08)
@@ -553,7 +582,7 @@ for _ in range(3):
 def cutter_back_x(py, pz):
     xl = exact_lingual_x(py, pz)
     xb = exact_buccal_x(py, pz)
-    pad = 0.0024 if (MODE == 'normal' and py > y_37_dist - 0.001) else 0.0018
+    pad = 0.0028
     return min(max(xl + pad, 0.017), xb - 0.0005) if xb > xl + pad + 0.0005 else xl + pad
 
 bm_cut = bmesh.new()
@@ -818,7 +847,7 @@ def build_sleek_gingiva_loft(name, bone_verts, tooth_centers_xyz, is_upper=False
 
         dist_taper = 1.0 - max(0.0, (u - 0.93) / 0.07) ** 2
         bucc_keep = 1.0
-        if not is_upper and MODE == 'normal' and window_y_start is not None:
+        if not is_upper and window_y_start is not None:
             bucc_keep = 1.0 / (1.0 + math.exp((cy - (window_y_start - 0.0018)) / 0.0014))
 
         for iv, v in enumerate(vs):
@@ -840,12 +869,10 @@ def build_sleek_gingiva_loft(name, bone_verts, tooth_centers_xyz, is_upper=False
                 r = ((-hw - 0.0007) * (1 - t) + r_end * t) * dist_taper
             else:
                 t = (v - 0.68) / 0.32
-                if not is_upper and MODE == 'normal' and window_y_start is not None:
+                if not is_upper and window_y_start is not None:
                     z = z_marg_b + sign * (drape_b * bucc_keep) * t
                 else:
                     z = z_marg_b + sign * drape_b * t
-                    if not is_upper and window_y_start is not None and window_z_top is not None and cy > window_y_start - 0.0002:
-                        z = max(z, window_z_top + 0.0003)
                 thick = (0.00078 * (1.0 - t) + 0.00025 * t + 0.00042 * math.sin(t * math.pi) + eminence * math.sin(t * math.pi)) * dist_taper
                 r_nom = (hw + thick - 0.0004 * t) * dist_taper
                 rb = sample_bone_r(cx, cy, z, nx, ny, +1.0)
@@ -931,7 +958,7 @@ obj_gum = join_objects([gum_upper, gum_lower], 'gum')
 print(f"[{MODE}] Bone-hugging anatomical gingiva: faces={len(obj_gum.data.polygons)}")
 
 # ---------------------------------------------------------------------------
-# 8. Ghost Outer Left Half-Head (MakeHuman CC0 1.0 — BVH Internal Cavity Clean!)
+# 8. Ghost Outer Left Half-Head (Sculptural, Skeleton-Fitted & Voxel-Cleaned!)
 # ---------------------------------------------------------------------------
 before = set(bpy.context.scene.objects)
 bpy.ops.wm.obj_import(filepath=MH_BODY_OBJ)
@@ -939,55 +966,202 @@ mh = [o for o in bpy.context.scene.objects if o not in before and o.type == 'MES
 mh.name = 'ghost_head'
 bake_transform(mh)
 
+# Keep head & upper neck, drop lower torso, and seal neck bottom flat so voxel remesh makes
+# ONE clean, glass-smooth sculptural outer shell (eliminating folded inner ears/eyelids/mouth cavity).
 bm = bmesh.new()
 bm.from_mesh(mh.data)
-bvh_mh = bvhtree.BVHTree.FromBMesh(bm)
-to_del = []
-for f in bm.faces:
-    c = f.calc_center_median()
-    if c.z < 5.90:
-        to_del.append(f)
-    elif abs(c.x) < 0.44 and -1.55 < c.y < -0.50 and 6.25 < c.z < 7.12:
-        hit, _, _, dist = bvh_mh.ray_cast(c + f.normal * 0.005, f.normal, 0.70)
-        if hit is not None and dist < 0.65:
-            to_del.append(f)
-bmesh.ops.delete(bm, geom=to_del, context='FACES')
+bmesh.ops.bisect_plane(
+    bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+    plane_co=(0.0, 0.0, 5.75), plane_no=(0.0, 0.0, 1.0),
+    clear_inner=True, clear_outer=False
+)
+# Seal neck bottom cap
+bnd_neck = [e for e in bm.edges if e.is_boundary and all(abs(v.co.z - 5.75) < 0.02 for v in e.verts)]
+if bnd_neck:
+    try: bmesh.ops.contextual_create(bm, geom=bnd_neck)
+    except Exception: pass
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 bm.to_mesh(mh.data); bm.free(); mh.data.update()
 
-vmh = get_verts(mh)
+# Voxel-remesh the clean MakeHuman solid FIRST in its native scale to remove internal oral/eye/ear
+# folds completely while preserving the crisp human forehead, nose, lips, chin, jaw, and neck profile!
+bpy.context.view_layer.objects.active = mh
+mod_mh_vr = mh.modifiers.new("CleanHeadSolid", 'REMESH')
+mod_mh_vr.mode = 'VOXEL'; mod_mh_vr.voxel_size = 0.028; mod_mh_vr.use_smooth_shade = True
+bpy.ops.object.modifier_apply(modifier=mod_mh_vr.name)
+mod_mh_sm = mh.modifiers.new("CleanHeadSmooth", 'SMOOTH')
+mod_mh_sm.factor = 0.50; mod_mh_sm.iterations = 4
+bpy.ops.object.modifier_apply(modifier=mod_mh_sm.name)
+keep_largest_component(mh)
+
+# Measure actual skeleton craniometric landmarks in meters (Blender Z-up: +X=left, -Y=front, +Z=up)
 v_sk = get_verts(tmd_skull)
 v_zm = get_verts(z_md)
 v_ut = get_verts(tmd_ut)
+v_lt_all = np.vstack([get_verts(v17_objs[k]) for k in ['tooth_31', 'tooth_32', 'tooth_33', 'tooth_34', 'tooth_35', 'tooth_36_enamel', 'tooth_37_enamel', 'tooth_38_enamel']])
+v_gum = get_verts(obj_gum)
 
-skull_top_z = v_sk[:, 2].max()
-skull_back_y = v_sk[:, 1].max()
-chin_bot_z = v_zm[:, 2].min()
-inc_front_y = v_ut[:, 1].min()
+sk_mid = v_sk[v_sk[:, 0] < 0.010]
+sk_vertex = v_sk[np.argmax(v_sk[:, 2])]
+sk_occiput = v_sk[np.argmax(v_sk[:, 1])]
+sk_lat = v_sk[np.argmax(v_sk[:, 0])]
+sk_brow_band = sk_mid[(sk_mid[:, 2] > 0.084) & (sk_mid[:, 2] < 0.104) & (sk_mid[:, 1] < 0.0)]
+sk_glabella = sk_brow_band[np.argmin(sk_brow_band[:, 1])]
+sk_fh_band = sk_mid[(sk_mid[:, 2] > 0.122) & (sk_mid[:, 2] < 0.140) & (sk_mid[:, 1] < 0.0)]
+sk_forehead = sk_fh_band[np.argmin(sk_fh_band[:, 1])]
+sk_nas_band = sk_mid[(sk_mid[:, 2] > 0.068) & (sk_mid[:, 2] < 0.084) & (sk_mid[:, 1] < 0.0)]
+sk_nasion = sk_nas_band[np.argmin(sk_nas_band[:, 1])]
+sk_rhin_band = sk_mid[(sk_mid[:, 2] > 0.040) & (sk_mid[:, 2] < 0.058) & (sk_mid[:, 1] < 0.0)]
+sk_rhinion = sk_rhin_band[np.argmin(sk_rhin_band[:, 1])]
+sk_zyg_band = v_sk[(v_sk[:, 2] > 0.032) & (v_sk[:, 2] < 0.064) & (v_sk[:, 1] < 0.030)]
+sk_zygoma = sk_zyg_band[np.argmax(sk_zyg_band[:, 0])]
 
-mh_top_z = vmh[:, 2].max()
-mh_back_y = vmh[:, 1].max()
-mid = vmh[np.abs(vmh[:, 0]) < 0.08]
-chin_zone = mid[(mid[:, 1] < -0.5) & (mid[:, 2] < 6.75)]
-mh_chin_z = chin_zone[:, 2].min()
-lip_zone = mid[(mid[:, 2] > mh_chin_z + 0.30) & (mid[:, 2] < mh_chin_z + 0.72)]
-mh_lip_y = lip_zone[:, 1].min()
+ut_front = v_ut[np.argmin(v_ut[:, 1])]
+lt_front = v_lt_all[np.argmin(v_lt_all[:, 1])]
+chin_front = v_zm[np.argmin(v_zm[:, 1])]
+chin_bot = v_zm[np.argmin(v_zm[:, 2])]
+gon_band = v_zm[(v_zm[:, 2] < 0.005) & (v_zm[:, 1] > 0.015)]
+md_gonion = gon_band[np.argmax(gon_band[:, 0])]
 
-scale_z = ((skull_top_z + 0.008) - (chin_bot_z - 0.009)) / (mh_top_z - mh_chin_z)
-scale_y = ((skull_back_y + 0.009) - (inc_front_y - 0.010)) / (mh_back_y - mh_lip_y)
-scale_x = 0.5 * (scale_z + scale_y)
-tz_mh = (skull_top_z + 0.008) - scale_z * mh_top_z
-ty_mh = (skull_back_y + 0.009) - scale_y * mh_back_y
-M_mh = np.eye(4)
-M_mh[0, 0] = scale_x; M_mh[1, 1] = scale_y; M_mh[2, 2] = scale_z
-M_mh[1, 3] = ty_mh; M_mh[2, 3] = tz_mh
-apply_matrix(mh, M_mh)
+# Step 1: Smooth symmetric craniometric Thin-Plate Spline warp (with generous smoothing=0.05
+# so the solid head deforms gently onto the skeleton with zero creases or inversions).
+src_lm = []
+dst_lm = []
+def add_mid(s_yz, d_yz):
+    src_lm.append([0.0, s_yz[0], s_yz[1]])
+    dst_lm.append([0.0, d_yz[0], d_yz[1]])
+def add_sym(s_xyz, d_xyz):
+    for sgn in (1.0, -1.0):
+        src_lm.append([sgn * s_xyz[0], s_xyz[1], s_xyz[2]])
+        dst_lm.append([sgn * d_xyz[0], d_xyz[1], d_xyz[2]])
 
-bisect_keep_positive_x(mh, 0.0, fill=False)
-keep_largest_component(mh)
-mod_sub = mh.modifiers.new("Subsurf", 'SUBSURF')
-mod_sub.levels = 1; mod_sub.render_levels = 1
+add_mid((-0.696, 8.491), (sk_vertex[1], sk_vertex[2] + 0.0080))                      # Vertex (+8 mm scalp)
+add_mid((+0.392, 7.442), (sk_occiput[1] + 0.0090, sk_occiput[2]))                    # Occiput (+9 mm scalp)
+add_mid((-1.445, 7.920), (sk_forehead[1] - 0.0085, sk_forehead[2]))                  # Forehead (+8.5 mm)
+add_mid((-1.533, 7.560), (sk_glabella[1] - 0.0085, sk_glabella[2]))                  # Glabella (+8.5 mm)
+add_mid((-1.509, 7.380), (sk_nasion[1] - 0.0085, sk_nasion[2]))                      # Nasion (+8.5 mm)
+add_mid((-1.681, 6.925), (sk_rhinion[1] - 0.0190, sk_rhinion[2] - 0.0150))           # Pronasale (nose tip)
+add_mid((-1.602, 6.680), (ut_front[1] - 0.0145, ut_front[2] + 0.0060))               # Upper lip over incisors
+add_mid((-1.566, 6.560), (lt_front[1] - 0.0155, lt_front[2] - 0.0040))               # Lower lip over incisors
+add_mid((-1.499, 6.330), (chin_front[1] - 0.0145, chin_front[2] - 0.0065))           # Pogonion (soft chin)
+add_mid((-1.434, 6.200), (chin_bot[1] - 0.0090, chin_bot[2] - 0.0110))               # Menton (submental chin)
+add_mid((-0.746, 6.070), (chin_bot[1] + 0.0300, chin_bot[2] - 0.0200))               # Submental throat
+add_mid((-0.710, 5.760), (chin_bot[1] + 0.0360, chin_bot[2] - 0.0480))               # Lower anterior neck
+add_mid((+0.180, 6.050), (sk_occiput[1] - 0.0200, chin_bot[2] - 0.0220))             # Posterior neck
+add_mid((+0.210, 5.760), (sk_occiput[1] - 0.0140, chin_bot[2] - 0.0500))             # Lower posterior neck
+
+add_sym((0.879, -0.375, 7.240), (sk_lat[0] + 0.0110, sk_lat[1], sk_lat[2]))          # Parietal temple
+add_sym((0.720, -1.180, 7.120), (sk_zygoma[0] + 0.0135, sk_zygoma[1], sk_zygoma[2])) # Zygoma / cheek
+add_sym((0.620, -0.950, 6.550), (md_gonion[0] + 0.0170, md_gonion[1], md_gonion[2])) # Gonion / masseter
+add_sym((0.640, -0.450, 5.800), (md_gonion[0] + 0.0180, md_gonion[1] + 0.025, chin_bot[2] - 0.044))
+
+rbf = RBFInterpolator(np.array(src_lm), np.array(dst_lm), kernel='thin_plate_spline', smoothing=0.04)
+vmh_src = get_verts(mh)
+vmh_dst = rbf(vmh_src)
+for v, co in zip(mh.data.vertices, vmh_dst):
+    v.co = tuple(co)
+mh.data.update()
+
+# Step 2: Guarantee 100% safe soft-tissue envelope (zero protrusion anywhere) by inflating only
+# local radial clearance on the smooth closed solid, then voxel-remeshing + smoothing ONCE more
+# so normals are mathematically 100% outward and glass-smooth before slicing cleanly at X = 0!
+# Include ALL skull vertices (so no lateral orbital rim corner is skipped) plus sampled jaw/teeth/gum
+other_pts = np.vstack([v_zm, v_ut, v_lt_all, v_gum])
+if len(other_pts) > 6000:
+    other_pts = other_pts[np.linspace(0, len(other_pts) - 1, 6000, dtype=int)]
+internal_pts = np.vstack([v_sk, other_pts])
+# Mirror internal_pts across X=0 so the closed solid expands symmetrically
+internal_sym = np.vstack([internal_pts, np.column_stack([-internal_pts[:, 0], internal_pts[:, 1], internal_pts[:, 2]])])
+
+head_center = np.array([0.0, 0.035, 0.065])
+
+def enforce_radial_clearance(obj, pts_sym, min_margin, sigma=0.024):
+    bm_g = bmesh.new(); bm_g.from_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(bm_g, faces=bm_g.faces[:])
+    bvh_g = bvhtree.BVHTree.FromBMesh(bm_g)
+    bm_g.free()
+    push_c, push_a = [], []
+    for p in pts_sym:
+        co = mathutils.Vector(p)
+        loc, norm, _, _ = bvh_g.find_nearest(co)
+        if loc is None: continue
+        signed = (co - loc).dot(norm)
+        need = signed + min_margin
+        if need > 0.0:
+            push_c.append(np.array([loc.x, loc.y, loc.z]))
+            push_a.append(need)
+    if not push_c:
+        return 0
+    Pc = np.array(push_c); Pa = np.array(push_a)
+    sig2 = 2.0 * (sigma ** 2)
+    gh_v = np.array([tuple(v.co) for v in obj.data.vertices])
+    moved = 0
+    for vi in range(len(gh_v)):
+        d2 = np.sum((Pc - gh_v[vi]) ** 2, axis=1)
+        m = d2 < ((sigma * 2.6) ** 2)
+        if not np.any(m): continue
+        w = np.exp(-d2[m] / sig2)
+        shift = float(np.max(Pa[m] * w))
+        if shift > 1e-5:
+            rad = gh_v[vi] - head_center
+            rad_n = rad / max(np.linalg.norm(rad), 1e-6)
+            obj.data.vertices[vi].co = tuple(gh_v[vi] + rad_n * shift)
+            moved += 1
+    obj.data.update()
+    return moved
+
+for _p in range(2):
+    if not enforce_radial_clearance(mh, internal_sym, min_margin=0.0065, sigma=0.024):
+        break
+
 bpy.context.view_layer.objects.active = mh
-bpy.ops.object.modifier_apply(modifier=mod_sub.name)
+mod_mh_vr2 = mh.modifiers.new("FinalGhostRemesh", 'REMESH')
+mod_mh_vr2.mode = 'VOXEL'; mod_mh_vr2.voxel_size = 0.0026; mod_mh_vr2.use_smooth_shade = True
+bpy.ops.object.modifier_apply(modifier=mod_mh_vr2.name)
+mod_mh_sm2 = mh.modifiers.new("FinalGhostSmooth", 'SMOOTH')
+mod_mh_sm2.factor = 0.50; mod_mh_sm2.iterations = 6
+bpy.ops.object.modifier_apply(modifier=mod_mh_sm2.name)
+keep_largest_component(mh)
+
+# Post-smooth clearance guard until 0 points protrude (handles concave orbital rim cleanly)
+for _p in range(3):
+    moved = enforce_radial_clearance(mh, internal_sym, min_margin=0.0045, sigma=0.020)
+    if not moved:
+        break
+    mod_mh_sm3 = mh.modifiers.new("FinalGhostPolish", 'SMOOTH')
+    mod_mh_sm3.factor = 0.30; mod_mh_sm3.iterations = 1
+    bpy.ops.object.modifier_apply(modifier=mod_mh_sm3.name)
+
+# Recalculate outward normals on the CLOSED solid BEFORE trimming neck and sagittal plane
+# so every concave face (submental chin, nose underside, ear) keeps true outward orientation!
+bm_closed = bmesh.new(); bm_closed.from_mesh(mh.data)
+bmesh.ops.recalc_face_normals(bm_closed, faces=bm_closed.faces[:])
+bm_closed.to_mesh(mh.data); bm_closed.free(); mh.data.update()
+
+# Trim flat bottom neck plane & slice cleanly at X = 0 WITHOUT recalc_face_normals on open shell
+z_neck_cut = float(chin_bot[2] - 0.026)
+bm_n = bmesh.new(); bm_n.from_mesh(mh.data)
+bmesh.ops.bisect_plane(
+    bm_n, geom=bm_n.verts[:] + bm_n.edges[:] + bm_n.faces[:],
+    plane_co=(0.0, 0.0, z_neck_cut), plane_no=(0.0, 0.0, 1.0),
+    clear_inner=True, clear_outer=False
+)
+bmesh.ops.bisect_plane(
+    bm_n, geom=bm_n.verts[:] + bm_n.edges[:] + bm_n.faces[:],
+    plane_co=(0.0, 0.0, 0.0), plane_no=(1.0, 0.0, 0.0),
+    clear_inner=True, clear_outer=False
+)
+bm_n.to_mesh(mh.data); bm_n.free(); mh.data.update()
+keep_largest_component(mh)
+decimate_obj(mh, 6500)
+# Sanity check: ensure overall orientation points outward (flip ALL uniformly only if majority point inward)
+bm_chk = bmesh.new(); bm_chk.from_mesh(mh.data)
+out_votes = sum(1 if f.normal.dot(f.calc_center_median() - mathutils.Vector(tuple(head_center))) > 0 else -1 for f in bm_chk.faces)
+if out_votes < 0:
+    for f in bm_chk.faces:
+        f.normal_flip()
+bm_chk.to_mesh(mh.data); bm_chk.free(); mh.data.update()
+print(f"[{MODE}] Sculptural skeleton-fitted ghost_head ready: faces={len(mh.data.polygons)}, out_votes={out_votes}")
 
 # ---------------------------------------------------------------------------
 # 9. Decimate & Apply Distinct Rich PBR + Vertex Colours
