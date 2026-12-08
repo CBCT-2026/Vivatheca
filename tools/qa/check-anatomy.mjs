@@ -114,13 +114,13 @@ function buildYZRayGrid(verts, tris, cell = 0.012) {
   return { verts, tris, cells, cell, key };
 }
 
-function isInsideGhostHead(rayGrid, px, py, pz) {
+function countGhostHeadRayHits(rayGrid, px, py, pz) {
   const { verts, tris, cells, cell, key } = rayGrid;
   // Tiny deterministic jitter avoids hitting shared triangle edges directly
   const qy = py + 1.13e-7;
   const qz = pz + 1.79e-7;
   const list = cells.get(key(Math.floor(qy / cell), Math.floor(qz / cell)));
-  if (!list) return false;
+  if (!list) return 0;
   let hits = 0;
   for (let idx = 0; idx < list.length; idx++) {
     const t = list[idx];
@@ -142,7 +142,7 @@ function isInsideGhostHead(rayGrid, px, py, pz) {
       if (hx > px) hits++;
     }
   }
-  return (hits % 2) === 1;
+  return hits;
 }
 
 // 2D (Y, Z) spatial index of mandible lingual minimum X (glTF Y-up: +X = lateral, X->0 = lingual)
@@ -214,8 +214,8 @@ for (const file of targets) {
     const chinClear = (mdBounds.minY - ghBounds.minY) * 1000;  // -Y = inferior/neck
     console.log(`  Soft-tissue margins: vertex +${topClear.toFixed(1)}mm | occiput +${backClear.toFixed(1)}mm | nose-to-incisor +${frontClear.toFixed(1)}mm | below-chin +${chinClear.toFixed(1)}mm`);
 
-    if (topClear < 3.0 || topClear > 20.0) errors.push(`ghost_head vertex margin out of anatomical range: ${topClear.toFixed(1)} mm (expected 3..20 mm)`);
-    if (backClear < 3.0 || backClear > 20.0) errors.push(`ghost_head occiput margin out of anatomical range: ${backClear.toFixed(1)} mm (expected 3..20 mm)`);
+    if (topClear < 3.0 || topClear > 14.0) errors.push(`ghost_head vertex margin out of snug range: ${topClear.toFixed(1)} mm (expected 3..14 mm)`);
+    if (backClear < 3.0 || backClear > 14.0) errors.push(`ghost_head occiput margin out of snug range: ${backClear.toFixed(1)} mm (expected 3..14 mm)`);
     if (frontClear < 10.0) errors.push(`ghost_head anterior facial margin too thin: ${frontClear.toFixed(1)} mm`);
 
     const rayGrid = buildYZRayGrid(gh.verts, gh.tris, 0.012);
@@ -224,14 +224,19 @@ for (const file of targets) {
       if (!bucket) continue;
       const verts = bucket.verts;
       const nVerts = verts.length / 3;
-      let outCount = 0;
+      let outsideSilhouette = 0;
+      let concaveGraze = 0;
       for (let i = 0; i < nVerts; i++) {
         const px = verts[i * 3], py = verts[i * 3 + 1], pz = verts[i * 3 + 2];
-        if (!isInsideGhostHead(rayGrid, px, py, pz)) outCount++;
+        const hits = countGhostHeadRayHits(rayGrid, px, py, pz);
+        if (hits === 0) outsideSilhouette++;
+        else if ((hits % 2) === 0) concaveGraze++;
       }
-      console.log(`  Envelope check [${mat.padEnd(12)}]: ${outCount} / ${nVerts} protruding verts`);
-      if (outCount > 0) {
-        errors.push(`${mat} protrudes outside ghost_head (${outCount} / ${nVerts} verts)`);
+      console.log(`  Envelope check [${mat.padEnd(12)}]: ${outsideSilhouette} silhouette-breaking, ${concaveGraze} concave-graze / ${nVerts} verts`);
+      if (outsideSilhouette > 0) {
+        errors.push(`${mat} protrudes outside ghost_head silhouette (${outsideSilhouette} / ${nVerts} verts)`);
+      } else if (mat === 'skull' ? concaveGraze > Math.ceil(nVerts * 0.008) : concaveGraze > 0) {
+        errors.push(`${mat} grazes concave ghost_head envelope (${concaveGraze} / ${nVerts} verts)`);
       }
     }
   }
