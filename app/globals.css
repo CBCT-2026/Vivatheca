@@ -1410,6 +1410,21 @@ html[data-furigana="off"] rt, html[data-furigana="off"] rp { display: none; }
 .show-stage.is-dark .show-status { color: rgba(255,255,255,.82); }
 .show-stage.is-dark .show-reset { border-color: rgba(255,255,255,.28); background: rgba(9,11,15,.86); color: var(--white); }
 .show-stage.is-dark .show-reset:hover { border-color: var(--cyan-500); }
+.show-chairside-bar { position: absolute; top: 1rem; left: 1rem; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; max-width: calc(100% - 2rem); }
+.show-chairside-bar:empty { display: none; }
+.show-chairside-bar .show-button { min-height: 40px; padding: 0 .85rem; font-size: .84rem; }
+.show-chairside-bar .vt-show-pack-open { border-color: var(--accent); background: var(--accent); color: var(--white); }
+.show-chairside-bar .vt-show-pack-open[hidden], .show-chairside-bar .vt-show-toast[hidden] { display: none; }
+.show-stage.is-dark .show-chairside-bar .show-button { border-color: rgba(255,255,255,.28); background: rgba(9,11,15,.86); color: var(--white); }
+.show-stage.is-dark .show-chairside-bar .show-button:hover { border-color: var(--cyan-500); }
+.show-stage.is-dark .show-chairside-bar .vt-show-pack-open { border-color: var(--cyan-500); background: var(--cyan-500); color: var(--navy-950); }
+.vt-show-toast { border-radius: 999px; background: var(--navy-900); padding: .4rem .85rem; color: var(--white); font-size: .82rem; font-weight: 680; box-shadow: var(--shadow-sm); }
+@media (max-width: 700px) {
+  .show-chairside-bar { top: .6rem; left: .6rem; right: .6rem; gap: .35rem; max-width: none; }
+  .show-chairside-bar .show-button { min-height: 36px; padding: 0 .7rem; font-size: .78rem; }
+  .show-chairside-bar .show-button span { position: static; width: auto; height: auto; clip-path: none; }
+  .show-reset { right: .6rem; bottom: .6rem; }
+}
 .show-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
 .show-presets button { flex: none; min-height: 40px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); padding: 0 .9rem; color: var(--heading); font: inherit; font-size: .88rem; font-weight: 680; cursor: pointer; }
 .show-presets button:hover { border-color: var(--accent); }

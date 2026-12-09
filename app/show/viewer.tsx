@@ -149,8 +149,9 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
 
   return (
     <div className="show-frame" ref={frame}>
-      {/* Labels on the model: public/model-labels.js (same labels as the static model pages). */}
+      {/* Labels on the model: public/model-labels.js; chairside Draw & Visit Pack: public/share-tools.js. */}
       <AfterHydration src="/model-labels.js" />
+      <AfterHydration src="/share-tools.js" />
       <header className="show-bar">
         <a className="show-brand" href="/" aria-label={plain(t.common.home)}><img src="/brand/vivatheca-logo-primary.svg" alt="Vivatheca" width="53" height="40" /></a>
         <h1 className="show-title"><Ruby text={item?.title ?? slug} /></h1>
@@ -165,6 +166,7 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
       <div className={spec.stage === 'dark' ? 'show-stage is-dark' : 'show-stage'}>
         {ready && !failed ? modelViewer : null}
         {failed ? <p className="show-status" role="alert"><Ruby text={s.failed} /> <a href={pageHref}><Ruby text={s.details} /></a></p> : loading ? <p className="show-status" role="status"><Ruby text={s.loading} /></p> : null}
+        <div className="show-chairside-bar" data-vt-chairside={slug} data-vt-scope=".show-frame" />
         <button type="button" className="show-button show-reset" onClick={reset}><Ruby text={s.reset} /></button>
       </div>
 
