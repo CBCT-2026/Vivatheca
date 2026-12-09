@@ -95,3 +95,30 @@ test('wisdom tooth show mode toggles chairside layers and presets on a dark thea
   await expect(outerHead).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.show-presets').getByRole('button', { name: 'Side view', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('show mode lets a clinician draw on the model and add views to the visit pack in one tap', async ({ page }) => {
+  await page.goto('/show?model=impacted-wisdom-tooth');
+  await page.waitForFunction(() => Boolean((document.querySelector('model-viewer') as (HTMLElement & { loaded?: boolean }) | null)?.loaded), null, { timeout: 30_000 });
+  const drawBtn = page.locator('.show-chairside-bar .vt-show-pen');
+  const addBtn = page.locator('.show-chairside-bar .vt-show-pack-add');
+  const openPack = page.locator('.show-chairside-bar .vt-show-pack-open');
+  await expect(drawBtn).toBeVisible();
+  await expect(addBtn).toBeVisible();
+  await expect(openPack).toBeHidden();
+
+  await addBtn.click();
+  await expect(openPack).toBeVisible({ timeout: 20_000 });
+  await expect(openPack).toContainText('(1)');
+
+  await drawBtn.click();
+  const dialog = page.locator('.vt-pen[role="dialog"]');
+  await expect(dialog).toBeVisible({ timeout: 20_000 });
+  // Obsidian stage should offer high-contrast White pen option rather than Black
+  await expect(dialog.getByRole('button', { name: 'White' })).toBeVisible();
+  await dialog.locator('.vt-pen-close').click();
+  await expect(dialog).toHaveCount(0);
+
+  await openPack.click();
+  await expect(page).toHaveURL(/\/visit-pack/);
+  await expect(page.locator('.vp-pictures li')).toHaveCount(1);
+});

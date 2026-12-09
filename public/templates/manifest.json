@@ -1,24 +1,24 @@
 {
  "impacted-wisdom-tooth": {
-  "image": "/assets/renders/wisdom-tooth-compare.webp",
+  "image": "/assets/renders/wisdom-tooth-half-head.webp",
   "handout": {
    "en": {
     "href": "/templates/impacted-wisdom-tooth-handout-en.pptx",
-    "size": "57 KB"
+    "size": "70 KB"
    },
    "ja": {
     "href": "/templates/impacted-wisdom-tooth-handout-ja.pptx",
-    "size": "57 KB"
+    "size": "70 KB"
    }
   },
   "slide": {
    "en": {
     "href": "/templates/impacted-wisdom-tooth-slide-en.pptx",
-    "size": "57 KB"
+    "size": "70 KB"
    },
    "ja": {
     "href": "/templates/impacted-wisdom-tooth-slide-ja.pptx",
-    "size": "57 KB"
+    "size": "70 KB"
    }
   }
  },
@@ -96,21 +96,159 @@
   "handout": {
    "en": {
     "href": "/templates/cracked-tooth-handout-en.pptx",
-    "size": "53 KB"
+    "size": "60 KB"
    },
    "ja": {
     "href": "/templates/cracked-tooth-handout-ja.pptx",
-    "size": "53 KB"
+    "size": "61 KB"
    }
   },
   "slide": {
    "en": {
     "href": "/templates/cracked-tooth-slide-en.pptx",
-    "size": "53 KB"
+    "size": "60 KB"
    },
    "ja": {
     "href": "/templates/cracked-tooth-slide-ja.pptx",
-    "size": "53 KB"
+    "size": "61 KB"
+   }
+  }
+ },
+ "endodontic": {
+  "image": "/assets/renders/endodontic.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/endodontic-handout-en.pptx",
+    "size": "72 KB"
+   },
+   "ja": {
+    "href": "/templates/endodontic-handout-ja.pptx",
+    "size": "72 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/endodontic-slide-en.pptx",
+    "size": "72 KB"
+   },
+   "ja": {
+    "href": "/templates/endodontic-slide-ja.pptx",
+    "size": "72 KB"
+   }
+  }
+ },
+ "vpi": {
+  "image": "/assets/renders/vpi.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/vpi-handout-en.pptx",
+    "size": "98 KB"
+   },
+   "ja": {
+    "href": "/templates/vpi-handout-ja.pptx",
+    "size": "98 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/vpi-slide-en.pptx",
+    "size": "97 KB"
+   },
+   "ja": {
+    "href": "/templates/vpi-slide-ja.pptx",
+    "size": "98 KB"
+   }
+  }
+ },
+ "prosthodontic": {
+  "image": "/assets/renders/prosthodontic.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/prosthodontic-handout-en.pptx",
+    "size": "54 KB"
+   },
+   "ja": {
+    "href": "/templates/prosthodontic-handout-ja.pptx",
+    "size": "54 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/prosthodontic-slide-en.pptx",
+    "size": "54 KB"
+   },
+   "ja": {
+    "href": "/templates/prosthodontic-slide-ja.pptx",
+    "size": "54 KB"
+   }
+  }
+ },
+ "tmd": {
+  "image": "/assets/renders/tmd.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/tmd-handout-en.pptx",
+    "size": "74 KB"
+   },
+   "ja": {
+    "href": "/templates/tmd-handout-ja.pptx",
+    "size": "74 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/tmd-slide-en.pptx",
+    "size": "74 KB"
+   },
+   "ja": {
+    "href": "/templates/tmd-slide-ja.pptx",
+    "size": "74 KB"
+   }
+  }
+ },
+ "ectopic-canine": {
+  "image": "/assets/renders/ectopic-canine.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/ectopic-canine-handout-en.pptx",
+    "size": "63 KB"
+   },
+   "ja": {
+    "href": "/templates/ectopic-canine-handout-ja.pptx",
+    "size": "64 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/ectopic-canine-slide-en.pptx",
+    "size": "63 KB"
+   },
+   "ja": {
+    "href": "/templates/ectopic-canine-slide-ja.pptx",
+    "size": "63 KB"
+   }
+  }
+ },
+ "dentigerous-cyst": {
+  "image": "/assets/renders/dentigerous-cyst.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/dentigerous-cyst-handout-en.pptx",
+    "size": "58 KB"
+   },
+   "ja": {
+    "href": "/templates/dentigerous-cyst-handout-ja.pptx",
+    "size": "58 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/dentigerous-cyst-slide-en.pptx",
+    "size": "58 KB"
+   },
+   "ja": {
+    "href": "/templates/dentigerous-cyst-slide-ja.pptx",
+    "size": "58 KB"
    }
   }
  },
@@ -179,7 +317,7 @@
    },
    "ja": {
     "href": "/templates/head-neck-scc-slide-ja.pptx",
-    "size": "44 KB"
+    "size": "45 KB"
    }
   }
  },
@@ -202,7 +340,7 @@
    },
    "ja": {
     "href": "/templates/head-neck-ameloblastoma-slide-ja.pptx",
-    "size": "43 KB"
+    "size": "44 KB"
    }
   }
  },
@@ -275,6 +413,29 @@
    }
   }
  },
+ "averaged-jaw": {
+  "image": "/assets/renders/averaged-jaw.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/averaged-jaw-handout-en.pptx",
+    "size": "46 KB"
+   },
+   "ja": {
+    "href": "/templates/averaged-jaw-handout-ja.pptx",
+    "size": "46 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/averaged-jaw-slide-en.pptx",
+    "size": "45 KB"
+   },
+   "ja": {
+    "href": "/templates/averaged-jaw-slide-ja.pptx",
+    "size": "46 KB"
+   }
+  }
+ },
  "orthognathic": {
   "image": "/assets/renders/orthognathic.webp",
   "handout": {
@@ -290,11 +451,34 @@
   "slide": {
    "en": {
     "href": "/templates/orthognathic-slide-en.pptx",
-    "size": "70 KB"
+    "size": "71 KB"
    },
    "ja": {
     "href": "/templates/orthognathic-slide-ja.pptx",
     "size": "71 KB"
+   }
+  }
+ },
+ "fixation": {
+  "image": "/assets/renders/fixation.webp",
+  "handout": {
+   "en": {
+    "href": "/templates/fixation-handout-en.pptx",
+    "size": "60 KB"
+   },
+   "ja": {
+    "href": "/templates/fixation-handout-ja.pptx",
+    "size": "60 KB"
+   }
+  },
+  "slide": {
+   "en": {
+    "href": "/templates/fixation-slide-en.pptx",
+    "size": "59 KB"
+   },
+   "ja": {
+    "href": "/templates/fixation-slide-ja.pptx",
+    "size": "60 KB"
    }
   }
  }

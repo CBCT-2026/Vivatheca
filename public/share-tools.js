@@ -91,6 +91,7 @@
     red: ['Red', '{赤|あか}', 'Đỏ'],
     blue: ['Blue', '{青|あお}', 'Xanh dương'],
     black: ['Black', '{黒|くろ}', 'Đen'],
+    white: ['White', '{白|しろ}', 'Trắng'],
     undo: ['Undo', '{一|ひと}つ{戻|もど}す', 'Hoàn tác'],
     clearPen: ['Clear drawing', '{書|か}き{込|こ}みを{消|け}す', 'Xóa nét vẽ'],
     close: ['Close', '{閉|と}じる', 'Đóng'],
@@ -113,9 +114,11 @@
   const EMBED = params.get('embed') === '1';
 
   // ---- model facts (title, version, licence, review status, disclaimer) ----
-  let metaPromise = null;
+  let metaRaw = null;
+  const fetchMeta = () => (metaRaw ||= fetch('/api/models').then((r) => r.json()).catch(() => null));
   // A model may have its own licence (BodyParts3D-based models are CC BY 4.0); otherwise the site licence.
-  const meta = () => (metaPromise ||= fetch('/api/models').then((r) => r.json()).then((m) => { const model = m.models.find((x) => norm(x.href) === PATH) || null; return { ...m, model, licence: (model && model.licence) || m.licence }; }).catch(() => null));
+  const meta = () => fetchMeta().then((m) => { if (!m) return null; const model = m.models.find((x) => norm(x.href) === PATH) || null; return { ...m, model, licence: (model && model.licence) || m.licence }; });
+  const metaBySlug = (slug) => fetchMeta().then((m) => { if (!m) return null; const model = m.models.find((x) => x.slug === slug) || null; return { ...m, model, licence: (model && model.licence) || m.licence }; });
   const lang = JA ? 'ja' : VI ? 'vi' : 'en';
 
   // ---- usage counts (/impact) ----
@@ -325,8 +328,28 @@
     ])).catch(() => {}));
   }
 
+  // Detect the viewer's actual stage colour (e.g. #090b0f obsidian for the wisdom tooth pair) so
+  // saved pictures, drawings and Visit Pack snapshots preserve translucent ghost-head contrast.
+  function stageBackground(group) {
+    const fallback = { bg: '#edf1f5', dark: false };
+    const vis = group && group.views().find((x) => x.visible());
+    if (!vis || !vis.el) return fallback;
+    let el = vis.el;
+    while (el && el !== doc.documentElement) {
+      const c = getComputedStyle(el).backgroundColor;
+      const m = c && c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (m && (m[4] === undefined || parseFloat(m[4]) > 0.1)) {
+        const r = +m[1], g = +m[2], b = +m[3];
+        const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        return { bg: 'rgb(' + r + ',' + g + ',' + b + ')', dark: lum < 0.28 };
+      }
+      el = el.parentElement;
+    }
+    return fallback;
+  }
+
   // Draws pictures in a grid (numbered when there are several) with the credit and disclaimer underneath.
-  function compose(images, m, numbered) {
+  function compose(images, m, numbered, bg) {
     const cols = images.length <= 1 ? 1 : images.length <= 4 ? Math.min(images.length, 2) : 3;
     const rows = Math.ceil(images.length / cols);
     const cell = Math.min(1600 / cols, images[0].width);
@@ -342,7 +365,7 @@
     const footer = pad * 2 + lines.length * fs * 1.45;
     c.width = W; c.height = Math.round(rows * ch + footer);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#edf1f5'; ctx.fillRect(0, 0, W, Math.round(rows * ch));
+    ctx.fillStyle = bg || '#edf1f5'; ctx.fillRect(0, 0, W, Math.round(rows * ch));
     images.forEach((img, k) => {
       const x = (k % cols) * cell, y = Math.floor(k / cols) * ch;
       ctx.drawImage(img, x, y, cell, ch);
@@ -393,44 +416,47 @@
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   // Stores a JPEG copy (at most 1200 px wide) with the link to the view. Returns the new count, 0 when full, -1 on failure.
-  function addToPack(src, item) {
+  function addToPack(src, item, bg) {
     const pack = readPack();
     if (pack.length >= PACK_MAX) return 0;
     const k = Math.min(1, 1200 / src.width);
     const c = doc.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
-    const ctx = c.getContext('2d'); ctx.fillStyle = '#edf1f5'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = bg || '#edf1f5'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
     pack.push({ ...item, img: c.toDataURL('image/jpeg', 0.85), added: Date.now() });
     try { sessionStorage.setItem(PACK_KEY, JSON.stringify(pack)); } catch (e) { return -1; }
     return pack.length;
   }
 
   // ---- chairside pen: draw arrows, circles and free lines on a still of the current view ----
-  const PEN_COLOURS = [['red', '#d1002a'], ['blue', '#0057b8'], ['black', '#111111']];
+  const PEN_COLOURS_LIGHT = [['red', '#d1002a'], ['blue', '#0057b8'], ['black', '#111111']];
+  const PEN_COLOURS_DARK = [['red', '#ff4d5e'], ['blue', '#14c9d7'], ['white', '#ffffff']];
   async function openPen(group, m, opener, after) {
+    const stage = stageBackground(group);
     const shot = await captureVisible(group);
     const k = Math.min(1, 1600 / shot.width);
     const base = doc.createElement('canvas'); base.width = Math.round(shot.width * k); base.height = Math.round(shot.height * k);
-    const bctx = base.getContext('2d'); bctx.fillStyle = '#edf1f5'; bctx.fillRect(0, 0, base.width, base.height); bctx.drawImage(shot, 0, 0, base.width, base.height);
+    const bctx = base.getContext('2d'); bctx.fillStyle = stage.bg; bctx.fillRect(0, 0, base.width, base.height); bctx.drawImage(shot, 0, 0, base.width, base.height);
     const label = viewLabel(group);
     const view = after.viewUrl();
     const box = doc.createElement('div');
     box.className = 'vt-pen';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'vt-pen-title');
     const tools = [['free', 'penFree'], ['arrow', 'penArrow'], ['circle', 'penCircle']];
+    const colours = stage.dark ? PEN_COLOURS_DARK : PEN_COLOURS_LIGHT;
     box.innerHTML = '<div class="vt-pen-inner"><h2 id="vt-pen-title">' + say('penTitle') + '</h2><p>' + say('penHelp') + '</p>' +
       '<div class="vt-row"><div class="vt-tabs" role="group" aria-label="' + esc(sayPlain('penTools')) + '">' + tools.map(([id, w], i) => '<button type="button" data-tool="' + id + '" aria-pressed="' + (i === 0) + '">' + say(w) + '</button>').join('') + '</div>' +
-      '<div class="vt-tabs" role="group" aria-label="' + esc(sayPlain('penColours')) + '">' + PEN_COLOURS.map(([id, hex], i) => '<button type="button" data-colour="' + hex + '" aria-pressed="' + (i === 0) + '"><span class="vt-swatch" style="background:' + hex + '" aria-hidden="true"></span>' + say(id) + '</button>').join('') + '</div></div>' +
-      '<div class="vt-pen-stage"><canvas role="img" aria-label="' + esc(sayPlain('penCanvas')) + '"></canvas></div>' +
+      '<div class="vt-tabs" role="group" aria-label="' + esc(sayPlain('penColours')) + '">' + colours.map(([id, hex], i) => '<button type="button" data-colour="' + hex + '" aria-pressed="' + (i === 0) + '"><span class="vt-swatch" style="background:' + hex + ';border:1px solid rgba(0,36,77,.25)" aria-hidden="true"></span>' + say(id) + '</button>').join('') + '</div></div>' +
+      '<div class="vt-pen-stage" style="background:' + esc(stage.bg) + '"><canvas role="img" aria-label="' + esc(sayPlain('penCanvas')) + '"></canvas></div>' +
       '<div class="vt-row"><button type="button" class="vt-pen-undo">' + say('undo') + '</button><button type="button" class="vt-pen-clear">' + say('clearPen') + '</button>' +
       '<button type="button" class="vt-pen-save">' + say('picture') + '</button><button type="button" class="vt-pen-pack">' + say('packAddDrawing') + '</button>' +
       '<button type="button" class="vt-pen-close">' + say('close') + '</button></div><p class="vt-status" role="status" aria-live="polite"></p></div>';
-    doc.body.appendChild(box);
+    (doc.fullscreenElement || doc.body).appendChild(box);
     const canvas = box.querySelector('canvas');
     canvas.width = base.width; canvas.height = base.height;
     const ctx = canvas.getContext('2d');
     const status = box.querySelector('.vt-status');
     const lw = Math.max(4, Math.round(base.width / 220));
-    let tool = 'free', colour = PEN_COLOURS[0][1], cur = null;
+    let tool = 'free', colour = colours[0][1], cur = null;
     const shapes = [];
     function draw(sh) {
       ctx.strokeStyle = sh.colour; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -457,10 +483,10 @@
     box.querySelector('.vt-pen-undo').onclick = () => { shapes.pop(); redraw(); };
     box.querySelector('.vt-pen-clear').onclick = () => { shapes.length = 0; redraw(); };
     box.querySelector('.vt-pen-save').onclick = async () => {
-      try { await readableFonts(Object.values(creditLines(m)).join(' ')); await download(compose([canvas], m, false), 'vivatheca-' + m.model.slug + '-drawing.png'); status.innerHTML = say('pictureDone'); count('image'); } catch (err) { status.innerHTML = say('failed'); }
+      try { await readableFonts(Object.values(creditLines(m)).join(' ')); await download(compose([canvas], m, false, stage.bg), 'vivatheca-' + m.model.slug + '-drawing.png'); status.innerHTML = say('pictureDone'); count('image'); } catch (err) { status.innerHTML = say('failed'); }
     };
     box.querySelector('.vt-pen-pack').onclick = () => {
-      const n = addToPack(canvas, { slug: m.model.slug, href: m.model.href, view, label, drawn: shapes.length > 0 });
+      const n = addToPack(canvas, { slug: m.model.slug, href: m.model.href, view, label, drawn: shapes.length > 0 }, stage.bg);
       status.textContent = n > 0 ? fill(sayPlain('packAdded'), { n, max: PACK_MAX }) : fill(sayPlain(n === 0 ? 'packFull' : 'packNoStore'), { max: PACK_MAX });
       if (n > 0) { count('share'); after.refresh(); }
     };
@@ -665,7 +691,7 @@
       };
       panel.querySelector('.vt-pic').onclick = async (e) => {
         const b = e.currentTarget; b.disabled = true;
-        try { const img = await captureVisible(group); await readableFonts(Object.values(creditLines(m)).join(' ')); await download(compose([img], m, false), 'vivatheca-' + slug + '.png'); tell('pictureDone'); count('image'); } catch (err) { tell('failed'); }
+        try { const img = await captureVisible(group); await readableFonts(Object.values(creditLines(m)).join(' ')); await download(compose([img], m, false, stageBackground(group).bg), 'vivatheca-' + slug + '.png'); tell('pictureDone'); count('image'); } catch (err) { tell('failed'); }
         b.disabled = false;
       };
       if (hasTour) {
@@ -684,7 +710,7 @@
               imgs.push(await captureVisible(group));
             }
             await readableFonts(Object.values(creditLines(m)).join(' '));
-            await download(compose(imgs, m, true), 'vivatheca-' + slug + '-steps.png');
+            await download(compose(imgs, m, true, stageBackground(group).bg), 'vivatheca-' + slug + '-steps.png');
             tell('stepsDone'); count('steps');
           } catch (err) { tell('failed'); }
           await applyState(group, before);
@@ -703,7 +729,7 @@
         panel.querySelector('.vt-pack-add').onclick = async (e) => {
           const b = e.currentTarget; b.disabled = true;
           try {
-            const n = addToPack(await captureVisible(group), { slug, href: m.model.href, view: viewUrl(), label: viewLabel(group), drawn: false });
+            const n = addToPack(await captureVisible(group), { slug, href: m.model.href, view: viewUrl(), label: viewLabel(group), drawn: false }, stageBackground(group).bg);
             if (n > 0) { tell('packAdded', { n, max: PACK_MAX }); count('share'); } else tell(n === 0 ? 'packFull' : 'packNoStore', { max: PACK_MAX });
             refresh();
           } catch (err) { tell('failed'); }
@@ -780,6 +806,58 @@
     });
   }
 
+  // ---- compact chairside bar for full-screen Show Mode (/show?model=<slug>) ----
+  async function buildChairside(mount) {
+    const slug = mount.dataset.vtChairside || '';
+    if (!slug || !PEN_PACK.includes(slug) || mount.dataset.ready) return;
+    mount.dataset.ready = '1';
+    const scope = doc.querySelector(mount.dataset.vtScope) || mount.closest('.show-frame') || doc.body;
+    const group = makeGroup(scope, mount);
+    for (let k = 0; k < 40 && !group.views().length; k++) await sleep(150);
+    if (!group.views().length) return;
+    const m = await metaBySlug(slug);
+    if (!m || !m.model) return;
+
+    mount.innerHTML =
+      '<button type="button" class="show-button vt-show-pen">' + say('pen') + '</button>' +
+      '<button type="button" class="show-button vt-show-pack-add">' + say('packAdd') + '</button>' +
+      '<a class="show-button vt-show-pack-open" href="/visit-pack" hidden></a>' +
+      '<span class="vt-show-toast" role="status" aria-live="polite" hidden></span>';
+
+    const openLink = mount.querySelector('.vt-show-pack-open');
+    const toast = mount.querySelector('.vt-show-toast');
+    let toastTimer = null;
+    const tell = (k, vars) => {
+      const s = vars ? fill(sayPlain(k), vars) : sayPlain(k);
+      toast.textContent = s;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    };
+    const refresh = () => {
+      const n = readPack().length;
+      openLink.hidden = n === 0;
+      openLink.innerHTML = esc(fill(sayPlain('packOpen'), { n })) + ' →';
+    };
+    const viewUrl = () => location.href;
+    refresh();
+
+    mount.querySelector('.vt-show-pen').onclick = async (e) => {
+      const b = e.currentTarget; b.disabled = true;
+      try { await openPen(group, m, b, { viewUrl, refresh }); } catch { tell('failed'); }
+      b.disabled = false;
+    };
+    mount.querySelector('.vt-show-pack-add').onclick = async (e) => {
+      const b = e.currentTarget; b.disabled = true;
+      try {
+        const n = addToPack(await captureVisible(group), { slug, href: m.model.href, view: viewUrl(), label: viewLabel(group), drawn: false }, stageBackground(group).bg);
+        if (n > 0) { tell('packAdded', { n, max: PACK_MAX }); count('share'); } else tell(n === 0 ? 'packFull' : 'packNoStore', { max: PACK_MAX });
+        refresh();
+      } catch { tell('failed'); }
+      b.disabled = false;
+    };
+  }
+
   // ---- start ----
   function groups() {
     const mounts = [...doc.querySelectorAll('[data-vt-share]')];
@@ -789,12 +867,17 @@
   }
 
   async function start() {
+    const chairside = [...doc.querySelectorAll('[data-vt-chairside]')];
+    if (chairside.length) {
+      chairside.forEach((mt) => { void buildChairside(mt); });
+      return;
+    }
     // React pages render their viewers after loading model-viewer: wait for them.
     let gs = groups();
     for (let k = 0; k < 40 && gs.length && gs.some((g) => !g.views().length); k++) { await sleep(150); gs = groups(); }
     gs = gs.filter((g) => g.views().length);
     if (!gs.length) return;
-    if (!sessionStorage.getItem('vt-view:' + PATH)) { try { sessionStorage.setItem('vt-view:' + PATH, '1'); } catch (e) { /* private mode */ } count('view'); }
+    if (!sessionStorage.getItem('vt-view:' + PATH)) { try { sessionStorage.setItem('vt-view:' + PATH, '1'); } catch { /* private mode */ } count('view'); }
     gs.forEach((g, i) => {
       if (EMBED && i === 0) embed(g);
       else if (!EMBED) buildPanel(g);
@@ -811,7 +894,7 @@
       const g = gs[0];
       for (let k = 0; k < 60 && !g.views().every((x) => (x.el.tagName === 'MODEL-VIEWER' ? x.el.loaded : x.el.vtView)); k++) await sleep(200);
       await sleep(300);
-      try { await applyState(g, st); } catch (e) { /* an old or broken link: keep the default view */ }
+      try { await applyState(g, st); } catch { /* an old or broken link: keep the default view */ }
     }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

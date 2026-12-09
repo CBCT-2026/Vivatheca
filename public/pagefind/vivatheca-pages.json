@@ -1,6 +1,6 @@
 {
  "/about": {
-  "en": "02b11d7b2bca",
+  "en": "342686c035a6",
   "ja": "eeaab920d169"
  },
  "/admin": {
@@ -25,7 +25,7 @@
  },
  "/learn/cbct-report": {
   "en": "6c5afa683f43",
-  "ja": "790aade9e2c9"
+  "ja": "31d941a2a198"
  },
  "/learn/cracked-tooth": {
   "en": "5270c4f8ac28",
@@ -44,12 +44,12 @@
   "ja": "aebc6cfbdfc2"
  },
  "/learn/orthognathic": {
-  "en": "0cfeb1ff02dc",
-  "ja": "fc85f3ae52ba"
+  "en": "60184ee64ac2",
+  "ja": "8061e1823610"
  },
  "/learn": {
   "en": "34458edc6ec1",
-  "ja": "a922fe4b6de5"
+  "ja": "2569e79218dd"
  },
  "/learn/periodontitis": {
   "en": "2a5e94ea2642",
@@ -64,28 +64,28 @@
   "ja": "d2002058d807"
  },
  "/models/alveolar-bone-graft": {
-  "en": "d5011a7197ad",
-  "ja": "edac81cf13be"
+  "en": "6140384f0256",
+  "ja": "6f019fa031a3"
  },
  "/models/averaged-jaw": {
-  "en": "9620a1a3c34c",
+  "en": "476cf7cba69e",
   "ja": "ec3ab4d3d5c1"
  },
  "/models/impacted-wisdom-tooth": {
-  "en": "1a4cf44e6c21",
-  "ja": "994631763434"
+  "en": "8dedc1a08d69",
+  "ja": "0752ae4a95a9"
  },
  "/models": {
-  "en": "7e783d2bbd77",
-  "ja": "9367263d94e9"
+  "en": "32fdb0462b8a",
+  "ja": "471ed819f7ae"
  },
  "/": {
-  "en": "48f9b3ae7be3",
-  "ja": "062b39d1d79e"
+  "en": "303849d9f63a",
+  "ja": "b0b70991a57f"
  },
  "/print": {
-  "en": "3bc573dda61a",
-  "ja": "18f6330c4d44"
+  "en": "74bfcc47e2e1",
+  "ja": "8337ab37c281"
  },
  "/privacy": {
   "en": "08eaca6dc653",
@@ -96,8 +96,8 @@
   "ja": "176729139460"
  },
  "/review": {
-  "en": "5d2e13438398",
-  "ja": "6da1ca4082fa"
+  "en": "e4eb21e6350e",
+  "ja": "c753170745ee"
  },
  "/standards": {
   "en": "77d87d0ef143",
@@ -108,8 +108,8 @@
   "ja": "0abd80c7df6a"
  },
  "/templates": {
-  "en": "18a38c4cc4a1",
-  "ja": "a3c5c6083ba7"
+  "en": "1f9665260230",
+  "ja": "53f21eba9d22"
  },
  "/used": {
   "en": "1f2e9dd4cd46",
@@ -120,15 +120,15 @@
   "ja": "e195c13dec9f"
  },
  "/cracked-tooth/": {
-  "en": "c82ccd23132e",
-  "ja": "aaaaa35fd0c9"
+  "en": "0c48d828f5b2",
+  "ja": "8fb2c5124b4d"
  },
  "/dentigerous-cyst/": {
-  "en": "ebe5fad11c43",
-  "ja": "a39e608a7a9a"
+  "en": "c5e2da5472ea",
+  "ja": "d6eef464e5b8"
  },
  "/dentigerous-cyst/options/": {
-  "en": "b252ddea83ce",
+  "en": "9371ec031895",
   "ja": "39ab91c067d3"
  },
  "/development/": {
@@ -136,19 +136,19 @@
   "ja": "a8f6760ef692"
  },
  "/ectopic-canine/": {
-  "en": "930c10c2d05a",
-  "ja": "c8a68932cfac"
+  "en": "bc5ba6952a85",
+  "ja": "c8bdc188e1a3"
  },
  "/ectopic-canine/options/": {
-  "en": "163d6097f246",
+  "en": "bbaf7c673740",
   "ja": "cd5de88134a6"
  },
  "/endodontic/": {
-  "en": "d90d84967da0",
-  "ja": "e91199859ea6"
+  "en": "14781c6b3788",
+  "ja": "57456cb88aee"
  },
  "/endodontic/options/": {
-  "en": "4bfc2d424127",
+  "en": "5af0451e0b82",
   "ja": "37a984dc2d47"
  },
  "/fixation/": {
@@ -156,11 +156,11 @@
   "ja": "eede4bbd05d9"
  },
  "/head-neck/": {
-  "en": "ae1510cbeffa",
+  "en": "ea94df57014e",
   "ja": "82fe5337b923"
  },
  "/head-neck/ameloblastoma/": {
-  "en": "089e9351315a",
+  "en": "bf15a7060e82",
   "ja": "1a22cfc41d88"
  },
  "/head-neck/mec/": {
@@ -168,32 +168,32 @@
   "ja": "53a7cc53619b"
  },
  "/head-neck/okc/": {
-  "en": "c09f60714411",
+  "en": "f1e2afddd8c0",
   "ja": "ef4bd5629b5b"
  },
  "/head-neck/scc/": {
   "en": "e1f87677311f",
-  "ja": "6c0603d3c6d0"
+  "ja": "a2ea4e55de47"
  },
  "/models/impacted-wisdom-tooth/options/": {
   "en": "d9178e90a213",
-  "ja": "b0cce551cbdb"
+  "ja": "ee410fdfa2b2"
  },
  "/oroantral/": {
   "en": "9a0d9e65fbb0",
   "ja": "b29bc1d1bb50"
  },
  "/orthognathic/": {
-  "en": "c773aee31b80",
-  "ja": "c02e6268db29"
+  "en": "545ab10d139c",
+  "ja": "d8b6dae5ab0a"
  },
  "/periodontitis/": {
   "en": "b43fb42f09ad",
   "ja": "64ad035e22b7"
  },
  "/prosthodontic/": {
-  "en": "fb4843480131",
-  "ja": "ebfc81f9c2e7"
+  "en": "ebddcfa0fbe0",
+  "ja": "dd8d8b3489f8"
  },
  "/stainless-steel-crown/": {
   "en": "45f73639d949",
@@ -212,7 +212,7 @@
   "ja": "cd959f750591"
  },
  "/vpi/": {
-  "en": "5c3a79b5ab8d",
-  "ja": "6127cf77f720"
+  "en": "0acbbb597af3",
+  "ja": "832fcf41f79b"
  }
 }

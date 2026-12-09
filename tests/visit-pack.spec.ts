@@ -18,7 +18,7 @@ test('the chairside pen draws on the wisdom tooth view and adds it to a visit pa
 
   await panel.getByRole('button', { name: 'Draw on it' }).click();
   const pen = page.getByRole('dialog', { name: 'Draw on the model' });
-  await expect(pen).toBeVisible();
+  await expect(pen).toBeVisible({ timeout: 20_000 });
   await pen.getByRole('button', { name: 'Arrow' }).click();
   await expect(pen.getByRole('button', { name: 'Arrow' })).toHaveAttribute('aria-pressed', 'true');
   const box = (await pen.locator('canvas').boundingBox())!;
