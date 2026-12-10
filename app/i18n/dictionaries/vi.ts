@@ -1699,6 +1699,53 @@ const vi = withFallback(en, {
     "optionsHeading": "So sánh các cách điều trị",
     "optionsText": "Nếu chân răng nằm sát dây thần kinh, hãy so sánh phẫu thuật nhổ răng với cắt thân răng, với mô hình 3D cho từng bước và lợi ích, rủi ro kèm nguồn.",
     "optionsLink": "So sánh phẫu thuật nhổ răng và cắt thân răng",
+    "removal": {
+      "eyebrow": "Minh họa 3D tương tác",
+      "heading": "Cách nhổ một răng khôn hàm dưới mọc ngầm",
+      "intro": "Xem từng bước hoặc phát liên tục cách bác sĩ mở xương phủ trên thân răng, chia răng thành nửa gần và nửa xa, dùng cây bẩy (luxator) làm lung lay rồi gắp từng phần bằng kẹp cầm máu cong mà vẫn giữ nguyên dây thần kinh. Kéo để xoay bất cứ lúc nào.",
+      "alt": "Minh họa 3D tương tác quá trình phẫu thuật nhổ răng khôn hàm dưới bên trái bằng tay khoan thẳng, cây bẩy thẳng và kẹp cầm máu cong trong khi giữ nguyên dây thần kinh, động mạch và tĩnh mạch huyệt răng dưới.",
+      "play": "Phát minh họa",
+      "pause": "Tạm dừng",
+      "replay": "Phát lại",
+      "speed": "Tốc độ",
+      "scrubber": "Thanh thời gian minh họa",
+      "stepsLabel": "Các bước phẫu thuật",
+      "viewsLabel": "Góc nhìn",
+      "viewSide": "Nhìn nghiêng",
+      "viewCloseup": "Cận cảnh",
+      "viewAbove": "Nhìn từ trên",
+      "resetView": "Đặt lại góc nhìn",
+      "fullscreen": "Toàn màn hình",
+      "exitFullscreen": "Thoát toàn màn hình",
+      "note": "Trình tự giáo dục đơn giản hóa trên mô hình hàm dưới độ phân giải cao. Nướu và máu được ẩn để dễ thấy phần xương được mở, đường cắt răng và dây thần kinh.",
+      "steps": [
+        {
+          "id": "baseline",
+          "label": "1. Trước khi nhổ",
+          "caption": "Răng khôn nghiêng nằm sau răng cối lớn thứ hai dưới một phần xương hàm, với dây thần kinh màu vàng, động mạch màu đỏ và tĩnh mạch màu xanh sát chân răng."
+        },
+        {
+          "id": "ostectomy",
+          "label": "2. Mở xương",
+          "caption": "Tay khoan phẫu thuật thẳng gắn mũi tròn mài bỏ phần xương hàm phủ phía trên và bên má của thân răng để bộc lộ răng."
+        },
+        {
+          "id": "sectioning",
+          "label": "3. Chia đôi răng",
+          "caption": "Mũi khoan phẫu thuật mảnh chia răng theo chiều dọc qua vùng chẽ chân thành nửa gần và nửa xa, dừng an toàn phía trên dây thần kinh."
+        },
+        {
+          "id": "luxator",
+          "label": "4. Bẩy lỏng",
+          "caption": "Cây bẩy thẳng đưa vào khe cắt giữa hai nửa và xoay nhẹ để nâng nửa xa trước, sau đó tách nửa gần khỏi răng phía trước."
+        },
+        {
+          "id": "forceps",
+          "label": "5. Gắp chân răng",
+          "caption": "Kẹp cầm máu cong kẹp và lấy nửa xa ra trước, rồi lấy nửa gần qua khoảng trống vừa mở, giữ nguyên vẹn dây thần kinh và mạch máu."
+        }
+      ]
+    },
     "details": "Chi tiết mô hình",
     "versionLabel": "Phiên bản",
     "versionValue": "{v}, cập nhật {date}",
