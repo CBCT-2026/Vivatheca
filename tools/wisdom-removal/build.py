@@ -640,102 +640,87 @@ def build_curved_artery_forceps(mats):
 
 
 # ---------------------------------------------------------------------------
-# Exact Boolean Ostectomy of the Real v2.3 Mandible Overlying Tooth 38 Crown
+# Conservative Removable Buccal-Occlusal Bone Ledge Over Tooth 38 Crown
+# (Leaves the high-quality v2.3 mandible & coronoid process 100% undamaged,
+#  exposing tooth 38 directly into the existing buccal window after Step 1!)
 # ---------------------------------------------------------------------------
 
-def carve_real_mandible_ostectomy(md_obj, c0_mm, long_ax, md_ax, bl_ax, cut_mat):
-    """Deterministically carve the real superficial buccal/distal alveolar bone ridge overlying
-    tooth 38's crown out of the high-quality v2.3 mandible using direct bmesh slicing (strictly
-    X >= 31.2 mm so the golden cancellous back wall and lingual cortex are never touched),
-    then split that exact removed cortical bone piece into 4 contiguous ostectomy chunks!"""
-    # Exact surgical ostectomy trough bounds (mm):
-    #   X >= 31.2 mm: outer buccal cortical shelf & anterior oblique ridge only (lingual/window back wall untouched)
-    #   Y in [11.6, 26.2]: directly superficial to tooth 38's crown (tooth 37 untouched)
-    #   Z in [-2.4, 10.6]: removes the overhanging buccal/distal bone down into the open buccal window
-    X_MIN = 31.2 * MM
-    Y_MIN = 11.6 * MM
-    Y_MAX = 26.2 * MM
-    Z_MIN = -2.4 * MM
-    Z_MAX = 10.6 * MM
+def build_overlying_bone_hood(md_obj, c0_mm, long_ax, md_ax, bl_ax):
+    """Build a realistic, anatomically contoured cortical bone ledge (4 contiguous segments)
+    covering the superficial bucco-occlusal crown of tooth 38 right below the upper rim of
+    the existing buccal window. Drilling these 4 segments away in Step 1 cleanly reveals the
+    pristine, undamaged v2.3 mandible and its existing buccal window without gouging the
+    ascending ramus or coronoid process."""
+    bone_mat = md_obj.data.materials[0]
+    cut_mat = md_obj.data.materials[1] if len(md_obj.data.materials) > 1 else bone_mat
 
-    def in_trough(pt):
-        # Gentle upward ramp posteriorly along external oblique ridge
-        z_lo = Z_MIN + 0.20 * max(0.0, pt.y - 15.0 * MM)
-        z_hi = Z_MAX + 0.14 * max(0.0, pt.y - 15.0 * MM)
-        return (pt.x >= X_MIN) and (Y_MIN <= pt.y <= Y_MAX) and (z_lo <= pt.z <= z_hi)
+    # Sample the existing mandible's upper window rim contour along Y so the bone ledge
+    # blends seamlessly with the natural buccal cortex & external oblique ridge.
+    mv = np.array([md_obj.matrix_world @ v.co for v in md_obj.data.vertices]) * 1000.0
 
-    def slice_local(bm, plane_co, plane_no, roi_fn):
-        """Bisect ONLY faces inside a generous ROI so cuts stay strictly localized to the ostectomy area."""
-        roi_faces = [f for f in bm.faces if roi_fn(f.calc_center_median())]
-        if not roi_faces:
-            return
-        roi_verts = list({v for f in roi_faces for v in f.verts})
-        roi_edges = list({e for f in roi_faces for e in f.edges})
-        bmesh.ops.bisect_plane(
-            bm, geom=roi_verts + roi_edges + roi_faces, dist=1e-6,
-            plane_co=plane_co, plane_no=plane_no,
-            clear_inner=False, clear_outer=False,
-        )
+    # Contiguous surgical gutter along tooth 38 crown (Y in [13.4 .. 25.0] mm),
+    # bridging smoothly down from the existing upper window rim (Z ~ +5.4 mm)
+    # over the upper-buccal crown face (Z ~ -0.6 mm) while keeping the lower window,
+    # roots, and yellow/red/blue neurovascular bundle completely visible.
+    ny = 20
+    nt = 14
+    y_vals = np.linspace(13.4, 25.0, ny)
 
-    def clean_bmesh_cut(src_mesh, world_mat, keep_inside):
-        bm = bmesh.new()
-        bm.from_mesh(src_mesh)
-        bm.transform(world_mat)
+    def section_ring(y_mm):
+        # Smooth anatomical taper at anterior (near tooth 37) and posterior (ramus blend) ends
+        u = (y_mm - 13.4) / (25.0 - 13.4)
+        taper = math.sin(math.pi * max(0.03, min(0.97, u))) ** 0.35
 
-        # Generous local ROI covering the ostectomy zone only (never touching lingual plate or chin)
-        roi = lambda p: (p.x >= 29.5 * MM) and (9.5 * MM <= p.y <= 28.5 * MM) and (-4.5 * MM <= p.z <= 14.5 * MM)
-        # Clean straight cut planes along the trough boundaries (Y_MIN, Y_MAX, Z_MAX, and X_MIN)
-        slice_local(bm, mathutils.Vector((0.0, Y_MIN, 0.0)), mathutils.Vector((0.0, 1.0, 0.0)), roi)
-        slice_local(bm, mathutils.Vector((0.0, Y_MAX, 0.0)), mathutils.Vector((0.0, 1.0, 0.0)), roi)
-        slice_local(bm, mathutils.Vector((0.0, 15.0 * MM, Z_MAX)), mathutils.Vector((0.0, -0.14, 1.0)).normalized(), roi)
-        slice_local(bm, mathutils.Vector((X_MIN, 0.0, 0.0)), mathutils.Vector((1.0, 0.0, 0.0)), roi)
+        # Match local outer buccal contour just above the window rim
+        rim = mv[(mv[:, 1] >= y_mm - 1.5) & (mv[:, 1] <= y_mm + 1.5) & (mv[:, 2] >= 4.2) & (mv[:, 2] <= 8.5) & (mv[:, 0] > 32.0)]
+        x_outer_top = float(np.percentile(rim[:, 0], 85)) - 0.8 if len(rim) else (38.8 + 0.16 * (y_mm - 14.0))
+        x_outer_top = min(40.2, max(36.2, x_outer_top))
+        x_inner_base = 32.2 + 0.14 * (y_mm - 14.0)
 
-        drop_faces = [f for f in bm.faces if (in_trough(f.calc_center_median()) != keep_inside)]
-        bmesh.ops.delete(bm, geom=drop_faces, context='FACES')
-        # Remove loose verts/edges
-        loose_e = [e for e in bm.edges if not e.link_faces]
-        if loose_e:
-            bmesh.ops.delete(bm, geom=loose_e, context='EDGES')
-        loose_v = [v for v in bm.verts if not v.link_faces]
-        if loose_v:
-            bmesh.ops.delete(bm, geom=loose_v, context='VERTS')
+        # Gentle downward arch covering the upper buccal crown, blending snugly into the upper rim
+        z_top = 6.0 + 0.04 * (y_mm - 14.0)
+        z_bot = 5.4 - (6.8 * taper) + 0.08 * (y_mm - 14.0)
 
-        # Cap newly opened boundary loops cleanly using cancellous cut material (index 1 if present)
-        open_edges = [e for e in bm.edges if len(e.link_faces) == 1 and roi(0.5 * (e.verts[0].co + e.verts[1].co))]
-        if open_edges:
-            fill = bmesh.ops.holes_fill(bm, edges=open_edges, sides=0)
-            for f in fill.get('faces', []):
-                if f.is_valid and len(src_mesh.materials) > 1:
-                    f.material_index = 1
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        return bm
+        # Smooth rounded cortical shell cross-section (in XZ plane)
+        cx = 0.5 * (x_inner_base + x_outer_top)
+        rx = max(1.4, 0.5 * (x_outer_top - x_inner_base) * (0.65 + 0.35 * taper))
+        cz = 0.5 * (z_top + z_bot)
+        rz = max(1.1, 0.5 * (z_top - z_bot))
 
-    orig_mesh = md_obj.data.copy()
-    world_mat = md_obj.matrix_world.copy()
+        ring = []
+        for k in range(nt):
+            ang = 2.0 * math.pi * k / nt
+            ca, sa = math.cos(ang), math.sin(ang)
+            # Slightly flatter inner face hugging crown, gently convex outer buccal cortex
+            x_off = rx * ca * (1.05 if ca > 0 else 0.78)
+            z_off = rz * sa * (0.95 if sa > 0 else 1.05)
+            # Organic subtle surface undulation
+            x_off += 0.18 * math.sin(u * 4.5 + sa * 2.0)
+            ring.append(mathutils.Vector(((cx + x_off) * MM, y_mm * MM, (cz + z_off) * MM)))
+        return ring
 
-    # 1. Carved mandible (keep faces OUTSIDE the ostectomy trough)
-    bm_md = clean_bmesh_cut(orig_mesh, world_mat, keep_inside=False)
-    bm_md.transform(world_mat.inverted())
-    bm_md.to_mesh(md_obj.data)
-    bm_md.free()
-    md_obj.data.update()
-    smooth_mesh(md_obj, 40.0)
+    # Build one smooth continuous bone hood mesh, then bisect into 4 contiguous ostectomy chunks
+    bm_full = bmesh.new()
+    rings = []
+    for y_mm in y_vals:
+        r_pts = section_ring(y_mm)
+        rings.append([bm_full.verts.new(p) for p in r_pts])
+    for i in range(len(rings) - 1):
+        for k in range(nt):
+            kn = (k + 1) % nt
+            bm_full.faces.new((rings[i][k], rings[i + 1][k], rings[i + 1][kn], rings[i][kn]))
+    # Cap front & back ends
+    bm_full.faces.new(list(reversed(rings[0])))
+    bm_full.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm_full, faces=bm_full.faces)
 
-    # 2. Extracted real overlying bone piece (keep faces INSIDE the ostectomy trough)
-    bm_ov = clean_bmesh_cut(orig_mesh, world_mat, keep_inside=True)
-    bpy.data.meshes.remove(orig_mesh)
+    ov_mesh = bpy.data.meshes.new('overlying_bone_hood_tmp')
+    bm_full.to_mesh(ov_mesh); bm_full.free()
+    ov_mesh.materials.append(bone_mat)
+    ov_mesh.materials.append(cut_mat)
 
-    bv = np.array([v.co for v in bm_ov.verts])
-    y_min, y_max = float(bv[:, 1].min()), float(bv[:, 1].max())
-    print(f'Extracted real overlying bone piece (bmesh): {len(bv)} verts, Y[{y_min*1000:.1f}..{y_max*1000:.1f}] mm')
-
-    # Save full extracted bone into a temporary mesh so we can slice cleanly into 4 chunks along Y
-    ov_mesh = bpy.data.meshes.new('overlying_bone_tmp')
-    bm_ov.to_mesh(ov_mesh); bm_ov.free()
-    for m in md_obj.data.materials:
-        ov_mesh.materials.append(m)
-
-    y_cuts = [y_min + (y_max - y_min) * f for f in (0.27, 0.52, 0.76)]
+    y_min_m, y_max_m = 13.4 * MM, 25.0 * MM
+    y_cuts = [y_min_m + (y_max_m - y_min_m) * f for f in (0.26, 0.51, 0.75)]
     y_bounds = [(None, y_cuts[0]), (y_cuts[0], y_cuts[1]), (y_cuts[1], y_cuts[2]), (y_cuts[2], None)]
     chunk_objs = []
     chunk_centers = []
@@ -759,8 +744,13 @@ def carve_real_mandible_ostectomy(md_obj, c0_mm, long_ax, md_ax, bl_ax, cut_mat)
             edges = [e for e in res['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
             if edges:
                 fill = bmesh.ops.edgeloop_fill(bm, edges=edges)
-                if not fill.get('faces'):
-                    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=edges)
+                faces = fill.get('faces', [])
+                if not faces:
+                    fill = bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=edges)
+                    faces = fill.get('faces', [])
+                for f in faces:
+                    if f.is_valid:
+                        f.material_index = 1
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         if len(bm.verts) == 0:
             bm.free()
@@ -771,8 +761,8 @@ def carve_real_mandible_ostectomy(md_obj, c0_mm, long_ax, md_ax, bl_ax, cut_mat)
             v.co -= ctr
         mesh = bpy.data.meshes.new(f'bone_ostectomy_{idx + 1}')
         bm.to_mesh(mesh); bm.free()
-        for m in ov_mesh.materials:
-            mesh.materials.append(m)
+        mesh.materials.append(bone_mat)
+        mesh.materials.append(cut_mat)
         obj = bpy.data.objects.new(f'bone_ostectomy_{idx + 1}', mesh)
         obj.location = ctr
         smooth_mesh(obj, 42.0)
@@ -781,6 +771,7 @@ def carve_real_mandible_ostectomy(md_obj, c0_mm, long_ax, md_ax, bl_ax, cut_mat)
         chunk_centers.append(ctr)
 
     bpy.data.meshes.remove(ov_mesh)
+    print(f'Built conservative overlying buccal bone hood: {len(chunk_objs)} contiguous chunks over Y[13.4..25.0] mm (v2.3 mandible intact)')
     return chunk_objs, chunk_centers
 
 
@@ -936,8 +927,9 @@ def main():
         'dentine_cut':     make_mat('dentine_cut',         (0.92, 0.84, 0.66), metallic=0.0,  roughness=0.52),
     }
 
-    # 3. Carve REAL overlying buccal/distal alveolar bone out of v2.3 mandible into 4 seamless chunks!
-    bone_segs, bone_pts = carve_real_mandible_ostectomy(md_obj, c0, long_ax, md_ax, bl_ax, mats['dentine_cut'])
+    # 3. Build conservative removable buccal-occlusal bone ledge over tooth 38 crown
+    #    (keeps the v2.3 mandible & coronoid process 100% realistic and undamaged!)
+    bone_segs, bone_pts = build_overlying_bone_hood(md_obj, c0, long_ax, md_ax, bl_ax)
 
     # 4. Bisect tooth 38 cleanly along furcation (md = 0) into Mesial Half & Distal Half
     plane_co = mathutils.Vector(c0 * MM)
@@ -952,20 +944,25 @@ def main():
     lux_root = build_straight_luxator(mats)
     frc_root, frc_arm_a, frc_arm_b = build_curved_artery_forceps(mats)
 
-    v_long = mathutils.Vector(long_ax)
-    v_occl = -v_long
-    v_dist = mathutils.Vector(md_ax)
-    v_bucc = mathutils.Vector(bl_ax)
-    v_up   = mathutils.Vector((0.0, 0.0, 1.0))
-    v_ant  = mathutils.Vector((0.0, -1.0, 0.0))
+    v_long   = mathutils.Vector(long_ax)
+    v_occl   = -v_long
+    v_dist   = mathutils.Vector(md_ax)
+    v_bucc   = mathutils.Vector(bl_ax)
+    v_bucc_w = mathutils.Vector((1.0, 0.0, 0.0))   # pure buccal (+X, out through existing window)
+    v_up     = mathutils.Vector((0.0, 0.0, 1.0))   # pure superior (+Z)
+    v_ant    = mathutils.Vector((0.0, -1.0, 0.0))  # pure anterior (-Y, toward front of mouth)
 
-    # Approach vectors oriented cleanly in buccal-anterior-occlusal profile so each instrument's
-    # full silhouette (blue collar, grey/charcoal luxator handle, artery forceps rings) is clearly
-    # readable from the default buccal camera and never points end-on at the viewer!
-    approach_hp  = (0.28 * v_bucc + 0.72 * v_ant + 0.63 * v_up).normalized()
-    approach_sec = (0.22 * v_bucc + 0.56 * v_ant + 0.80 * v_up).normalized()
-    approach_lux = (0.26 * v_bucc + 0.64 * v_ant + 0.72 * v_up).normalized()
-    approach_frc = (0.24 * v_bucc + 0.52 * v_ant + 0.82 * v_up).normalized()
+    # Antero-buccal approach vectors: every instrument enters cleanly from the front & cheek side
+    # via the existing buccal window opening — leaning clearly antero-buccally while staying in
+    # crisp readable profile (never pointing end-on at the camera and never grazing the coronoid)!
+    approach_hp  = (0.44 * v_bucc_w + 0.68 * v_ant + 0.58 * v_up).normalized()
+    approach_sec = (0.42 * v_bucc_w + 0.64 * v_ant + 0.64 * v_up).normalized()
+    approach_lux = (0.46 * v_bucc_w + 0.66 * v_ant + 0.59 * v_up).normalized()
+    approach_frc = (0.46 * v_bucc_w + 0.68 * v_ant + 0.57 * v_up).normalized()
+
+    # Rotation axis that leans each delivered tooth half ANTERO-BUCCALLY (+X buccal & -Y anterior)
+    # as it exits cleanly through the existing buccal window!
+    lean_axis = mathutils.Vector((0.46, 0.89, 0.0)).normalized()
 
     # =========================================================================
     # ANIMATION CHOREOGRAPHY (24 fps, 0..576 = 24.0 s)
@@ -984,9 +981,9 @@ def main():
     q_hp_bone = quat_align_z(approach_hp, v_up)
     q_hp_sec  = quat_align_z(approach_sec, v_up)
     # Orient luxator so twin charcoal grip strips & concave spade blade face cleanly toward buccal camera
-    q_lux_0   = quat_align_z(approach_lux, v_bucc)
-    # Orient artery forceps so both oval finger rings & opening jaws fan out clearly in profile!
-    q_frc_0   = quat_align_z(approach_frc, v_bucc)
+    q_lux_0   = quat_align_z(approach_lux, v_bucc_w)
+    # Orient artery forceps so both oval finger rings & curved jaws read crisply in profile!
+    q_frc_0   = quat_align_z(approach_frc, v_bucc_w)
 
     q_id = mathutils.Quaternion((1, 0, 0, 0))
 
@@ -1004,14 +1001,14 @@ def main():
         set_key(seg, 0, scale=1.0, scale_interp='LINEAR')
 
     # -------------------------------------------------------------------------
-    # STEP 1 (frames 36..156, 1.5s..6.5s): BONE REMOVAL (REAL OVERLYING MANDIBLE BONE!)
+    # STEP 1 (frames 36..156, 1.5s..6.5s): CONSERVATIVE BUCCAL BONE REMOVAL
     # -------------------------------------------------------------------------
     set_key(hp_root, 34, loc=hp_park, rot_quat=q_hp_bone, scale=TINY, scale_interp='CONSTANT')
     set_key(hp_root, 38, loc=hp_park, rot_quat=q_hp_bone, scale=S_ON, scale_interp='LINEAR')
 
     sweep_frames = [56, 78, 102, 126]
     for f_hit, b_pt, seg in zip(sweep_frames, bone_pts, bone_segs):
-        tip_pos = b_pt + v_bucc * (0.5 * MM)
+        tip_pos = b_pt + v_bucc_w * (1.2 * MM)
         set_key(hp_root, f_hit, loc=tip_pos, rot_quat=q_hp_bone, scale=S_ON, scale_interp='LINEAR')
         set_key(seg, f_hit - 3,  scale=1.0,  scale_interp='LINEAR')
         set_key(seg, f_hit + 10, scale=TINY, scale_interp='LINEAR')
@@ -1031,10 +1028,10 @@ def main():
     # -------------------------------------------------------------------------
     # STEP 2 (frames 156..276, 6.5s..11.5s): SECTIONING INTO MESIAL & DISTAL HALVES
     # -------------------------------------------------------------------------
-    cut_top_buc = plane_co + v_occl * (3.0 * MM) + v_bucc * (4.0 * MM)
-    cut_top_lin = plane_co + v_occl * (2.0 * MM) - v_bucc * (3.2 * MM)
-    cut_fur_buc = plane_co + v_long * (5.2 * MM) + v_bucc * (3.0 * MM)
-    cut_fur_lin = plane_co + v_long * (5.2 * MM) - v_bucc * (2.4 * MM)
+    cut_top_buc = plane_co + v_occl * (2.6 * MM) + v_bucc_w * (4.2 * MM)
+    cut_top_lin = plane_co + v_occl * (1.8 * MM) - v_bucc_w * (2.6 * MM)
+    cut_fur_buc = plane_co + v_long * (4.8 * MM) + v_bucc_w * (3.2 * MM)
+    cut_fur_lin = plane_co + v_long * (4.8 * MM) - v_bucc_w * (2.0 * MM)
 
     set_key(hp_root, 157, loc=hp_sec_park, rot_quat=q_hp_sec, scale=TINY, scale_interp='CONSTANT')
     set_key(hp_root, 161, loc=hp_sec_park, rot_quat=q_hp_sec, scale=S_ON, scale_interp='LINEAR')
@@ -1055,16 +1052,17 @@ def main():
     # Crisp ~0.95 mm sectioning kerf opens right as Pass 2 divides the furcation
     set_key(distal_piv, 224, loc=distal_ctr, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
     set_key(mesial_piv, 224, loc=mesial_ctr, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
-    distal_kerf = distal_ctr + v_dist * (0.65 * MM) + v_up * (0.20 * MM)
+    distal_kerf = distal_ctr + v_dist * (0.65 * MM) + v_bucc_w * (0.35 * MM)
     mesial_kerf = mesial_ctr - v_dist * (0.30 * MM)
     set_key(distal_piv, 252, loc=distal_kerf, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
     set_key(mesial_piv, 252, loc=mesial_kerf, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
 
     # -------------------------------------------------------------------------
     # STEP 3 (frames 276..396, 11.5s..16.5s): ELEVATION WITH STRAIGHT LUXATOR
+    # (Tips both halves antero-buccally out toward the existing buccal window!)
     # -------------------------------------------------------------------------
-    slot_entry = plane_co + v_occl * (2.5 * MM) + v_bucc * (2.2 * MM)
-    slot_deep  = plane_co + v_long * (1.2 * MM) + v_bucc * (0.6 * MM)
+    slot_entry = plane_co + v_bucc_w * (4.0 * MM) + v_up * (1.5 * MM)
+    slot_deep  = plane_co + v_bucc_w * (1.2 * MM) + v_long * (1.0 * MM)
     twist_pos  = q_lux_0 @ mathutils.Quaternion((0, 0, 1), math.radians(34.0))
     twist_neg  = q_lux_0 @ mathutils.Quaternion((0, 0, 1), math.radians(-30.0))
 
@@ -1072,42 +1070,47 @@ def main():
     set_key(lux_root, 280, loc=lux_park, rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 294, loc=slot_entry, rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 304, loc=slot_deep,  rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
-    set_key(lux_root, 322, loc=slot_deep + v_up * (1.4 * MM), rot_quat=twist_pos, scale=S_ON, scale_interp='LINEAR')
+    set_key(lux_root, 322, loc=slot_deep + v_bucc_w * (1.2 * MM) + v_up * (0.8 * MM), rot_quat=twist_pos, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 334, loc=slot_entry, rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
 
-    distal_elev = distal_kerf + v_up * (4.0 * MM) + v_dist * (1.8 * MM) + v_bucc * (0.8 * MM)
-    q_distal_elev = mathutils.Quaternion(v_bucc, math.radians(-9.0))
+    # Distal half loosens & leans antero-buccally toward the open buccal window
+    distal_elev = distal_kerf + v_bucc_w * (4.0 * MM) + v_ant * (1.4 * MM) + v_up * (2.0 * MM)
+    q_distal_elev = mathutils.Quaternion(lean_axis, math.radians(15.0))
     set_key(distal_piv, 304, loc=distal_kerf, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
     set_key(distal_piv, 326, loc=distal_elev, rot_quat=q_distal_elev, scale=1.0, scale_interp='CONSTANT')
 
-    mes_slot = plane_co - v_dist * (2.0 * MM) + v_bucc * (2.8 * MM) + v_long * (0.8 * MM)
+    mes_slot = plane_co - v_dist * (1.8 * MM) + v_bucc_w * (3.2 * MM) + v_long * (0.6 * MM)
     set_key(lux_root, 348, loc=mes_slot, rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
-    set_key(lux_root, 368, loc=mes_slot + v_up * (1.2 * MM) + v_dist * (1.0 * MM), rot_quat=twist_neg, scale=S_ON, scale_interp='LINEAR')
+    set_key(lux_root, 368, loc=mes_slot + v_bucc_w * (1.2 * MM) + v_up * (0.8 * MM), rot_quat=twist_neg, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 380, loc=mes_slot + approach_lux * (16 * MM), rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 392, loc=lux_park, rot_quat=q_lux_0, scale=S_ON, scale_interp='LINEAR')
     set_key(lux_root, 395, loc=lux_park, rot_quat=q_lux_0, scale=TINY, scale_interp='CONSTANT')
     set_key(lux_root, END_FRAME, loc=lux_park, rot_quat=q_lux_0, scale=TINY, scale_interp='CONSTANT')
 
-    mesial_elev = mesial_kerf + v_up * (3.0 * MM) + v_dist * (1.6 * MM) + v_bucc * (0.6 * MM)
-    q_mesial_elev = mathutils.Quaternion(v_bucc, math.radians(-11.0))
+    # Mesial half frees away from tooth 37 and leans buccally into the open window
+    mesial_elev = mesial_kerf + v_bucc_w * (3.6 * MM) + v_dist * (1.0 * MM) + v_up * (1.6 * MM)
+    q_mesial_elev = mathutils.Quaternion(lean_axis, math.radians(13.0))
     set_key(mesial_piv, 348, loc=mesial_kerf, rot_quat=q_id, scale=1.0, scale_interp='CONSTANT')
     set_key(mesial_piv, 372, loc=mesial_elev, rot_quat=q_mesial_elev, scale=1.0, scale_interp='CONSTANT')
 
     # -------------------------------------------------------------------------
-    # STEP 4 (frames 396..556, 16.5s..23.2s): DELIVER ROOTS WITH CURVED ARTERY FORCEPS
+    # STEP 4 (frames 396..556, 16.5s..23.2s): DELIVER ROOTS ANTERO-BUCCALLY
+    # VIA THE EXISTING BUCCAL WINDOW WITH CURVED ARTERY FORCEPS
     # -------------------------------------------------------------------------
-    JAW_OPEN  = math.radians(14.0)
-    JAW_CLAMP = math.radians(3.0)
+    JAW_OPEN  = math.radians(8.5)
+    JAW_CLAMP = math.radians(-1.5)
 
     def set_jaws(frame, angle_rad):
-        set_key(frc_arm_a, frame, rot_euler=(0.0,  angle_rad, 0.0))
-        set_key(frc_arm_b, frame, rot_euler=(0.0, -angle_rad, 0.0))
+        set_key(frc_arm_a, frame, rot_euler=(0.0,  angle_rad, 0.0), interp='LINEAR')
+        set_key(frc_arm_b, frame, rot_euler=(0.0, -angle_rad, 0.0), interp='LINEAR')
 
-    # --- 4a: Deliver DISTAL half (frames 396..472) ---
-    dist_grip = distal_elev + v_occl * (1.5 * MM)
-    dist_lift = dist_grip + v_up * (19.0 * MM) + v_bucc * (11.0 * MM) + v_ant * (12.0 * MM)
-    dist_out2 = dist_grip + approach_frc * (50.0 * MM)
-    q_frc_out = q_frc_0 @ mathutils.Quaternion((1, 0, 0), math.radians(-10.0))
+    # --- 4a: Deliver DISTAL half antero-buccally out through the existing buccal window ---
+    dist_grip = distal_elev + v_bucc_w * (1.8 * MM) + v_up * (1.0 * MM)
+    dist_exit = dist_grip + v_bucc_w * (10.5 * MM) + v_ant * (10.0 * MM) + v_up * (6.5 * MM)
+    dist_lift = dist_grip + v_bucc_w * (17.0 * MM) + v_ant * (23.0 * MM) + v_up * (16.5 * MM)
+    dist_out2 = dist_grip + approach_frc * (56.0 * MM)
+    q_distal_out = mathutils.Quaternion(lean_axis, math.radians(32.0))
+    q_frc_out    = q_frc_0 @ mathutils.Quaternion((1, 0, 0), math.radians(-6.0))
 
     set_key(frc_root, 396, loc=frc_park, rot_quat=q_frc_0, scale=TINY, scale_interp='CONSTANT')
     set_key(frc_root, 400, loc=frc_park, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
@@ -1115,26 +1118,33 @@ def main():
     set_key(frc_root, 414, loc=dist_grip, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
     set_jaws(414, JAW_OPEN)
     set_jaws(422, JAW_CLAMP)
+    set_jaws(469, JAW_CLAMP)
     set_key(frc_root,   422, loc=dist_grip,   rot_quat=q_frc_0,       scale=S_ON, scale_interp='LINEAR')
     set_key(distal_piv, 422, loc=distal_elev, rot_quat=q_distal_elev, scale=1.0,  scale_interp='CONSTANT')
 
-    # Smooth lift cleanly into view above the jaw, brief visual hold, then glide out
-    set_key(frc_root,   446, loc=dist_lift, rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(distal_piv, 446, loc=distal_elev + (dist_lift - dist_grip), rot_quat=q_distal_elev, scale=1.0, scale_interp='CONSTANT')
-    set_key(frc_root,   454, loc=dist_lift + v_up * (2.5 * MM), rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(distal_piv, 454, loc=distal_elev + (dist_lift - dist_grip) + v_up * (2.5 * MM), rot_quat=q_distal_elev, scale=1.0, scale_interp='CONSTANT')
+    # Stage 1: lean & withdraw cleanly out through the existing buccal window (clearing intact coronoid!)
+    set_key(frc_root,   435, loc=dist_exit, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
+    set_key(distal_piv, 435, loc=distal_elev + (dist_exit - dist_grip), rot_quat=q_distal_out, scale=1.0, scale_interp='CONSTANT')
+    # Stage 2: smooth antero-buccal delivery into open space, brief visual hold, then glide out
+    set_key(frc_root,   448, loc=dist_lift, rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
+    set_key(distal_piv, 448, loc=distal_elev + (dist_lift - dist_grip), rot_quat=q_distal_out, scale=1.0, scale_interp='CONSTANT')
+    set_key(frc_root,   456, loc=dist_lift + approach_frc * (2.5 * MM), rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
+    set_key(distal_piv, 456, loc=distal_elev + (dist_lift - dist_grip) + approach_frc * (2.5 * MM), rot_quat=q_distal_out, scale=1.0, scale_interp='CONSTANT')
     set_key(frc_root,   468, loc=dist_out2, rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(distal_piv, 468, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_elev, scale=1.0, scale_interp='CONSTANT')
-    set_key(distal_piv, 470, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_elev, scale=TINY, scale_interp='CONSTANT')
-    set_key(distal_piv, END_FRAME, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_elev, scale=TINY, scale_interp='CONSTANT')
+    set_key(distal_piv, 468, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_out, scale=1.0, scale_interp='CONSTANT')
+    set_key(distal_piv, 470, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_out, scale=TINY, scale_interp='CONSTANT')
+    set_key(distal_piv, END_FRAME, loc=distal_elev + (dist_out2 - dist_grip), rot_quat=q_distal_out, scale=TINY, scale_interp='CONSTANT')
     set_key(frc_root,   470, loc=dist_out2, rot_quat=q_frc_out, scale=TINY, scale_interp='CONSTANT')
 
-    # --- 4b: Deliver MESIAL half (frames 474..556) ---
-    mes_grip  = mesial_elev + v_occl * (1.5 * MM)
+    # --- 4b: Deliver MESIAL half antero-buccally out through the existing buccal window ---
+    mes_grip  = mesial_elev + v_bucc_w * (1.8 * MM) + v_up * (1.0 * MM)
     mes_park  = mes_grip + approach_frc * FAR_DIST
-    mes_clear = mes_grip + v_dist * (3.5 * MM) + v_up * (6.5 * MM) + v_bucc * (5.0 * MM)
-    mes_lift  = mes_grip + v_up * (20.0 * MM) + v_bucc * (12.0 * MM) + v_ant * (10.0 * MM)
-    mes_out2  = mes_grip + approach_frc * (50.0 * MM)
+    # First slip cleanly buccally through the existing window (clearing tooth 37!)
+    mes_clear = mes_grip + v_bucc_w * (9.5 * MM) + v_dist * (1.2 * MM) + v_up * (4.5 * MM)
+    # Then lean & deliver antero-buccally into open space in front of the intact coronoid
+    mes_lift  = mes_grip + v_bucc_w * (17.0 * MM) + v_ant * (21.5 * MM) + v_up * (16.5 * MM)
+    mes_out2  = mes_grip + approach_frc * (56.0 * MM)
+    q_mesial_out = mathutils.Quaternion(lean_axis, math.radians(30.0))
 
     set_key(frc_root, 474, loc=mes_park, rot_quat=q_frc_0, scale=TINY, scale_interp='CONSTANT')
     set_key(frc_root, 478, loc=mes_park, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
@@ -1142,19 +1152,20 @@ def main():
     set_key(frc_root, 492, loc=mes_grip, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
     set_jaws(492, JAW_OPEN)
     set_jaws(500, JAW_CLAMP)
+    set_jaws(553, JAW_CLAMP)
     set_key(frc_root,   500, loc=mes_grip,    rot_quat=q_frc_0,       scale=S_ON, scale_interp='LINEAR')
     set_key(mesial_piv, 500, loc=mesial_elev, rot_quat=q_mesial_elev, scale=1.0,  scale_interp='CONSTANT')
 
-    set_key(frc_root,   514, loc=mes_clear, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
-    set_key(mesial_piv, 514, loc=mesial_elev + (mes_clear - mes_grip), rot_quat=q_mesial_elev, scale=1.0, scale_interp='CONSTANT')
+    set_key(frc_root,   516, loc=mes_clear, rot_quat=q_frc_0, scale=S_ON, scale_interp='LINEAR')
+    set_key(mesial_piv, 516, loc=mesial_elev + (mes_clear - mes_grip), rot_quat=q_mesial_out, scale=1.0, scale_interp='CONSTANT')
     set_key(frc_root,   532, loc=mes_lift, rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(mesial_piv, 532, loc=mesial_elev + (mes_lift - mes_grip), rot_quat=q_mesial_elev, scale=1.0, scale_interp='CONSTANT')
-    set_key(frc_root,   540, loc=mes_lift + v_up * (2.5 * MM), rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(mesial_piv, 540, loc=mesial_elev + (mes_lift - mes_grip) + v_up * (2.5 * MM), rot_quat=q_mesial_elev, scale=1.0, scale_interp='CONSTANT')
+    set_key(mesial_piv, 532, loc=mesial_elev + (mes_lift - mes_grip), rot_quat=q_mesial_out, scale=1.0, scale_interp='CONSTANT')
+    set_key(frc_root,   540, loc=mes_lift + approach_frc * (2.5 * MM), rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
+    set_key(mesial_piv, 540, loc=mesial_elev + (mes_lift - mes_grip) + approach_frc * (2.5 * MM), rot_quat=q_mesial_out, scale=1.0, scale_interp='CONSTANT')
     set_key(frc_root,   552, loc=mes_out2, rot_quat=q_frc_out, scale=S_ON, scale_interp='LINEAR')
-    set_key(mesial_piv, 552, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_elev, scale=1.0, scale_interp='CONSTANT')
-    set_key(mesial_piv, 554, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_elev, scale=TINY, scale_interp='CONSTANT')
-    set_key(mesial_piv, END_FRAME, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_elev, scale=TINY, scale_interp='CONSTANT')
+    set_key(mesial_piv, 552, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_out, scale=1.0, scale_interp='CONSTANT')
+    set_key(mesial_piv, 554, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_out, scale=TINY, scale_interp='CONSTANT')
+    set_key(mesial_piv, END_FRAME, loc=mesial_elev + (mes_out2 - mes_grip), rot_quat=q_mesial_out, scale=TINY, scale_interp='CONSTANT')
     set_key(frc_root,   554, loc=mes_out2, rot_quat=q_frc_out, scale=TINY, scale_interp='CONSTANT')
     set_key(frc_root,   END_FRAME, loc=mes_out2, rot_quat=q_frc_out, scale=TINY, scale_interp='CONSTANT')
     set_jaws(556, JAW_OPEN)
