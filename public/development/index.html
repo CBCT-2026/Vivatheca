@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-<meta name="description" content="Interactive 3D models of a child's teeth growing from age 6 to 12: baby teeth, adult teeth forming in the jaw, and the order they come through. Free to view and 3D print.">
+<meta name="description" content="Interactive 3D models of a child's teeth growing from age 6.5 to 12.5: baby teeth, adult teeth forming in the jaw, smooth age slider, and cut-window or see-through bone views. Free to view and 3D print.">
 <meta name="robots" content="noindex">
 <script>
 try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -17,20 +17,209 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 </script>
 <link rel="stylesheet" href="style.css">
 <style>
-  .ages { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
-  .ages button { min-height: 44px; padding: 6px 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
-    color: var(--text); font: 600 15px/1.1 system-ui, -apple-system, sans-serif; cursor: pointer; }
-  .ages button small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
-  .ages button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--bg); }
-  .stage { background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0 0; border: 0; }
+  /* Deep Studio Obsidian 3D theatre framed in Vivatheca navy chrome (scoped to /development/ so shared style.css stays intact) */
+  .dev-theatre {
+    background: #001a37;
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 18px 42px rgba(0, 26, 55, 0.16);
+    margin: 12px 0 0;
+  }
+  .dev-theatre-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 4px 10px;
+  }
+  .dev-bone-modes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .dev-bone-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-right: 4px;
+  }
+  .dev-bone-modes button {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(9, 11, 15, 0.65);
+    color: #e2e8f0;
+    font: 600 13.5px/1.15 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .dev-bone-modes button:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .dev-bone-modes button[aria-pressed="true"] {
+    background: #007f8b;
+    border-color: #2dd4bf;
+    color: #ffffff;
+  }
+  .dev-age-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(9, 11, 15, 0.8);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    color: #f8fafc;
+    font: 700 15px/1.1 system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .dev-theatre model-viewer {
+    width: 100%;
+    height: min(64vh, 520px);
+    min-height: 340px;
+    border-radius: 12px;
+    background: #090b0f;
+    --poster-color: #090b0f;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .dev-timeline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(9, 11, 15, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .dev-play-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    min-width: 104px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #2dd4bf;
+    background: #007f8b;
+    color: #ffffff;
+    font: 700 13.5px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .dev-play-btn:hover { background: #0d9488; }
+  .dev-play-btn[aria-pressed="true"] {
+    background: #0f172a;
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .dev-slider-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .dev-slider-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+  #age-slider {
+    width: 100%;
+    margin: 0;
+    height: 26px;
+    accent-color: #2dd4bf;
+    cursor: pointer;
+  }
+  .ages { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+  .ages button {
+    min-height: 44px;
+    padding: 6px 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: rgba(9, 11, 15, 0.65);
+    color: #e2e8f0;
+    font: 600 15px/1.1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+  }
+  .ages button:hover { border-color: #38bdf8; color: #ffffff; }
+  .ages button small { display: block; font-weight: 500; font-size: 11px; color: #94a3b8; }
+  .ages button[aria-pressed="true"] {
+    border-color: #2dd4bf;
+    color: #ffffff;
+    background: #007f8b;
+  }
+  .ages button[aria-pressed="true"] small { color: #ccfbf1; }
+  .dev-theatre .controls {
+    margin: 10px 0 0;
+  }
+  .dev-theatre .controls button {
+    background: rgba(9, 11, 15, 0.65);
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+  }
+  .dev-theatre .controls button:hover { border-color: #38bdf8; color: #ffffff; }
+  .dev-theatre .controls button[aria-pressed="true"] {
+    background: #005b66;
+    border-color: #2dd4bf;
+    color: #ffffff;
+  }
+  .dev-theatre .legend {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
+  }
+  .dev-theatre .vt-parts,
+  .dev-theatre .vt-label-sources {
+    background: rgba(9, 11, 15, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #e2e8f0;
+  }
+  .dev-theatre .vt-parts h2,
+  .dev-theatre .vt-parts h3,
+  .dev-theatre .vt-label-sources summary {
+    color: #f8fafc;
+  }
+  .dev-theatre .vt-parts p,
+  .dev-theatre .vt-label-sources p,
+  .dev-theatre .vt-label-sources li {
+    color: #cbd5e1;
+  }
+  .dev-theatre .vt-label-sources a {
+    color: #5eead4;
+  }
+  .stage { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 12px 0 0; border: 1px solid var(--line); }
+  .stage h2 { margin: 0 0 6px; font-size: 1.15rem; }
   .stage p { margin: 0; }
-  .dot.baby { background: #5982ce; } .dot.adult { background: #e3cf5a; } .dot.bone { background: #d7cbbb; }
+  .dot.baby { background: #3f7de0; }
+  .dot.adult { background: #e5b528; }
+  .dot.bone { background: #cbb799; }
+  .dot.overlay { background: rgba(203, 183, 153, 0.55); border: 1px dashed #e2e8f0; }
   .download { display: inline-block; margin-top: 4px; }
+  @media (max-width: 600px) {
+    .dev-theatre { padding: 10px; border-radius: 12px; }
+    .dev-theatre model-viewer { height: 50vh; min-height: 300px; }
+    .dev-timeline { flex-wrap: wrap; gap: 8px; }
+    .dev-play-btn { width: 100%; }
+  }
 </style>
 <script type="module" src="vendor/model-viewer/model-viewer.min.js"></script>
 <link rel="stylesheet" href="/site-header.css">
 <!-- vt:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/development/#model","name":"Mixed dentition: development and eruption of the permanent teeth, 6.5 to 12.5 years","description":"Seven stages, one per year from 6.5 to 12.5 years, showing baby teeth (blue) being replaced by adult teeth (yellow) in the right upper and lower jaw.","url":"https://vivatheca.com/development/","image":"https://vivatheca.com/assets/renders/dental-development.webp","version":"0.5","dateModified":"2026-11-06","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Tooth Eruption","termCode":"D014078","url":"https://meshb.nlm.nih.gov/record/ui?ui=D014078","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Odontogenesis","termCode":"D009805","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009805","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Dentition, Mixed","termCode":"D003818","url":"https://meshb.nlm.nih.gov/record/ui?ui=D003818","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"deciduous tooth","identifier":"UBERON:0007115","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007115"},{"@type":"AnatomicalStructure","name":"secondary dentition","identifier":"UBERON:0007774","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007774"},{"@type":"AnatomicalStructure","name":"maxilla","identifier":"UBERON:0002397","sameAs":"http://purl.obolibrary.org/obo/UBERON_0002397"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"}],"citation":[{"@type":"CreativeWork","name":"AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.","url":"https://doi.org/10.1002/ajpa.21258"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Orthodontics and paediatric dentistry, Tooth Eruption, Odontogenesis, Dentition, Mixed"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/development/#model","name":"Mixed dentition: development and eruption of the permanent teeth, 6.5 to 12.5 years","description":"Seven stages, one per year from 6.5 to 12.5 years, showing baby teeth (blue) being replaced by adult teeth (yellow) in the right upper and lower jaw.","url":"https://vivatheca.com/development/","image":"https://vivatheca.com/assets/renders/dental-development.webp","version":"1.0","dateModified":"2026-12-10","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Tooth Eruption","termCode":"D014078","url":"https://meshb.nlm.nih.gov/record/ui?ui=D014078","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Odontogenesis","termCode":"D009805","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009805","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Dentition, Mixed","termCode":"D003818","url":"https://meshb.nlm.nih.gov/record/ui?ui=D003818","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"deciduous tooth","identifier":"UBERON:0007115","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007115"},{"@type":"AnatomicalStructure","name":"secondary dentition","identifier":"UBERON:0007774","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007774"},{"@type":"AnatomicalStructure","name":"maxilla","identifier":"UBERON:0002397","sameAs":"http://purl.obolibrary.org/obo/UBERON_0002397"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"}],"citation":[{"@type":"CreativeWork","name":"AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.","url":"https://doi.org/10.1002/ajpa.21258"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Orthodontics and paediatric dentistry, Tooth Eruption, Odontogenesis, Dentition, Mixed"}</script>
 <!-- /vt:jsonld -->
 </head>
 <body>
@@ -50,35 +239,64 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
   <p class="small term-sources"><span data-i18n="termsLabel">Name and classification:</span> <a href="https://doi.org/10.1002/ajpa.21258">AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.</a></p>
   <p class="small student-link" data-i18n="studentLink">Studying dentistry or medicine? <a href="/learn/development">Read the student guide</a> (technical terms, staging systems and sources).</p>
 
-  <model-viewer id="mv"
-    src="models/age-6-5.glb"
-    alt="3D model of the right side of a child's upper and lower jaw, with the cheek side of the bone cut away to show baby teeth and growing adult teeth."
-    camera-controls camera-orbit="-90deg 80deg auto" touch-action="pan-y" interaction-prompt="auto"
-    shadow-intensity="1" exposure="1" loading="eager">
-    <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
-  </model-viewer>
+  <div class="dev-theatre">
+    <div class="dev-theatre-bar">
+      <div class="dev-bone-modes" role="group" aria-label="Bone cutaway view" data-i18n-aria="boneViewAria">
+        <span class="dev-bone-label" data-i18n="boneView">Bone view:</span>
+        <button type="button" id="bone-window" data-bone-mode="window" aria-pressed="true" data-i18n="boneWindow">Cut window</button>
+        <button type="button" id="bone-overlay" data-bone-mode="overlay" aria-pressed="false" data-i18n="boneOverlay">See-through bone overlay</button>
+      </div>
+      <div class="dev-age-pill" id="age-readout" aria-live="polite">6.5 years</div>
+    </div>
 
-  <div class="ages" role="group" aria-label="Choose an age" data-i18n-aria="chooseAge">
-    <button type="button" data-age="6.5" aria-pressed="true">6<small data-i18n="years">years</small></button>
-    <button type="button" data-age="7.5" aria-pressed="false">7<small data-i18n="years">years</small></button>
-    <button type="button" data-age="8.5" aria-pressed="false">8<small data-i18n="years">years</small></button>
-    <button type="button" data-age="9.5" aria-pressed="false">9<small data-i18n="years">years</small></button>
-    <button type="button" data-age="10.5" aria-pressed="false">10<small data-i18n="years">years</small></button>
-    <button type="button" data-age="11.5" aria-pressed="false">11<small data-i18n="years">years</small></button>
-    <button type="button" data-age="12.5" aria-pressed="false">12<small data-i18n="years">years</small></button>
+    <model-viewer id="mv"
+      src="models/mixed-dentition-timeline.glb"
+      animation-name="DevelopmentTimeline"
+      alt="3D model of the right side of a child's upper and lower jaw, with the cheek side of the bone cut away to show baby teeth and growing adult teeth."
+      camera-controls camera-orbit="-82deg 82deg auto" touch-action="pan-y" interaction-prompt="none"
+      shadow-intensity="0" exposure="1.08" loading="eager">
+      <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
+    </model-viewer>
+
+    <div class="dev-timeline">
+      <button type="button" class="dev-play-btn" id="play-growth" aria-pressed="false" data-i18n="playGrowth">&#9654; Play growth</button>
+      <div class="dev-slider-wrap">
+        <input id="age-slider" type="range" min="6.5" max="12.5" step="0.1" value="6.5" aria-label="Transition age from 6.5 to 12.5 years" data-i18n-aria="ageSliderAria">
+        <div class="dev-slider-ends">
+          <span>6.5</span>
+          <span>8.5</span>
+          <span>10.5</span>
+          <span>12.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ages" role="group" aria-label="Choose an age" data-i18n-aria="chooseAge">
+      <button type="button" data-age="6.5" aria-pressed="true">6<small data-i18n="years">years</small></button>
+      <button type="button" data-age="7.5" aria-pressed="false">7<small data-i18n="years">years</small></button>
+      <button type="button" data-age="8.5" aria-pressed="false">8<small data-i18n="years">years</small></button>
+      <button type="button" data-age="9.5" aria-pressed="false">9<small data-i18n="years">years</small></button>
+      <button type="button" data-age="10.5" aria-pressed="false">10<small data-i18n="years">years</small></button>
+      <button type="button" data-age="11.5" aria-pressed="false">11<small data-i18n="years">years</small></button>
+      <button type="button" data-age="12.5" aria-pressed="false">12<small data-i18n="years">years</small></button>
+    </div>
+
+    <div class="controls" role="group" aria-label="Model controls" data-i18n-aria="controls">
+      <button type="button" data-orbit="-82deg 82deg auto" aria-pressed="true" data-i18n="cheek">Cheek side</button>
+      <button type="button" data-orbit="-42deg 78deg auto" aria-pressed="false" data-i18n="oblique">3/4 view</button>
+      <button type="button" data-orbit="0deg 85deg auto" aria-pressed="false" data-i18n="front">Front</button>
+      <button type="button" data-orbit="-60deg 15deg auto" aria-pressed="false" data-i18n="lowerAbove">Lower teeth from above</button>
+      <button type="button" data-orbit="-60deg 165deg auto" aria-pressed="false" data-i18n="upperBelow">Upper teeth from below</button>
+      <button type="button" id="xray" aria-pressed="false" data-i18n="xray">See-through all bone</button>
+    </div>
+
+    <ul class="legend">
+      <li><span class="dot baby"></span><span data-i18n="baby">Baby teeth</span></li>
+      <li><span class="dot adult"></span><span data-i18n="adult">Adult teeth</span></li>
+      <li><span class="dot bone"></span><span data-i18n="bone">Bone</span></li>
+      <li><span class="dot overlay"></span><span data-i18n="boneOverlayLegend">Outer bone contour overlay</span></li>
+    </ul>
   </div>
-  <div class="controls" role="group" aria-label="Model controls" data-i18n-aria="controls">
-    <button type="button" data-orbit="-90deg 80deg auto" aria-pressed="true" data-i18n="cheek">Cheek side</button>
-    <button type="button" data-orbit="0deg 85deg auto" aria-pressed="false" data-i18n="front">Front</button>
-    <button type="button" data-orbit="-60deg 15deg auto" aria-pressed="false" data-i18n="lowerAbove">Lower teeth from above</button>
-    <button type="button" data-orbit="-60deg 165deg auto" aria-pressed="false" data-i18n="upperBelow">Upper teeth from below</button>
-    <button type="button" id="xray" aria-pressed="false" data-i18n="xray">See-through bone</button>
-  </div>
-  <ul class="legend">
-    <li><span class="dot baby"></span><span data-i18n="baby">Baby teeth</span></li>
-    <li><span class="dot adult"></span><span data-i18n="adult">Adult teeth</span></li>
-    <li><span class="dot bone"></span><span data-i18n="bone">Bone</span></li>
-  </ul>
 
   <section class="stage" id="stage" aria-live="polite"></section>
   <p class="small" data-i18n="stageSources">Ages and order of eruption for each stage: London Atlas, ADA and AAPD charts.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup> Root formation: Moorrees et al.<sup class="cite"><a href="#ref-3">3</a></sup></p>
@@ -91,8 +309,8 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 
   <section>
     <h2 data-i18n="showsH">What the model shows</h2>
-    <p data-i18n="shows1">The model shows the right side of the upper and lower jaw. We cut away the bone on the cheek side, so you can see the adult teeth growing inside the jaw. Baby teeth are blue, adult teeth are yellow, and bone is cream. Tap <b>See-through bone</b> to see all the growing teeth at once.</p>
-    <p data-i18n="shows2">Choose an age to see what usually happens at that age. The ages are averages from large studies of how teeth grow.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup></p>
+    <p data-i18n="shows1">The model shows the right side of the upper and lower jaw. Baby teeth are blue, adult teeth are gold, and jaw bone is cream. Choose <b>Cut window</b> to open a clear view deep inside the jaw, or <b>See-through bone overlay</b> to show the natural outer shape of the bone over the growing teeth. Tap <b>See-through all bone</b> to view every root at once.</p>
+    <p data-i18n="shows2">Drag the age slider, tap <b>Play growth</b>, or pick an age button to watch the jaws grow and teeth come through from 6.5 to 12.5 years. The ages are averages from large studies of how teeth grow.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup></p>
   </section>
 
   <section>
@@ -136,9 +354,9 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
   <section class="disclaimer">
     <h2 data-i18n="aboutH">About this model</h2>
     <p data-i18n="about1"><strong>Not yet clinically reviewed.</strong> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. It does not replace advice from your dentist. <a href="/disclaimer">Full disclaimer</a></p>
-    <p class="small" data-i18n="about2">Prototype. Tooth timings are typical ages, checked against the American Dental Association and AAPD eruption charts and the London Atlas.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup><sup class="cite"><a href="#ref-1">1</a></sup> The baby teeth are made by resizing adult tooth shapes to typical baby tooth widths and lengths.<sup class="cite"><a href="#ref-8">8</a></sup> Their crown and root shapes are therefore not true baby tooth shapes. A growing jaw is shown by shrinking the back of an adult jaw to the average child size for each age, from the University of Michigan growth study.<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup> The upright back part of the jaw (the ramus) is 76% of adult height in the 6-year model and 89% in the 12-year model; the jaw body is 80% and 94% of adult length (boys and girls averaged). The ramus grows later than the jaw body, with a growth spurt at puberty.<sup class="cite"><a href="#ref-9">9</a></sup> The missing length is taken from behind the first molar, where the space for the back molars keeps growing through childhood.<sup class="cite"><a href="#ref-12">12</a></sup> The upper jaw behind the first molar is shortened by the same amount, which is our estimate. This is a simplification: the rest of the jaw keeps its adult shape, and the averages come from 2D X-rays of American children from the 1950s to 1970s. Colours (baby teeth blue, adult teeth yellow) follow the Schour and Massler chart.<sup class="cite"><a href="#ref-2">2</a></sup> Adult and baby teeth are in their typical places; real teeth vary in position and angle.</p>
-    <p class="small" data-i18n="about3">Growing adult teeth stay inside the jaw until they come through. Before its root starts to form, each adult tooth grows in its own pocket of bone (a crypt); it starts moving towards the gum as its root grows.<sup class="cite"><a href="#ref-13">13</a></sup> Front teeth and premolars grow on the tongue side of, and under or between the roots of, the baby teeth they replace.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-14">14</a></sup> A tooth breaks through the bone about a year before it comes through the gum.<sup class="cite"><a href="#ref-1">1</a></sup> When it comes through the gum, its tip is about 2.7 mm above the bone, the normal height of the gum attached above the bone.<sup class="cite"><a href="#ref-15">15</a></sup> In the model, while its crown forms, each growing tooth sits in the shallowest place where it is fully inside the jaw and clear of the baby teeth, moved at most 3 mm towards the tongue. Once its root starts, it rises steadily to the top of the bone, which it reaches a year before it comes through the gum. Where the adult jaw shape is too thin to hold a growing tooth, a wall of bone is added over it, so the jaw bulges there, like the bulge a dentist can feel over a growing canine.<sup class="cite"><a href="#ref-16">16</a></sup> The wall is 1.73 mm thick, the average thickness of the cheek-side bone over growing premolars in children aged 8 to 10.<sup class="cite"><a href="#ref-17">17</a></sup> This comes from one small study (15 children) of one area of the lower jaw; we use it for every tooth. After it comes through the gum, a tooth takes on average 15 months to reach the biting level for a first molar and 27.5 months for a second molar.<sup class="cite"><a href="#ref-18">18</a></sup> We found no study that gives this time for the other teeth, so they use the first molar figure. The depth of every tooth at every age is listed in <a href="https://github.com/CBCT-2026/Vivatheca/blob/main/tools/development/tooth-positions.txt">tooth-positions.txt</a>.</p>
-    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: teeth and jaw shapes extracted, resized, moved and cut away for each age. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="small" data-i18n="about2">Prototype. Tooth timings are typical ages, checked against the American Dental Association and AAPD eruption charts and the London Atlas.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup><sup class="cite"><a href="#ref-1">1</a></sup> The baby teeth are made by resizing adult tooth shapes to typical baby tooth widths and lengths, with gently flared primary molar roots.<sup class="cite"><a href="#ref-8">8</a></sup> Their crown and root shapes are therefore simplified rather than exact baby tooth scans. A growing jaw is shown by shrinking the back of an adult jaw to the average child size for each age, from the University of Michigan growth study.<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup> The upright back part of the jaw (the ramus) is 76% of adult height in the 6-year model and 89% in the 12-year model; the jaw body is 80% and 94% of adult length (boys and girls averaged). The ramus grows later than the jaw body, with a growth spurt at puberty.<sup class="cite"><a href="#ref-9">9</a></sup> The missing length is taken from behind the first molar, where the space for the back molars keeps growing through childhood.<sup class="cite"><a href="#ref-12">12</a></sup> The upper jaw behind the first molar is shortened by the same amount, which is our estimate. This is a simplification: the rest of the jaw keeps its adult shape, and the averages come from 2D X-rays of American children from the 1950s to 1970s. Colours (baby teeth blue, adult teeth yellow-gold) follow the Schour and Massler chart.<sup class="cite"><a href="#ref-2">2</a></sup> Adult and baby teeth are in their typical places; real teeth vary in position and angle.</p>
+    <p class="small" data-i18n="about3">Growing adult teeth stay inside the jaw until they come through. Before its root starts to form, each adult tooth grows in its own pocket of bone (a crypt); it starts moving towards the gum as its root grows.<sup class="cite"><a href="#ref-13">13</a></sup> Front teeth and premolars grow on the tongue side of, and under or between the roots of, the baby teeth they replace.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-14">14</a></sup> A tooth breaks through the bone about a year before it comes through the gum.<sup class="cite"><a href="#ref-1">1</a></sup> When it comes through the gum, its tip is about 2.7 mm above the bone, the normal height of the gum attached above the bone.<sup class="cite"><a href="#ref-15">15</a></sup> A sculpted buccal window opens the outer cortical bone while keeping the lower jaw border, ramus and palate intact, and the matching cut-away bone plate can be overlaid as a see-through shell to show the natural outer contour.<sup class="cite"><a href="#ref-16">16</a></sup><sup class="cite"><a href="#ref-17">17</a></sup> After it comes through the gum, a tooth takes on average 15 months to reach the biting level for a first molar and 27.5 months for a second molar.<sup class="cite"><a href="#ref-18">18</a></sup> We found no study that gives this time for the other teeth, so they use the first molar figure. The depth of every tooth at every age is listed in <a href="https://github.com/CBCT-2026/Vivatheca/blob/main/tools/development/tooth-positions.txt">tooth-positions.txt</a>.</p>
+    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: high-resolution mandible, maxilla and permanent teeth extracted, sculpted with a buccal window and matching translucent outer bone overlay, resized and animated across ages 6.5 to 12.5. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
   </section>
 
   <section class="refs">
@@ -167,7 +385,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
   </details>
   </section>
 
-  <p class="small" data-i18n="version">Version 0.5, 6 November 2026.</p>
+  <p class="small" data-i18n="version">Version 1.0, 10 December 2026.</p>
 </main>
 <!-- CONTACT: copy of app/contact.ts. When the Instagram/X handles are known, turn the
      Instagram / X buttons (no destination yet) into links: add href. -->

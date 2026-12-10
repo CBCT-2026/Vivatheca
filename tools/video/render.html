@@ -214,7 +214,14 @@ window.setFrame = async (t) => {
     const clip = grp.clips.find(a => a.name === (c.anim || 'rest')) || grp.clips[0];
     grp.mixer.stopAllAction();
     grp.mixer.clipAction(clip).play();
-    grp.mixer.setTime(c.anim ? (t - s.start) % clip.duration : 0);
+    let animT = 0;
+    if (c.animFrom !== undefined && c.animTo !== undefined) {
+      const k = ease((t - s.start) / Math.max(s.end - s.start, 0.001));
+      animT = Math.max(0, Math.min(clip.duration - 0.02, c.animFrom + (c.animTo - c.animFrom) * k));
+    } else if (c.anim) {
+      animT = (t - s.start) % clip.duration;
+    }
+    grp.mixer.setTime(animT);
   }
   for (const o of grp.parts) {
     const n = o.userData.n;
