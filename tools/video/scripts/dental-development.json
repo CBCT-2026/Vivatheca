@@ -2,132 +2,142 @@
  "slug": "dental-development",
  "models": {
   "6-5": "/development/models/age-6-5.glb",
-  "7-5": "/development/models/age-7-5.glb",
-  "8-5": "/development/models/age-8-5.glb",
-  "9-5": "/development/models/age-9-5.glb",
-  "10-5": "/development/models/age-10-5.glb",
-  "11-5": "/development/models/age-11-5.glb",
-  "12-5": "/development/models/age-12-5.glb"
+  "timeline": "/development/models/mixed-dentition-timeline.glb"
  },
  "anchors": {
   "baby": {
    "model": "6-5",
    "node": "^lower-baby-teeth$",
    "at": [
-    0.5,
-    0.7,
-    0.5
+    0.45,
+    0.72,
+    0.58
    ]
   },
   "adult": {
    "model": "6-5",
    "node": "^lower-adult-teeth$",
    "at": [
-    0.6,
-    0.2,
-    0.5
+    0.36,
+    0.20,
+    0.66
    ]
   },
   "molar": {
    "model": "6-5",
    "node": "^lower-adult-teeth$",
    "at": [
-    0.5,
-    0.9,
-    0.1
+    0.45,
+    0.85,
+    0.22
    ]
   }
  },
  "scenes": {
   "a6": {
-   "model": "6-5",
+   "model": "timeline",
+   "anim": "DevelopmentTimeline",
+   "animFrom": 0.0,
+   "animTo": 0.4,
+   "hide": "bone-overlay$",
    "from": [
-    -100,
+    -94,
     8,
-    2.6
+    3.20
    ],
    "to": [
-    -90,
+    -82,
     8,
-    2.6
+    3.20
    ],
    "chip": "a6",
    "labels": [
     [
      "baby",
      "r",
-     200
+     205
     ],
     [
      "adult",
      "l",
-     600
+     585
     ]
    ]
   },
   "a6x": {
-   "model": "6-5",
+   "model": "timeline",
+   "anim": "DevelopmentTimeline",
+   "animFrom": 0.4,
+   "animTo": 4.2,
    "from": [
-    -90,
+    -82,
     8,
-    2.6
+    3.20
    ],
    "to": [
-    -80,
-    8,
-    2.6
+    -68,
+    10,
+    3.20
    ],
    "chip": "a6",
-   "xray": "-bone$",
    "labels": [
     [
      "adult",
      "l",
-     600
+     585
     ]
    ]
   },
   "a9": {
-   "model": "9-5",
+   "model": "timeline",
+   "anim": "DevelopmentTimeline",
+   "animFrom": 4.2,
+   "animTo": 8.6,
+   "hide": "bone-overlay$",
    "from": [
-    -80,
-    8,
-    2.6
+    -68,
+    10,
+    3.20
    ],
    "to": [
-    -90,
+    -82,
     8,
-    2.6
+    3.20
    ],
-   "chip": "a9",
-   "xray": "-bone$"
+   "chip": "a9"
   },
   "a12": {
-   "model": "12-5",
+   "model": "timeline",
+   "anim": "DevelopmentTimeline",
+   "animFrom": 8.6,
+   "animTo": 11.96,
+   "hide": "bone-overlay$",
    "from": [
-    -90,
+    -82,
     8,
-    2.6
+    3.20
    ],
    "to": [
-    -100,
+    -90,
     8,
-    2.6
+    3.20
    ],
-   "chip": "a12",
-   "xray": "-bone$"
+   "chip": "a12"
   },
   "end": {
-   "model": "12-5",
+   "model": "timeline",
+   "anim": "DevelopmentTimeline",
+   "animFrom": 11.96,
+   "animTo": 11.96,
    "from": [
-    -100,
+    -90,
     8,
-    2.6
+    3.20
    ],
    "to": [
-    -90,
+    -74,
     10,
-    2.7
+    3.26
    ],
    "chip": "a12"
   }

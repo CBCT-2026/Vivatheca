@@ -64,7 +64,7 @@
   "ja": "d2002058d807"
  },
  "/models/alveolar-bone-graft": {
-  "en": "5fc02d7c2d58",
+  "en": "6140384f0256",
   "ja": "6f019fa031a3"
  },
  "/models/averaged-jaw": {
@@ -76,8 +76,8 @@
   "ja": "2c2da091655e"
  },
  "/models": {
-  "en": "32fdb0462b8a",
-  "ja": "471ed819f7ae"
+  "en": "7a33e27428d1",
+  "ja": "b17ec515376c"
  },
  "/": {
   "en": "303849d9f63a",
@@ -96,8 +96,8 @@
   "ja": "176729139460"
  },
  "/review": {
-  "en": "e4eb21e6350e",
-  "ja": "c753170745ee"
+  "en": "25f8d55c4e8d",
+  "ja": "2b517dc5991e"
  },
  "/standards": {
   "en": "77d87d0ef143",
@@ -132,8 +132,8 @@
   "ja": "39ab91c067d3"
  },
  "/development/": {
-  "en": "c1d5cde79413",
-  "ja": "a8f6760ef692"
+  "en": "2b4744c99e5f",
+  "ja": "17588e09e424"
  },
  "/ectopic-canine/": {
   "en": "bc5ba6952a85",
@@ -161,19 +161,19 @@
  },
  "/head-neck/ameloblastoma/": {
   "en": "089e9351315a",
-  "ja": "531a263af5b8"
+  "ja": "1a22cfc41d88"
  },
  "/head-neck/mec/": {
   "en": "a075f342f474",
-  "ja": "53a7cc53619b"
+  "ja": "87d234f66fe2"
  },
  "/head-neck/okc/": {
   "en": "f1e2afddd8c0",
   "ja": "12932eb6b560"
  },
  "/head-neck/scc/": {
-  "en": "e1f87677311f",
-  "ja": "6c0603d3c6d0"
+  "en": "9c50faac22ec",
+  "ja": "35d518404af3"
  },
  "/models/impacted-wisdom-tooth/options/": {
   "en": "d9178e90a213",

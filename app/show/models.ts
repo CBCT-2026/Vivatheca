@@ -36,7 +36,7 @@ export const showSpecs: Record<string, ShowSpec> = {
       { id: 'lingual', labelKey: 'viewLingual', orbit: '-92deg 84deg 0.18m', target: '0.026m -0.002m -0.010m', fov: '28deg' },
     ],
   },
-  'dental-development': { orbit: '-90deg 80deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age })) },
+  'dental-development': { stage: 'dark', orbit: '-82deg 82deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age, hide: ['bone_overlay'] })) },
   periodontitis: { orbit: '-35deg 75deg auto', views: [
     { id: 'healthy', glb: '/periodontitis/models/healthy.glb', label: 'healthy' },
     ...[1, 2, 3, 4].map((n) => ({ id: `stage-${n}`, glb: `/periodontitis/models/stage-${n}.glb`, label: `stage${n}`, hide: ['lost-bone'] })),

@@ -169,7 +169,7 @@
     [/^\/models\/impacted-molar\.glb$/, { 'wisdom tooth': 'm3Impacted', nerve: 'ian', 'mandible left': 'mandible', teeth: 'teethLower' }],
     [/^\/models\/wisdom-tooth-normal\.glb$/, { 'wisdom tooth (erupted)': 'm3Erupted', nerve: 'ian', 'mandible left': 'mandible', teeth: 'teethLower' }],
     [/^\/models\/averaged-jaw\//, { mandible: 'mandible', teeth_lower: 'teethLower' }],
-    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'lower-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'lower-adult-teeth': 'permDev', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
+    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'lower-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'lower-adult-teeth': 'permDev', 'baby-teeth': 'deciduous', teeth: 'permDev', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
     [/^\/periodontitis\//, { lost: 'boneLoss', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\/models\/abscess/, { lesion: 'abscess', tract: 'sinusTract', pulp: 'necrosis', decay: 'caries', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\//, { pulp: 'pulp', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
