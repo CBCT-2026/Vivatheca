@@ -64,7 +64,7 @@
   "ja": "d2002058d807"
  },
  "/models/alveolar-bone-graft": {
-  "en": "6140384f0256",
+  "en": "5fc02d7c2d58",
   "ja": "6f019fa031a3"
  },
  "/models/averaged-jaw": {
@@ -72,8 +72,8 @@
   "ja": "ec3ab4d3d5c1"
  },
  "/models/impacted-wisdom-tooth": {
-  "en": "8dedc1a08d69",
-  "ja": "0752ae4a95a9"
+  "en": "da2b1d5ceaa7",
+  "ja": "2c2da091655e"
  },
  "/models": {
   "en": "32fdb0462b8a",
@@ -81,7 +81,7 @@
  },
  "/": {
   "en": "303849d9f63a",
-  "ja": "b0b70991a57f"
+  "ja": "7cde96d1ef6c"
  },
  "/print": {
   "en": "74bfcc47e2e1",
@@ -160,8 +160,8 @@
   "ja": "82fe5337b923"
  },
  "/head-neck/ameloblastoma/": {
-  "en": "bf15a7060e82",
-  "ja": "1a22cfc41d88"
+  "en": "089e9351315a",
+  "ja": "531a263af5b8"
  },
  "/head-neck/mec/": {
   "en": "a075f342f474",
@@ -169,11 +169,11 @@
  },
  "/head-neck/okc/": {
   "en": "f1e2afddd8c0",
-  "ja": "ef4bd5629b5b"
+  "ja": "12932eb6b560"
  },
  "/head-neck/scc/": {
   "en": "e1f87677311f",
-  "ja": "a2ea4e55de47"
+  "ja": "6c0603d3c6d0"
  },
  "/models/impacted-wisdom-tooth/options/": {
   "en": "d9178e90a213",

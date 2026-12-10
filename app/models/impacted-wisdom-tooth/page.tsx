@@ -16,6 +16,7 @@ import { plain, Ruby } from '../../i18n/ruby';
 import { TermSources } from '../terms';
 import { VideoSection } from '../../video-section';
 import { WisdomClinicalImages } from '../../clinical-images';
+import { RemovalDemo } from './removal-demo';
 
 const model = catalogue.find((item) => item.slug === 'impacted-wisdom-tooth')!;
 
@@ -67,6 +68,8 @@ export default async function WisdomToothPage() {
         {/* "Use this model" panel: links to a view, pictures, credit, embed (public/share-tools.js). */}
         <div data-vt-share="" data-vt-scope=".compare" />
         <AfterHydration src="/share-tools.js" />
+        <div className="model-disclaimer">{reviewNote}</div>
+        <RemovalDemo />
         <div className="model-disclaimer">{reviewNote}</div>
         <section aria-labelledby="options-title" className="detail-block">
           <h2 id="options-title"><Ruby text={w.optionsHeading} /></h2>
