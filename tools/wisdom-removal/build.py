@@ -201,7 +201,7 @@ def build_straight_handpiece(mats):
     ], segs=28, mat=mats['steel_satin'])
     link_obj(nose, root)
 
-    # Dark precision collet chuck ring at tip
+    # Dark precision bur chuck ring at tip
     chuck = lathe_profile('hp_chuck', [
         (chuck_z - 0.5, 1.7),
         (chuck_z + 0.4, 2.2),
