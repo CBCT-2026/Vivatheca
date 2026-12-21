@@ -69,7 +69,7 @@ for (const shot of SHOTS) {
     // breakpoint) does not read as a model change. The check is about the model, not the page.
     const box = shot.kind === 'model-viewer' ? target : page.locator('.viewer').first();
     await box.evaluate((el: HTMLElement) => {
-      Object.assign(el.style, { width: '960px', height: '600px', maxWidth: 'none', maxHeight: 'none', minHeight: '0', marginLeft: '0' });
+      Object.assign(el.style, { width: '960px', height: '600px', flex: 'none', maxWidth: 'none', maxHeight: 'none', minHeight: '0', marginLeft: '0' });
     });
     // Hide everything drawn over or beside the model (labels, buttons, a side panel), so page text and
     // layout changes don't count either. Only the model itself and its background stay visible.
