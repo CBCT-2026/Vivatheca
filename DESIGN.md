@@ -20,13 +20,13 @@ colors:
 typography:
   display:
     fontFamily: "Manrope Variable, Manrope, sans-serif"
-    fontSize: "clamp(3.4rem, 6.2vw, 5.6rem)"
+    fontSize: "clamp(2.15rem, 10.8cqi, 3.5rem)"
     fontWeight: 780
     lineHeight: 1.06
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Manrope Variable, Manrope, sans-serif"
-    fontSize: "clamp(2.35rem, 4.7vw, 4.5rem)"
+    fontSize: "clamp(1.9rem, 1.25rem + 1.9vw, 3rem)"
     fontWeight: 760
     lineHeight: 1.06
     letterSpacing: "-0.035em"
@@ -137,23 +137,23 @@ The site opens in light mode for every visitor, whatever their system setting. T
 
 ### Hierarchy
 
-- **Display** (780, responsive 3.4–5.6rem, 1.06): One normally oriented first-view headline. “Clinical models” is kept together above “made clear.” at wide viewports; its 46rem block exactly matches the hero introduction. Mobile may wrap naturally to avoid overflow.
-- **Headline** (760, responsive 2.35–4.5rem, 1.06): Section ideas and major calls to action.
-- **Title** (700–760, responsive 1.35–1.8rem): Model tour steps and content-path titles.
-- **Body** (400, 1rem, 1.65): Explanations limited to roughly 62–65 characters where possible.
+- **Display** (780, container-scaled `clamp(2.15rem, 10.8cqi, 3.5rem)`, 1.06): One normally oriented first-view headline. Display sizing tracks the `.hero-copy` column container (no `white-space: nowrap`) so “Clinical models” sits cleanly above “made clear” inside the `70rem` content column without ever colliding with the 3D stage on wide screens.
+- **Headline** (760, responsive `clamp(1.9rem, 1.25rem + 1.9vw, 3rem)`, 1.06): Section ideas and major calls to action.
+- **Title** (700–760, responsive 1.3–1.75rem): Model tour steps and content-path titles.
+- **Body** (400, 1rem, 1.65): Explanations flowing across the shared `70rem` content column.
 - **Label** (650–800, 0.72–0.92rem): Controls, states and navigation; sentence case only.
 
 ### Named Rules
 
 **The Plain-Voice Rule.** Headings state the benefit directly; do not add a kicker, eyebrow or medical-jargon preface above them.
 
-**The Justified-Paragraph Rule (Luke, 2026-11-06).** Every paragraph (`<p>` and long body copy) is justified, never left-aligned, on every page and in English and Japanese. The rule is global: `p` in `app/globals.css` for app pages and in `public/site-header.css`, which every static page loads. English uses `hyphens: auto` so gaps stay small; Japanese (`:lang(ja)`) uses `text-justify: inter-character`. Do not add per-page `text-align: left` on paragraphs, including on phones. Headings, buttons, navigation, form labels, table cells and deliberately centred callouts keep their own alignment. **Since 2026-11-08 there are no other exceptions:** figure captions, name-and-classification lines (`.term-sources`), image credits (`.credit`, `.clinical-credit`) and figure notes are justified too, in every language and theme. Text not yet translated on a Japanese or Vietnamese static page is marked `lang="en"` (public/static-i18n.js) so it still hyphenates. `pnpm check:justify` (tools/rules/justify.mjs, run in CI by the Justified text workflow) opens every page in EN/JA/VI, at desktop and phone width, light and dark, and fails on any block of two or more lines of running text that is not justified; mark a genuine exception with `data-justify-skip` and say why. Since 2026-11-07 the same rule covers list items (`li`), definitions (`dd`) and quotes, so long bullet points and reference lists are justified too; link lists in `<nav>` and picture cards (`li` containing an image or video) stay ragged. Printed web addresses and DOIs carry `class="url"`, which lets them break at any character so they do not leave wide gaps. **One content column (Luke, 2026-11-08):** every page, app and static, puts its content in one 70rem column (`--content`, with `--gutter` at the sides and `--pad-x` as the inline padding for full-width sections). Text, filters, grids, viewers and section content all share that column's left and right edges; paragraphs run its full width (no `ch` or `rem` line-length caps on text). Backgrounds and the edge-to-edge pictures in split sections may still bleed to the page edge, but their words line up with the column (`--pad-x-vw`). The header stays full width. Running text in prose blocks gets a .75rem gap between paragraphs and lists. On screens 1000 px and wider, a model video sits beside its transcript.
+**The Justified-Paragraph Rule (Luke, 2026-11-06).** Every paragraph (`<p>` and long body copy) is justified, never left-aligned, on every page and in English and Japanese. The rule is global: `p` in `app/globals.css` for app pages and in `public/site-header.css`, which every static page loads. English uses `hyphens: auto` so gaps stay small; Japanese (`:lang(ja)`) uses `text-justify: inter-character`. Do not add per-page `text-align: left` on paragraphs, including on phones. Headings, buttons, navigation, form labels, table cells and deliberately centred callouts keep their own alignment. **Since 2026-11-08 there are no other exceptions:** figure captions, name-and-classification lines (`.term-sources`), image credits (`.credit`, `.clinical-credit`) and figure notes are justified too, in every language and theme. Text not yet translated on a Japanese or Vietnamese static page is marked `lang="en"` (public/static-i18n.js) so it still hyphenates. `pnpm check:justify` (tools/rules/justify.mjs, run in CI by the Justified text workflow) opens every page in EN/JA/VI, at desktop and phone width, light and dark, and fails on any block of two or more lines of running text that is not justified; mark a genuine exception with `data-justify-skip` and say why. Since 2026-11-07 the same rule covers list items (`li`), definitions (`dd`) and quotes, so long bullet points and reference lists are justified too; link lists in `<nav>` and picture cards (`li` containing an image or video) stay ragged. Printed web addresses and DOIs carry `class="url"`, which lets them break at any character so they do not leave wide gaps. **One content column (Luke, 2026-11-08):** every page, app and static, puts its content in one 70rem column (`--content`, with `--gutter` at the sides and `--pad-x` as the inline padding for full-width sections). Text, filters, grids, viewers and section content all share that column's left and right edges; paragraphs run its full width (no `ch` or `rem` line-length caps on text). Backgrounds and the edge-to-edge pictures in split sections may still bleed to the page edge, using 3-track grids aligned to `--content` so copy widths never shrink as monitors widen. The header stays full width. Running text in prose blocks gets a .75rem gap between paragraphs and lists. On screens 1000 px and wider, a model video sits beside its transcript.
 
 ## Layout
 
-Desktop compositions use broad asymmetric splits, with content padded by responsive 5–7vw gutters. Sections alternate spacious editorial reading fields with immersive image or model fields. Repeated content is expressed as ruled lists and columns rather than a grid of floating cards.
+Desktop compositions use broad asymmetric splits inside the shared `70rem` content column, with full-bleed split bands (`.print-section`, `.contribute-section`) using 3-track grids so their edge-to-edge pictures bleed outward while copy tracks stay consistently wide and aligned to `--content` on every desktop width. Sections alternate spacious editorial reading fields with immersive image or model fields. Repeated content is expressed as ruled lists and columns rather than a grid of floating cards.
 
-At 1100px, the model and image/text pairs stack. At 760px, navigation becomes a labelled menu, content uses a single column, actions become full-width where helpful, and the hero image follows the copy. All controls keep at least a 44px hit area. Section spacing follows the shared responsive section token, while internal grouping uses 12px and 24px rhythms.
+At 1150px, all primary headers collapse cleanly to the mobile menu. At 1100px, the hero and model/image-text pairs stack into a single column. At 760px, content uses compact padding, actions become full-width where helpful, and the hero stage follows the copy. All controls keep at least a 44px hit area. Section spacing follows the shared responsive section token, while internal grouping uses 12px and 24px rhythms.
 
 ### Full-page Reference Export
 
@@ -199,11 +199,11 @@ Controls use gently curved 12px corners; immersive product surfaces use 16px cor
 
 ### Navigation
 
-Navigation is centred 1rem Manrope on desktop with six action-driven destinations (`Model collection`, `Show a patient`, `3D print`, `Create`, `Students`, `About`) shared across app and static pages, then collapses behind a labelled 44px control below 1100px. The supplied logo remains intact and uses a tightened viewBox only to remove unused canvas; its path geometry and colours are unchanged.
+Navigation is centred 1rem Manrope on desktop with six action-driven destinations (`Model collection`, `Show a patient`, `3D print`, `Create`, `Students`, `About`) shared across app, inner, and static pages. Between `1151px` and `1380px`, link spacing and font size tighten to stay on a single row beside the language and theme controls; at `1150px` and below, all primary headers collapse together behind a labelled 44px menu button. The supplied logo remains intact and uses a tightened viewBox only to remove unused canvas; its path geometry and colours are unchanged.
 
 ### Hero Theatre and Consultation Light Table
 
-Above the fold on the homepage, the hero pairs editorial typography with a Deep Theatre Navy (`#001a37`) interactive 3D viewing frame (`HeroModelStage`) displaying the v2.1 wisdom tooth half-head pair. An instant centered poster (`wisdom-tooth-hero.webp`) prevents layout shift before WebGL loads; visitors can immediately switch between `Impacted` and `Normal` models, toggle `Outer head`, `Gums`, and `Bone` layers, or jump to side-by-side comparison and full-screen Show Mode. Below `#quick-show`, a hairline-ruled four-column Clinical Toolkit (`#how-it-works`) links directly to paired 3D comparison, Show Mode and Visit Pack, the browser 3D print customiser (`/print`), and the patient information builder (`/create`).
+Above the fold on the homepage, the hero pairs editorial typography with a Deep Studio Obsidian (`#090b0f`) interactive 3D viewing frame (`HeroModelStage`) displaying the v2.3 wisdom tooth half-head pair. An instant centered poster (`wisdom-tooth-hero.webp`) prevents layout shift before WebGL loads; visitors can immediately switch between `Impacted` and `Normal` models, toggle `Outer head`, `Gums`, and `Bone` layers, or jump to side-by-side comparison and full-screen Show Mode. Below `#quick-show`, a hairline-ruled four-column Clinical Toolkit (`#how-it-works`) links directly to paired 3D comparison, Show Mode and Visit Pack, the browser 3D print customiser (`/print`), and the patient information builder (`/create`).
 
 Further down, the signature Consultation Light Table (`ModelExperience` in `#collection`) pairs a deep-navy 3D viewing field with a Teaching Film explanation panel for the three-stage alveolar bone graft series, with preset views, labels, plain/clinical detail toggle, full-screen action, and download links.
 
