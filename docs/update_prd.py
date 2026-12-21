@@ -60,6 +60,7 @@ requirements = [
     'The canonical production origin is https://vivatheca.com. Canonical, Open Graph and X metadata use this origin rather than the temporary hosted preview hostname.',
     'During private preview, the platform is protected at the hosting edge with owner-only or explicit identity-allowlist access. Passwords, access tokens and authorization decisions are never embedded in client code or committed to source control.',
     'The vivatheca.com apex domain remains pending until its supplied Cloudflare A and TXT records validate and an active TLS certificate is issued. Domain activation must not alter the platform appearance, 3D controls, downloads, responsive behavior or accessibility.',
+    'Hero display typography scales to its column container rather than raw viewport width (without forced nowrap overflow) so the headline never overlaps the interactive 3D stage on wide displays; full-bleed split sections use 3-track content-aligned grids so copy columns never shrink as monitors widen; and all primary headers collapse together to the mobile menu at 1150px.',
 ]
 provenance = [
     'Research citations link to PubMed records so viewers can verify the underlying peer-reviewed articles.',

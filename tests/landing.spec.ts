@@ -219,3 +219,55 @@ test('static model pages end with the contact footer', async ({ page }) => {
     await expect(contact.getByRole('link', { name: /vivatheca@gmail\.com/ })).toHaveAttribute('href', 'mailto:vivatheca@gmail.com');
   }
 });
+
+test('hero title never overlaps the 3D stage across wide desktop, laptop and tablet viewports in EN, JA and VI', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const viewports = [
+    { width: 2146, height: 1008 },
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+    { width: 1190, height: 912 },
+    { width: 960, height: 900 },
+    { width: 390, height: 844 },
+  ];
+  for (const lang of ['en', 'ja', 'vi']) {
+    await context.addCookies([{ name: 'vivatheca-lang', value: lang, url: 'http://127.0.0.1:3000' }]);
+    await page.setViewportSize(viewports[0]);
+    await page.goto('/', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+      const metrics = await page.evaluate(() => {
+        const title = document.querySelector('.hero-title');
+        const stage = document.querySelector('.hero-theatre');
+        if (!title || !stage) return null;
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const titleRects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        const titleRight = Math.max(...titleRects.map((r) => r.right));
+        const stageRect = stage.getBoundingClientRect();
+        return {
+          titleRight,
+          stageLeft: stageRect.left,
+          stageRight: stageRect.right,
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        };
+      });
+      expect(metrics, `${lang} ${vp.width}x${vp.height}: hero elements present`).not.toBeNull();
+      expect(metrics!.scrollWidth, `${lang} ${vp.width}x${vp.height}: no horizontal overflow`).toBeLessThanOrEqual(metrics!.clientWidth);
+      if (vp.width >= 1151) {
+        expect(metrics!.titleRight, `${lang} ${vp.width}x${vp.height}: title clears 3D stage`).toBeLessThanOrEqual(metrics!.stageLeft - 16);
+        expect(metrics!.stageRight, `${lang} ${vp.width}x${vp.height}: 3D stage inside viewport`).toBeLessThanOrEqual(vp.width);
+      }
+    }
+  }
+
+  // Regression guard against the 901px-1200px double-nav header on inner app pages.
+  await context.addCookies([{ name: 'vivatheca-lang', value: 'en', url: 'http://127.0.0.1:3000' }]);
+  await page.setViewportSize({ width: 1050, height: 800 });
+  await page.goto('/models', { waitUntil: 'load' });
+  await expect(page.locator('.page-header .page-nav')).toBeHidden();
+  await expect(page.locator('.page-header').getByRole('button', { name: 'Open navigation' })).toBeVisible();
+});
+
