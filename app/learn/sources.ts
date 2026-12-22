@@ -109,7 +109,7 @@ export const steelCrownSources: Source[] = [
 // Numbers match the [n] markers in t.learnHn; all are cited on the /head-neck/ case pages.
 
 export const headNeckSources: Source[] = [
-  { id: 1, text: 'Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077.', href: 'https://doi.org/10.7759/cureus.56077' },
+  { id: 1, text: 'Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073.', href: 'https://doi.org/10.7759/cureus.96073' },
   { id: 2, text: 'Hidalgo DA. Fibula free flap: a new method of mandible reconstruction. Plast Reconstr Surg. 1989;84(1):71-79.', href: 'https://pubmed.ncbi.nlm.nih.gov/2734406/' },
   { id: 3, text: 'Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30.', href: 'https://doi.org/10.1016/S1470-2045(15)00310-1' },
   { id: 4, text: 'Soutar DS, Scheker LR, Tanner NS, McGregor IA. The radial forearm flap: a versatile method for intra-oral reconstruction. Br J Plast Surg. 1983;36(1):1-8.', href: 'https://doi.org/10.1016/0007-1226(83)90002-4' },
@@ -120,6 +120,7 @@ export const headNeckSources: Source[] = [
   { id: 9, text: 'Chrcanovic BR, Gomez RS. Recurrence probability for keratocystic odontogenic tumors: an analysis of 6427 cases. J Craniomaxillofac Surg. 2017;45(2):244-251.', href: 'https://doi.org/10.1016/j.jcms.2016.11.010' },
   { id: 10, text: 'Jacobs D, et al. 5-Fluorouracil versus modified Carnoy’s solution for odontogenic keratocysts. J Oral Maxillofac Surg. 2024;82:1433-1440.', href: 'https://doi.org/10.1016/j.joms.2024.06.181' },
   { id: 11, text: 'Ellam M, et al. Mucoepidermoid carcinoma of the hard palate: a case illustrating grading uncertainty and bone-sparing surgical management. Cureus. 2026;18(8):e115250.', href: 'https://doi.org/10.7759/cureus.115250' },
+  { id: 12, text: 'Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758.', href: 'https://doi.org/10.1001/archotol.128.7.751' },
 ];
 
 // Sources for the virtual CBCT slice viewer (/learn/slices). Numbers match [n] in t.learnSlices.

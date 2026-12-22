@@ -735,5 +735,9 @@ def images():
 if __name__ == '__main__':
     images()
     for slug, P in PAGES.items():
+        if slug == 'scc':
+            # v2.0 (/head-neck/scc/) is a standalone <model-viewer> page built by tools/head-neck/scc-v2/.
+            print('skipped scc (maintained as standalone v2.0 <model-viewer> page)')
+            continue
         build(slug, P)
         print('built', slug)

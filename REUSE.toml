@@ -162,3 +162,10 @@ path = ["public/head-neck/vendor/three/GLTFExporter.js"]
 precedence = "override"
 SPDX-FileCopyrightText = "three.js authors (three 0.147.0, examples/js/exporters/GLTFExporter.js)"
 SPDX-License-Identifier = "MIT"
+
+# Left mandibular SCC, unilateral Type III MRND, and rigid 2-segment fibula free flap (version 2.0):
+[[annotations]]
+path = ["public/head-neck/models/scc-v2.glb", "public/model-labels/head-neck/models/scc-v2.json", "public/assets/renders/head-neck-scc.webp"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Vivatheca", "Left half-skull, mandible, cervical anatomy and right donor fibula: Z-Anatomy, CC BY-SA 4.0 (incorporating BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan)", "Translucent outer half-head shell: MakeHuman base.obj, CC0 1.0 Universal"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

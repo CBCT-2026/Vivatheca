@@ -3,23 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy and fibula free flap reconstruction | Vivatheca</title>
+<title>Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy, neck dissection and fibula free flap reconstruction | Vivatheca</title>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-<meta name="description" content="A 3D model that follows one published case of mouth cancer on the right lower gum: what was removed and how the jaw was rebuilt with a fibula flap.">
+<meta name="description" content="Interactive 3D model following one published case of left lower gum squamous cell carcinoma: segmental mandibulectomy, unilateral Type III neck dissection (levels I-V), and 2-segment fibula free flap reconstruction.">
 <meta name="robots" content="noindex">
 <script>
 try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+// The v2.0 model is Draco-compressed; the decoder is served from this site.
+self.ModelViewerElement = { dracoDecoderLocation: '/development/vendor/draco/' };
 </script>
 <link rel="preload" href="/head-neck/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/head-neck/style.css">
 <link rel="stylesheet" href="/head-neck/condition.css">
 <link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/clinical-zoom.css">
+<style>
+  /* Deep Studio Obsidian 3D theatre framed in Vivatheca navy chrome */
+  .scc-theatre {
+    --bg: #090b0f;
+    --surface: #090b0f;
+    --surface-alt: rgba(148, 163, 184, 0.12);
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --line: rgba(148, 163, 184, 0.34);
+    --heading: #f8fafc;
+    --accent: #5eead4;
+    --card: #090b0f;
+    --ar: #5eead4;
+    --ar-text: #001a37;
+    background: #001a37;
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 18px 42px rgba(0, 26, 55, 0.16);
+    margin: 12px 0 0;
+  }
+  .scc-theatre-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 4px 10px;
+  }
+  .scc-theatre-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+  .scc-theatre-hint {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .scc-theatre model-viewer {
+    width: 100%;
+    height: min(66vh, 560px);
+    min-height: 360px;
+    border-radius: 12px;
+    background: #090b0f;
+    --poster-color: #090b0f;
+    border: 1px solid rgba(148, 163, 184, 0.20);
+  }
+  .scc-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 10px 0 0;
+  }
+  .scc-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+    align-items: center;
+  }
+  .scc-row-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-right: 4px;
+  }
+  .scc-theatre button[data-stage],
+  .scc-theatre button[data-view],
+  .scc-theatre .scc-toggle {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.30);
+    background: rgba(9, 11, 15, 0.72);
+    color: #e2e8f0;
+    font: 600 13.5px/1.2 Manrope, system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .scc-theatre button[data-stage] {
+    border-radius: 10px;
+    min-height: 44px;
+  }
+  .scc-theatre button[data-stage]:hover,
+  .scc-theatre button[data-view]:hover,
+  .scc-theatre .scc-toggle:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .scc-theatre button[aria-pressed="true"],
+  .scc-theatre .vt-parts button[aria-pressed="true"],
+  .scc-theatre .vt-share .vt-tabs button[aria-pressed="true"] {
+    background: #007f8b;
+    border-color: #5eead4;
+    color: #ffffff;
+  }
+  .scc-theatre button[aria-pressed="true"] * {
+    color: #ffffff;
+  }
+  .scc-theatre button:focus-visible {
+    outline: 3px solid #2dd4bf;
+    outline-offset: 2px;
+  }
+  .scc-stage-cap {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #090b0f;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #f1f5f9;
+  }
+  .scc-stage-cap p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #f1f5f9;
+  }
+  .scc-theatre .vt-parts,
+  .scc-theatre .vt-label-sources {
+    background: rgba(9, 11, 15, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #e2e8f0;
+  }
+  .scc-theatre .vt-parts h2,
+  .scc-theatre .vt-parts h3,
+  .scc-theatre .vt-label-sources summary {
+    color: #f8fafc;
+  }
+  .scc-theatre .vt-parts p,
+  .scc-theatre .vt-label-sources p,
+  .scc-theatre .vt-label-sources li {
+    color: #cbd5e1;
+  }
+  .scc-theatre .vt-label-sources a {
+    color: #5eead4;
+  }
+  .scc-theatre .progress {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .scc-theatre .progress.done { display: none; }
+  .scc-theatre .progress-fill { height: 100%; width: 0%; background: #2dd4bf; }
+  .scc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    list-style: none;
+    padding: 8px 4px 0;
+    margin: 0;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .scc-legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .scc-swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); flex: none; }
+  @media (max-width: 720px) {
+    .scc-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scc-theatre { padding: 10px; border-radius: 12px; }
+    .scc-theatre model-viewer { height: 52vh; min-height: 310px; }
+  }
+</style>
+<script type="module" src="/development/vendor/model-viewer/model-viewer.min.js"></script>
 <!-- vt:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/head-neck/scc/#model","name":"Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy and fibula free flap reconstruction","description":"One published case: cancer of the right lower gum grown into the bone. The right side of the jaw is removed and rebuilt with leg bone (fibula) in three pieces, as on her X-ray.","url":"https://vivatheca.com/head-neck/scc/","image":"https://vivatheca.com/assets/renders/head-neck-scc.webp","version":"1.0","dateModified":"2026-11-06","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Squamous Cell Carcinoma of Head and Neck","termCode":"D000077195","url":"https://meshb.nlm.nih.gov/record/ui?ui=D000077195","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Mouth Neoplasms","termCode":"D009062","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009062","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Mandibular Reconstruction","termCode":"D063175","url":"https://meshb.nlm.nih.gov/record/ui?ui=D063175","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Free Tissue Flaps","termCode":"D058752","url":"https://meshb.nlm.nih.gov/record/ui?ui=D058752","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"},{"@type":"AnatomicalStructure","name":"fibula","identifier":"UBERON:0001446","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001446"}],"citation":[{"@type":"CreativeWork","name":"Muller S, Tilakaratne WM. Update from the 5th edition of the World Health Organization classification of head and neck tumors: tumours of the oral cavity and mobile tongue. Head Neck Pathol. 2022;16(1):54-62.","url":"https://doi.org/10.1007/s12105-021-01402-9"},{"@type":"CreativeWork","name":"Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30.","url":"https://doi.org/10.1016/S1470-2045(15)00310-1"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Oral and maxillofacial surgery (head and neck), Squamous Cell Carcinoma of Head and Neck, Mouth Neoplasms, Mandibular Reconstruction, Free Tissue Flaps"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/head-neck/scc/#model","name":"Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy and fibula free flap reconstruction","description":"One published case: cancer of the left lower gum grown into the jaw bone with spread to neck lymph glands. The left jaw segment and lymph glands are removed, and the jaw is rebuilt with two straight pieces of leg bone (fibula) and blood vessels joined in the neck.","url":"https://vivatheca.com/head-neck/scc/","image":"https://vivatheca.com/assets/renders/head-neck-scc.webp","version":"2.0","dateModified":"2026-12-22","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Squamous Cell Carcinoma of Head and Neck","termCode":"D000077195","url":"https://meshb.nlm.nih.gov/record/ui?ui=D000077195","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Mouth Neoplasms","termCode":"D009062","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009062","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Neck Dissection","termCode":"D037981","url":"https://meshb.nlm.nih.gov/record/ui?ui=D037981","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Lymph Nodes","termCode":"D008198","url":"https://meshb.nlm.nih.gov/record/ui?ui=D008198","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Mandibular Reconstruction","termCode":"D063175","url":"https://meshb.nlm.nih.gov/record/ui?ui=D063175","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Free Tissue Flaps","termCode":"D058752","url":"https://meshb.nlm.nih.gov/record/ui?ui=D058752","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"},{"@type":"AnatomicalStructure","name":"fibula","identifier":"UBERON:0001446","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001446"},{"@type":"AnatomicalStructure","name":"gingiva","identifier":"UBERON:0001828","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001828"},{"@type":"AnatomicalStructure","name":"tooth of lower jaw","identifier":"UBERON:0003268","sameAs":"http://purl.obolibrary.org/obo/UBERON_0003268"},{"@type":"AnatomicalStructure","name":"inferior alveolar nerve","identifier":"UBERON:0018405","sameAs":"http://purl.obolibrary.org/obo/UBERON_0018405"}],"citation":[{"@type":"CreativeWork","name":"Muller S, Tilakaratne WM. Update from the 5th edition of the World Health Organization classification of head and neck tumors: tumours of the oral cavity and mobile tongue. Head Neck Pathol. 2022;16(1):54-62.","url":"https://doi.org/10.1007/s12105-021-01402-9"},{"@type":"CreativeWork","name":"Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30.","url":"https://doi.org/10.1016/S1470-2045(15)00310-1"},{"@type":"CreativeWork","name":"Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758.","url":"https://doi.org/10.1001/archotol.128.7.751"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Oral and maxillofacial surgery (head and neck), Squamous Cell Carcinoma of Head and Neck, Mouth Neoplasms, Neck Dissection, Lymph Nodes, Mandibular Reconstruction, Free Tissue Flaps"}</script>
 <!-- /vt:jsonld -->
 </head>
 <body>
@@ -37,129 +209,179 @@ try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentE
 
 <main>
 <h1 data-i18n="h1"><span class="pitk-skip">Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy and fibula free flap reconstruction</span></h1>
-<p class="small term-sources"><span data-i18n="termsLabel">Name and classification:</span> <a href="https://doi.org/10.1007/s12105-021-01402-9">Muller S, Tilakaratne WM. Update from the 5th edition of the World Health Organization classification of head and neck tumors: tumours of the oral cavity and mobile tongue. Head Neck Pathol. 2022;16(1):54-62.</a> <a href="https://doi.org/10.1016/S1470-2045(15)00310-1">Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30.</a></p>
-<p class="lede" data-i18n="lede">This 3D model follows one real, published case. A woman aged 72 had a cancer on the gum of her right lower jaw, and it had grown into the bone. Surgeons took out the right side of her lower jaw and rebuilt it with bone from her leg.<sup class="cite"><a href="#ref-1">1</a></sup></p>
-<div class="note"><p data-i18n="viewOnly"><b>3D viewing only for now.</b> Print files are not available yet.</p></div>
-<div class="viewer" id="viewer" data-model="/head-neck/models/scc-case.glb" data-jaw="mandible" data-side="right">
-  <div class="problem" id="status" data-i18n="loading">Loading model…</div>
-  <ul class="vlegend" id="legend" aria-live="polite"></ul>
-  <span class="hint" data-i18n="hint">Drag to rotate · pinch or scroll to zoom</span>
-</div>
-<div class="row stages" role="group" aria-label="Stage" data-i18n-aria="stage">
-  <button type="button" data-stage="pre" aria-pressed="true" data-i18n="s_pre">1 · Before surgery</button>
-  <button type="button" data-stage="op" aria-pressed="false" data-i18n="s_op">2 · What is removed</button>
-  <button type="button" data-stage="post" aria-pressed="false" data-i18n="s_post">3 · The gap</button>
-  <button type="button" data-stage="recon" aria-pressed="false" data-i18n="s_recon">4 · Rebuilding the jaw</button>
-</div>
-<div class="row toggles">
-  <button type="button" id="btn-margin" aria-pressed="false" data-i18n="t_margin">Safety margin</button>
-  <button type="button" id="btn-xray" aria-pressed="false" data-i18n="t_xray">See-through bone</button>
-</div>
-<div class="row views" role="group" aria-label="View" data-i18n-aria="view">
-  <button type="button" data-view="front" data-i18n="v_front">Front</button>
-  <button type="button" data-view="right" data-i18n="v_right">Right side</button>
-  <button type="button" data-view="left" data-i18n="v_left">Left side</button>
-  <button type="button" data-view="under" data-i18n="v_under">From below</button>
-  <button type="button" data-view="above" data-i18n="v_above">From above</button>
-</div>
-<div class="stage-text" id="stage" aria-live="polite">
-  <p data-for="pre" data-i18n="st_pre"><b>Before surgery.</b> The cancer (dark red) sits on the gum beside the right back teeth and has grown into the bone. A second, small patch sits on the inner side of the gum near the right front teeth.</p>
-  <p data-for="op" hidden data-i18n="st_op"><b>What is removed.</b> The right side of the lower jaw, from the jaw joint to the front teeth, comes out in one piece with its 8 teeth. The front cut is about 1 cm from the cancer.</p>
-  <p data-for="post" hidden data-i18n="st_post"><b>The gap.</b> Without its right side, the jaw cannot keep its shape. The chin would move to the right, and eating and speaking would be hard.</p>
-  <p data-for="recon" hidden data-i18n="st_recon"><b>Rebuilding the jaw.</b> A piece of bone from the lower leg (fibula) is cut into three parts and shaped like the missing jaw. Small titanium plates hold the parts. Its blood vessels are joined to vessels in the neck, so the bone stays alive.</p>
+<p class="small term-sources"><span data-i18n="termsLabel">Name and classification:</span> <a href="https://doi.org/10.1007/s12105-021-01402-9">Muller S, Tilakaratne WM. Update from the 5th edition of the World Health Organization classification of head and neck tumors: tumours of the oral cavity and mobile tongue. Head Neck Pathol. 2022;16(1):54-62.</a> <a href="https://doi.org/10.1016/S1470-2045(15)00310-1">Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30.</a> <a href="https://doi.org/10.1001/archotol.128.7.751">Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758.</a></p>
+<p class="lede" data-i18n="lede">This 3D model shows one real case. A man aged 78 had cancer on his left lower gum. It grew into the jaw bone and neck lymph glands. Surgeons took out that part of the jaw and cleared those neck glands. They kept key neck parts and rebuilt the jaw with leg bone.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+<div class="note"><p data-i18n="viewOnly"><b>3D viewing only for now.</b> Print files are not available yet. Version 2.0 replaces the earlier three-piece jaw model with a full left head-and-neck surgical model.</p></div>
+
+<div class="scc-theatre">
+  <div class="scc-theatre-head">
+    <span class="scc-theatre-eyebrow" data-i18n="theatreLabel">Interactive 3D Surgical Model (v2.0)</span>
+    <span class="scc-theatre-hint" data-i18n="hint">Drag to rotate · pinch or scroll to zoom</span>
+  </div>
+  <model-viewer id="mv"
+    src="/head-neck/models/scc-v2.glb"
+    poster="/assets/renders/head-neck-scc.webp"
+    alt="Interactive 3D model of a left lower jaw cancer resection, left neck lymph gland surgery, and two-piece right leg bone reconstruction."
+    data-i18n-alt="modelAlt"
+    camera-controls
+    touch-action="none"
+    camera-orbit="52deg 88deg 0.72m"
+    camera-target="0.020m 0.022m -0.010m"
+    field-of-view="30deg"
+    max-camera-orbit="auto auto 1.6m"
+    shadow-intensity="0.7"
+    environment-image="neutral"
+    interaction-prompt="none"
+    loading="eager">
+    <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
+  </model-viewer>
+
+  <div class="scc-stages" role="group" aria-label="Surgical stage" data-i18n-aria="stage">
+    <button type="button" data-stage="0" aria-pressed="false" data-i18n="s_0">0 · Healthy jaw and neck</button>
+    <button type="button" data-stage="1" aria-pressed="false" data-i18n="s_1">1 · Cancer and neck nodes</button>
+    <button type="button" data-stage="2" aria-pressed="false" data-i18n="s_2">2 · Safety margin and cuts</button>
+    <button type="button" data-stage="3" aria-pressed="false" data-i18n="s_3">3 · Neck lymph nodes cleared</button>
+    <button type="button" data-stage="4" aria-pressed="false" data-i18n="s_4">4 · Leg bone and plates</button>
+    <button type="button" data-stage="5" aria-pressed="true" data-i18n="s_5">5 · Blood vessels joined</button>
+  </div>
+
+  <div class="scc-controls-row" role="group" aria-label="Layers and hardware options" data-i18n-aria="layersAria">
+    <span class="scc-row-label" data-i18n="layersLabel">Show:</span>
+    <button type="button" class="scc-toggle" id="btn-ghost" aria-pressed="true" data-i18n="t_ghost">Outer head outline</button>
+    <button type="button" class="scc-toggle" id="btn-scm" aria-pressed="false" data-i18n="t_scm">Neck muscle (SCM)</button>
+    <button type="button" class="scc-toggle" id="btn-xray" aria-pressed="false" data-i18n="t_xray">See-through bone</button>
+    <button type="button" class="scc-toggle" id="btn-recon-bar" aria-pressed="false" data-i18n="t_recon">Single strong plate (2.4 mm)</button>
+    <button type="button" class="scc-toggle" id="btn-paddle" aria-pressed="true" data-i18n="t_paddle">Skin flap inside mouth</button>
+  </div>
+
+  <div class="scc-controls-row" role="group" aria-label="View angle" data-i18n-aria="view">
+    <span class="scc-row-label" data-i18n="viewLabel">View:</span>
+    <button type="button" data-view="oblique" data-i18n="v_oblique">3/4 view</button>
+    <button type="button" data-view="left" data-i18n="v_left">Left side</button>
+    <button type="button" data-view="front" data-i18n="v_front">Front</button>
+    <button type="button" data-view="medial" data-i18n="v_medial">Inside (midline)</button>
+    <button type="button" data-view="under" data-i18n="v_under">Under jaw</button>
+    <button type="button" data-view="anast" data-i18n="v_anast">Vessel join</button>
+    <button type="button" data-view="reset" data-i18n="v_reset">Reset view</button>
+  </div>
+
+  <div class="stage-text scc-stage-cap" id="stage" aria-live="polite">
+    <p data-for="5" data-i18n="st_5"><b>Blood vessels joined.</b> Surgeons join the leg bone’s blood vessels to neck vessels so the bone stays alive. You can show a thin flap of skin inside the mouth.</p>
+  </div>
+
+  <ul class="scc-legend" aria-hidden="true">
+    <li><span class="scc-swatch" style="background:#efe8d4"></span><span data-i18n="legBone">Bone</span></li>
+    <li><span class="scc-swatch" style="background:#e8cf97"></span><span data-i18n="legFib">Leg bone (fibula)</span></li>
+    <li><span class="scc-swatch" style="background:#9d2432"></span><span data-i18n="legTumour">Cancer / affected nodes</span></li>
+    <li><span class="scc-swatch" style="background:#e04f4f"></span><span data-i18n="legArt">Arteries</span></li>
+    <li><span class="scc-swatch" style="background:#4b84db"></span><span data-i18n="legVein">Veins</span></li>
+    <li><span class="scc-swatch" style="background:#f2d14a"></span><span data-i18n="legNerve">Nerves</span></li>
+    <li><span class="scc-swatch" style="background:#9ca8b4"></span><span data-i18n="legMetal">Metal plates &amp; clips</span></li>
+  </ul>
 </div>
 
 <section class="vt-video" id="video" data-video="head-neck-scc"></section>
 
 <section id="case">
 <h2 data-i18n="caseH">The real case</h2>
-<p data-i18n="case1">In 2019 a woman aged 72 saw a surgeon about white patches on her gums. Over 18 months the patches spread, and part of them turned into cancer. In 2020 the gum beside her right back teeth was swollen. A small piece of tissue (biopsy) showed cancer, and a scan showed it had grown into the jaw bone.<sup class="cite"><a href="#ref-1">1</a></sup></p>
-<p data-i18n="case2">The team took out the right side of her lower jaw. They rebuilt it with bone from her left leg, and she had radiotherapy after surgery. Nine months later the new bone had taken well, and she could drink by mouth.<sup class="cite"><a href="#ref-1">1</a></sup></p>
-<p data-i18n="case3">Two years later a new cancer grew on the left side of her gum, and she needed another operation. This is why people who have had mouth cancer need regular checks for many years.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+<p data-i18n="case1">A man aged 78 had a 2 cm cancer on his left lower back gum. Scans showed it had grown into the jaw bone. It had also spread to lymph glands in his left neck.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+<p data-i18n="case2">Surgeons took out that part of the left jaw. They kept the jaw joint. In the same surgery, they cleared lymph glands in the left neck (levels I to V). They kept the main neck muscle, large vein, and shoulder nerve.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
+<p data-i18n="case3">They rebuilt the jaw with two pieces of right leg bone (fibula). Small metal plates held the bone in place. They joined its blood vessels to neck vessels so the bone lived. Later, he had X-ray and drug care to treat cancer. The new jaw healed well.<sup class="cite"><a href="#ref-1">1</a></sup></p>
 </section>
 
 <section id="clinical-images">
 <h2 data-i18n="clinH">Real photos, X-rays and scans from this case</h2>
-<p class="clinical-note" data-i18n="clinNote">These images are from the real patient. The authors published them openly. Each image keeps its own licence, given under it; it is not covered by the model licence.</p>
+<p class="clinical-note" data-i18n="clinNote">These images are from the real patient. The authors shared them openly. Each image keeps its own licence, shown below it. The model licence does not cover them.</p>
 <figure class="clin-fig" id="img-1">
-  <img src="/images/clinical/head-neck/scc/scc-before-surgery.jpg" width="750" height="510" loading="lazy" alt="Five panels: two photos inside the mouth showing swollen gum beside the right lower back teeth and a patch inside the right front gum, two microscope pictures, and a scan slice with a bright spot in the right side of the jaw." data-i18n-alt="img1Alt" data-labels="/images/clinical/head-neck/scc/scc-before-surgery.labels.json">
-  <figcaption><span data-i18n="img1"><b>Image 1. The cancer before surgery.</b> (A) Swollen gum beside the right lower back teeth (45 to 47). (B) A second patch on the inner side of the gum between 42 and 43. (C, D) Tissue samples under a microscope. (E) A scan (PET) shows the cancer in the right side of the jaw bone.</span>
-    <span class="credit">Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077, Figure 2. <a href="https://doi.org/10.7759/cureus.56077">doi.org/10.7759/cureus.56077</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. The journal states that consent was obtained or waived.</span></figcaption>
+  <img src="/images/clinical/head-neck/scc/yamamoto-fig1-preop.jpg" width="750" height="229" loading="lazy" alt="Mouth photo showing cancer on the left lower back gum, and a full-jaw X-ray showing bone loss around the back teeth." data-i18n-alt="img1Alt">
+  <figcaption><span data-i18n="img1"><b>Image 1. Before surgery.</b> (A) Cancer on the left lower gum beside missing back teeth. (B) Full-jaw X-ray showing bone loss in the left lower jaw.</span>
+    <span class="credit">Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073, Figure 1. <a href="https://doi.org/10.7759/cureus.96073">doi.org/10.7759/cureus.96073</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. Written informed consent was obtained by the authors.</span></figcaption>
 </figure>
 <figure class="clin-fig" id="img-2">
-  <img src="/images/clinical/head-neck/scc/scc-after-fibula.jpg" width="750" height="650" loading="lazy" alt="An X-ray of the whole mouth after surgery: a straight strip of leg bone runs up the right side of the jaw and along to the front teeth, held by small metal plates. Below, two photos inside the mouth nine months later." data-i18n-alt="img2Alt" data-labels="/images/clinical/head-neck/scc/scc-after-fibula.labels.json">
-  <figcaption><span data-i18n="img2"><b>Image 2. After surgery.</b> (A) An X-ray of the whole mouth one month after surgery. The leg bone runs from the right jaw joint along the jaw to the front teeth, in three pieces held by small metal plates. The 3D model copies this. (B, C) Inside the mouth nine months later.</span>
-    <span class="credit">Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077, Figure 3. <a href="https://doi.org/10.7759/cureus.56077">doi.org/10.7759/cureus.56077</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. The journal states that consent was obtained or waived.</span></figcaption>
+  <img src="/images/clinical/head-neck/scc/yamamoto-fig2-ct-nodes.jpg" width="750" height="346" loading="lazy" alt="Two CT slices from above: bone loss in the left lower jaw, and swollen lymph glands in the left neck." data-i18n-alt="img2Alt">
+  <figcaption><span data-i18n="img2"><b>Image 2. Scans of the jaw and neck.</b> (A) CT slice showing bone loss in the left lower jaw (arrow). (B) CT scan showing swollen lymph glands in the left neck (arrowheads).</span>
+    <span class="credit">Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073, Figure 2. <a href="https://doi.org/10.7759/cureus.96073">doi.org/10.7759/cureus.96073</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. Written informed consent was obtained by the authors.</span></figcaption>
+</figure>
+<figure class="clin-fig" id="img-3">
+  <img src="/images/clinical/head-neck/scc/yamamoto-fig4-vsp.jpg" width="750" height="466" loading="lazy" alt="Three planning views: 3D skull with two leg bone pieces, top-down check, and right leg bone cuts with lengths." data-i18n-alt="img3Alt" data-labels="/images/clinical/head-neck/scc/yamamoto-fig4-vsp.labels.json">
+  <figcaption><span data-i18n="img3"><b>Image 3. Computer plan.</b> (A) Plan to rebuild the left jaw with two leg bone pieces. The jaw joint stays. (B) Top-down outline check. (C) Right leg bone (fibula) cut plan: 46.2 mm and 30.0 mm pieces. 67.2 mm stays above the ankle.</span>
+    <span class="credit">Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073, Figure 4. <a href="https://doi.org/10.7759/cureus.96073">doi.org/10.7759/cureus.96073</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. Written informed consent was obtained by the authors.</span></figcaption>
+</figure>
+<figure class="clin-fig" id="img-4">
+  <img src="/images/clinical/head-neck/scc/yamamoto-fig8-opg.jpg" width="750" height="814" loading="lazy" alt="Two full-jaw X-rays: top before surgery; bottom one month later with two leg bone pieces, plates, and neck clips." data-i18n-alt="img4Alt" data-labels="/images/clinical/head-neck/scc/yamamoto-fig8-opg.labels.json">
+  <figcaption><span data-i18n="img4"><b>Image 4. X-rays before and after.</b> (A) Before surgery. (B) One month later: two right leg bone pieces sit on the left side. Small metal plates hold them below the jaw joint. Tiny clips sit in the left neck.</span>
+    <span class="credit">Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073, Figure 8. <a href="https://doi.org/10.7759/cureus.96073">doi.org/10.7759/cureus.96073</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. Written informed consent was obtained by the authors.</span></figcaption>
 </figure>
 </section>
 
 <section id="treatment">
-<h2 data-i18n="reconH">How the jaw is rebuilt</h2>
-<p data-i18n="recon1">When part of the jaw bone is removed, it is best replaced with living bone. Bone from the lower leg with its own blood supply (a fibula free flap) is the most common choice.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-3">3</a></sup> The fibula is the thin bone on the outer side of the lower leg. People can walk without its middle part, because the big leg bone (tibia) carries the weight.<sup class="cite"><a href="#ref-2">2</a></sup></p>
+<h2 data-i18n="reconH">Clearing the neck glands and rebuilding the jaw</h2>
+<p data-i18n="neck1">Mouth cancer can spread to lymph glands in the neck. When glands on one side swell, surgeons clear them (a neck dissection). In a sparing type III surgery, they keep the main neck muscle. They also keep the large vein and shoulder nerve.<sup class="cite"><a href="#ref-4">4</a></sup></p>
 <figure class="diagram">
-  <img src="/head-neck/diagrams/fibula-flap.svg" width="800" height="420" loading="lazy" alt="Diagram. Left: a lower leg with the middle of the fibula marked for removal with its artery and vein and an oval of skin. Right: the lower jaw drawn like an X-ray, with three pieces of fibula replacing the right side, held by small plates, and vessels running to the neck." data-i18n-alt="dg1Alt">
-  <figcaption data-i18n="dg1"><b>Diagram 1. Fibula free flap.</b> (A) The leg. 1 The middle part of the fibula is taken. 2 Its artery and veins come with it. 3 The top of the fibula stays, near the knee. 4 The bottom stays, near the ankle. 5 Skin over the bone can come too. (B) The jaw after rebuilding, drawn like the X-ray in Image 2 (patient’s right on the left). 1 Three pieces of fibula. 2 Small titanium plates and screws. 3 The vessels are joined to vessels in the neck. 4 The left teeth stay. 5 The skin lines the inside of the mouth. 6 The dashed line shows the jaw that was removed.</figcaption>
+  <img src="/head-neck/diagrams/neck-dissection.svg" width="800" height="420" loading="lazy" alt="Left neck diagram: five lymph gland zones marked 1 to 5, and the cleared neck with vein, nerve, and muscle kept." data-i18n-alt="dgNeckAlt">
+  <figcaption data-i18n="dgNeck"><b>Diagram 1. Neck lymph gland zones (left side).</b> (A) Levels I to V: 1 under chin and jaw. 2 upper neck. 3 mid neck. 4 lower neck. 5 back zone. (B) After surgery: 6 main vein. 7 neck artery. 8 shoulder nerve. The neck muscle is see-through to show behind it.<sup class="cite"><a href="#ref-4">4</a></sup></figcaption>
 </figure>
-<p data-i18n="reconB1">When the jaw bone stays and only soft tissue is removed (gum, cheek lining, floor of the mouth or tongue), a thin flap of skin from the forearm (radial forearm free flap) is often used instead.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup></p>
-<p data-i18n="reconB2">Surgeons fix bone with plates and screws in the same few steps each time. Diagram 3 shows them. <a href="/fixation/">See the steps in 3D</a>.<sup class="cite"><a href="#ref-11">11</a></sup></p>
+<p data-i18n="recon1">When surgeons take out jaw bone, living bone is the best fix. Bone from the lower leg (a fibula flap) is often used.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-3">3</a></sup> People can still walk because the thick leg bone holds their weight.<sup class="cite"><a href="#ref-2">2</a></sup></p>
 <figure class="diagram">
-  <img src="/head-neck/diagrams/radial-forearm-flap.svg" width="800" height="420" loading="lazy" alt="Diagram. Left: a forearm, palm up, with an oval of skin marked near the wrist over an artery and veins. Right: the roof of the mouth seen from below, with a skin flap stitched into a gap and its vessels running back towards the neck." data-i18n-alt="dgb1Alt">
-  <figcaption data-i18n="dgb1"><b>Diagram 2. Radial forearm free flap (soft tissue only).</b> (A) The forearm, palm up. 1 An oval of thin skin is taken from the wrist side. 2 The artery and veins that feed it come with it. 3 A skin vein can also be used. (B) One example: the flap stitched into a gap in the roof of the mouth, seen from below with the front teeth at the bottom. 4 The flap. 5 Its vessels run back to the neck.</figcaption>
+  <img src="/head-neck/diagrams/fibula-flap.svg" width="800" height="420" loading="lazy" alt="Right lower leg marked in two bone pieces with blood vessels, beside a jaw X-ray showing those pieces rebuilding the left jaw." data-i18n-alt="dg1Alt">
+  <figcaption data-i18n="dg1"><b>Diagram 2. Fibula free flap.</b> (A) Right lower leg. 1 Two pieces cut from the middle. 2 Blood vessels stay joined. 3 Top stays near the knee. 4 Bottom stays near the ankle (6.7 cm here). 5 Skin can come too. (B) Rebuilt jaw (left side on right). 1 Two leg bone pieces. 2 Small plates and screws. 3 Vessels joined in the neck. 4 Right side and front teeth. 5 Mouth skin flap. 6 Dashed line shows cut bone.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup></figcaption>
 </figure>
+<p data-i18n="reconB1">Sometimes the jaw bone stays intact and only soft parts are cut. This can be the gum, cheek, mouth floor, or tongue. Then a thin skin flap from the arm (radial forearm flap) is often used.<sup class="cite"><a href="#ref-5">5</a></sup><sup class="cite"><a href="#ref-6">6</a></sup></p>
 <figure class="diagram">
-  <img src="/fixation/diagrams/placing-steps.svg" width="800" height="450" loading="lazy" alt="Six numbered drawings of a plate and four screws going onto bone across a cut, from lining up to the last screw." data-i18n-alt="dgb2Alt">
-  <figcaption data-i18n="dgb2"><b>Diagram 3. How a plate and screws go in.</b> 1 The bone pieces are lined up. 2 The plate is bent to fit the bone. 3 A hole is drilled straight through the plate hole, with cooling water. 4 The depth of the hole is measured. 5 The first screw goes in. 6 The other holes are drilled and screwed.<sup class="cite"><a href="#ref-11">11</a></sup></figcaption>
+  <img src="/head-neck/diagrams/radial-forearm-flap.svg" width="800" height="420" loading="lazy" alt="Forearm palm up with a skin flap near the wrist, beside the roof of the mouth closed with a flap." data-i18n-alt="dgb1Alt">
+  <figcaption data-i18n="dgb1"><b>Diagram 3. Arm skin flap (soft tissue only).</b> (A) Forearm, palm up. 1 Thin skin near the wrist. 2 Artery and veins feeding it. 3 Extra skin vein. (B) Roof of the mouth from below. 4 Flap closing the gap. 5 Vessels run to the neck.<sup class="cite"><a href="#ref-5">5</a></sup><sup class="cite"><a href="#ref-6">6</a></sup></figcaption>
+</figure>
+<p data-i18n="reconB2">Surgeons fix bone with plates and screws in the same few steps each time. Diagram 4 shows them. <a href="/fixation/">See the steps in 3D</a>.<sup class="cite"><a href="#ref-12">12</a></sup></p>
+<figure class="diagram">
+  <img src="/fixation/diagrams/placing-steps.svg" width="800" height="450" loading="lazy" alt="Six numbered drawings showing a metal plate and four screws placed on bone across a cut." data-i18n-alt="dgb2Alt">
+  <figcaption data-i18n="dgb2"><b>Diagram 4. How a plate and screws go in.</b> 1 Line up bone pieces. 2 Bend plate to fit. 3 Drill straight through plate hole with cooling water. 4 Measure depth. 5 Place first screw. 6 Drill and place the other screws.<sup class="cite"><a href="#ref-12">12</a></sup></figcaption>
 </figure>
 </section>
 
 <section class="clin">
 <h2 data-i18n="clinicH">For clinicians: how this model was built</h2>
 <ul>
-  <li data-i18n="cl1">Case: gingival proliferative verrucous leukoplakia with malignant transformation. SCC of the right buccal gingiva 45–47 with a second focus on the lingual gingiva 42–43; PET showed mandibular invasion; right submandibular node. Right segmental mandibulectomy, left fibula free flap, adjuvant radiotherapy.<sup class="cite"><a href="#ref-1">1</a></sup></li>
-  <li data-i18n="cl2">Extent is taken from the one-month OPG (Image 2A), because the article gives no operative detail. The fibula runs from the right condylar region to the left incisor region in three segments: ramus, body and parasymphysis. There is no fixation at the upper end, which suggests disarticulation with the condyle removed; we modelled it that way. Brown class IIc.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup></li>
-  <li data-i18n="cl3">Model: cut between 31 and 32; teeth removed 41–47 and 31. Specimen 21.7 cm³; 106 mm from condyle to the anterior cut. Fibula in three segments (ramus 39 mm, body 62 mm, parasymphysis 30 mm, measured along the segment axes) joined by closing-wedge osteotomies: at each bend (54° at the angle, 40° at the parasymphysis) the cut faces meet on the plane that bisects the bend, the way the fibula is shaped in the standard technique and in open-source virtual planning software; the model keeps a 0.6 mm gap so the cuts stay visible.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-6">6</a></sup> Miniplates as on the OPG: two at the native bone junction, one between the anterior and body segments, an L-plate at the angle (24 screws; the two overlapping corner holes of the old L-plate are now one). Plates and screws follow the Vivatheca fixation standard (<a href="/fixation/">how plates and screws are placed</a>): 2.0 mm miniplates, 1.0 mm thick, with countersunk holes and monocortical 2.0 mm screws along the bone normal, at least two screws on each side of every junction.<sup class="cite"><a href="#ref-7">7</a></sup><sup class="cite"><a href="#ref-8">8</a></sup> Miniplate and reconstruction-plate fixation of fibula flaps are both in use; a meta-analysis found more plate-related complications with miniplates, while other series report fewer plate exposures with miniplates, so the evidence is mixed.<sup class="cite"><a href="#ref-9">9</a></sup><sup class="cite"><a href="#ref-10">10</a></sup></li>
-  <li data-i18n="cl4">Our choices: tumour 24 × 14 × 18 mm at 45–47 and 10 × 6 × 8 mm at 42–43 (sizes not published). The model leaves 8.5 mm of bone between the 42–43 focus and the anterior cut. The case used a left fibula; the model uses a right fibula mesh.</li>
+  <li data-i18n="cl1">Case: Yamamoto et al. 2025 (<em>Cureus</em>, CC BY 4.0) — 78-year-old male with left mandibular buccal gingival squamous cell carcinoma (20 × 15 mm, pT4aN3bM0, Stage IVB) invading cancellous bone toward the inferior alveolar canal. Gingival SCC may arise de novo or from oral potentially malignant disorders such as proliferative verrucous leukoplakia.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-7">7</a></sup> Surgery comprised left segmental mandibulectomy (90° CAD/CAM osteotomies sparing condyle and coronoid; Brown class I lateral defect), ipsilateral Type III modified radical neck dissection (levels I–V; 11/37 metastatic nodes including level IIA extranodal extension; SCM, IJV, and CN XI preserved), and rigid 2-segment right fibula free flap reconstruction followed by adjuvant chemoradiotherapy.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></li>
+  <li data-i18n="cl2">Osteotomies and donor fitting: Z-Anatomy left half-skull, mandible (cut at X = 0), neck muscles, vessels, cranial nerves, lymph nodes, and right donor <code>Fibula.r</code> (CC BY-SA 4.0) were fitted with a 3-seed CMA-ES rigid SE(3) solver (zero scaling; spread 0.0001 mm / 0.0003° across seeds). Fitted lengths: body 46.84 mm and ramus 30.57 mm (published VSP: 46.21 + 29.97 mm; 67.21 mm distal ankle spared). Bone margins on the Z-Anatomy mandible: 17.0 mm anterior and 27.8 mm posterior. Outer head silhouette: MakeHuman <code>base.obj</code> (CC0 1.0) with 3-pass clearance guard (100% of skeletal vertices contained).<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup></li>
+  <li data-i18n="cl3">Fixation hardware: generated with Vivatheca’s shared <code>tools/fixation/fixation.py</code>. Default matches postoperative OPG (Image 4B): five AO 2.0 mm 4-hole miniplates (<code>MINI_2_0</code>, paired at symphysis and angle plus single upper ramus plate; 20/20 monocortical screws engaged). Optional toggle (<code>option-recon-plate</code>) swaps in an 11-hole 2.4 mm locking reconstruction bar (<code>RECON_2_4</code>; 11/11 screws engaged). Evidence comparing miniplates and reconstruction bars in fibula flaps remains mixed across series.<sup class="cite"><a href="#ref-8">8</a></sup><sup class="cite"><a href="#ref-9">9</a></sup><sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup></li>
+  <li data-i18n="cl4">Modelling disclosures and simplifications: the case report omits specific recipient vessel names, so the model shows standard illustrative microsurgical anastomoses (peroneal artery → left facial artery, min bend radius 14.6 mm; peroneal vein → common facial vein, 12.4 mm) and a toggleable intraoral osteocutaneous skin paddle. Figure 7 (face photograph) and Figure 11 (commercial stock art) from PMC12676989 are excluded. All meshes are Draco-compressed (0.38 MB, 31 materials, 0 glTF-Validator errors).</li>
 </ul>
 </section>
 
 <section class="disclaimer">
   <h2 data-i18n="aboutH">About this model</h2>
   <p data-i18n="about1"><strong>Not yet clinically reviewed.</strong> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></p>
-  <p class="small" data-i18n="about2">Prototype. The model was made to match one published case, but it is not that person’s jaw. The disease is a simple shape. Where the article gives no number, our modelling choice is stated under “For clinicians”.</p>
-  <p class="small credit" data-i18n="credit">3D models: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: remeshed, cut, disease and metalwork added, recoloured. These models are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Diagrams: made by Vivatheca, same licence. 3D viewer: three.js (MIT licence). Font: Manrope (SIL Open Font Licence).</p>
+  <p class="small" data-i18n="about2">Prototype (v2.0). This model follows one real case, but it is not that man’s jaw or leg. The growth and neck glands are simple shapes. Our extra choices (such as neck vessel names) sit under “For clinicians”.</p>
+  <p class="small credit" data-i18n="credit">3D models: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0, which uses BodyParts3D, DBCLS, CC BY-SA 2.1 Japan) and MakeHuman <code>base.obj</code> (CC0 1.0). Changed: remeshed, cut, neck dissection clips, osteotomies, fixation metalwork, vascular anastomosis and skin paddle added, recoloured. These models are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Diagrams: made by Vivatheca, same licence. 3D viewer: Google <code>&lt;model-viewer&gt;</code> (Apache-2.0 licence). Font: Manrope (SIL Open Font Licence).</p>
 </section>
 
 <section class="refs">
 <details open>
   <summary><h2 data-i18n="sourcesH">Sources</h2></summary>
   <ol id="refs">
-    <li id="ref-1">Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077. <a href="https://doi.org/10.7759/cureus.56077">doi.org/10.7759/cureus.56077</a></li>
+    <li id="ref-1">Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073. <a href="https://doi.org/10.7759/cureus.96073">doi.org/10.7759/cureus.96073</a></li>
     <li id="ref-2">Hidalgo DA. Fibula free flap: a new method of mandible reconstruction. Plast Reconstr Surg. 1989;84(1):71-79. <a href="https://pubmed.ncbi.nlm.nih.gov/2734406/">pubmed.ncbi.nlm.nih.gov/2734406/</a></li>
     <li id="ref-3">Brown JS, Barry C, Ho M, Shaw R. A new classification for mandibular defects after oncological resection. Lancet Oncol. 2016;17(1):e23-e30. <a href="https://doi.org/10.1016/S1470-2045(15)00310-1">doi.org/10.1016/S1470-2045(15)00310-1</a></li>
-    <li id="ref-4">Soutar DS, Scheker LR, Tanner NS, McGregor IA. The radial forearm flap: a versatile method for intra-oral reconstruction. Br J Plast Surg. 1983;36(1):1-8. <a href="https://doi.org/10.1016/0007-1226(83)90002-4">doi.org/10.1016/0007-1226(83)90002-4</a></li>
-    <li id="ref-5">Soutar DS, McGregor IA. The radial forearm flap in intraoral reconstruction: the experience of 60 consecutive cases. Plast Reconstr Surg. 1986;78(1):1-8. <a href="https://doi.org/10.1097/00006534-198607000-00001">doi.org/10.1097/00006534-198607000-00001</a></li>
-    <li id="ref-6">Maisi S, Dominguez M, Gilong N, et al. In-house virtual surgical planning for mandibular reconstruction with fibula free flap: case series and literature review. Ann 3D Print Med. 2023;10:100109. Software: Slicer BoneReconstructionPlanner (open source, BSD-3). <a href="https://doi.org/10.1016/j.stlm.2023.100109">doi.org/10.1016/j.stlm.2023.100109</a></li>
-    <li id="ref-7">Champy M, Loddé JP, Schmitt R, Jaeger JH, Muster D. Mandibular osteosynthesis by miniature screwed plates via a buccal approach. J Maxillofac Surg. 1978;6(1):14-21. <a href="https://doi.org/10.1016/s0301-0503(78)80062-9">doi.org/10.1016/s0301-0503(78)80062-9</a></li>
-    <li id="ref-8">AO Foundation Technical Commission. Locking Reconstruction Plate 2.4 and Mini Plate 2.0 System (approved solution, 2014). Mini Plate 2.0: 1.0 to 2.0 mm thick, 2.0 mm screws. <a href="https://www.aofoundation.org/approved/approvedsolutionsfolder/2014/locking-reconstruction-plate-24-and-mini-plate-20-system">www.aofoundation.org/approved/approvedsolutionsfolder/2014/locking-reconstruction-plate-24-and-mini-plate-20-system</a></li>
-    <li id="ref-9">Sobti N, Ahmed KS, Polanco T, et al. Mini-plate versus reconstruction bar fixation for oncologic mandibular reconstruction with free fibula flaps: a systematic review and meta-analysis. J Plast Reconstr Aesthet Surg. 2022;75(8):2691-2701. <a href="https://doi.org/10.1016/j.bjps.2022.04.097">doi.org/10.1016/j.bjps.2022.04.097</a></li>
-    <li id="ref-10">Chang TY, Lai YS, Lin CY, et al. Plate-related complication and health-related quality of life after mandibular reconstruction by fibula flap with reconstruction plate or miniplate versus anterolateral thigh flap with reconstruction plate. Microsurgery. 2023;43(2):131-141. <a href="https://doi.org/10.1002/micr.30893">doi.org/10.1002/micr.30893</a></li>
-    <li id="ref-11">DePuy Synthes. MatrixMANDIBLE Preformed Reconstruction Plates: instructions for use, SE_530350 AE, 10/2015 (order of steps: line up the bone, contour and position the plate, drill the first hole at a right angle to the plate with irrigation, measure, insert the screw, then drill and place the others). <a href="https://ifu.depuysynthes.com/binary/org/DPY_SYN_EMEA/ifu_documents/CMF/MatrixMANDIBLE_Preformed_Reconstruction_Plates%20se_530350_AE_eng.pdf">ifu.depuysynthes.com/binary/org/DPY_SYN_EMEA/ifu_documents/CMF/MatrixMANDIBLE_Preformed_Reconstruction_Plates%20se_530350_AE_eng.pdf</a></li>
+    <li id="ref-4">Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758. <a href="https://doi.org/10.1001/archotol.128.7.751">doi.org/10.1001/archotol.128.7.751</a></li>
+    <li id="ref-5">Soutar DS, Scheker LR, Tanner NS, McGregor IA. The radial forearm flap: a versatile method for intra-oral reconstruction. Br J Plast Surg. 1983;36(1):1-8. <a href="https://doi.org/10.1016/0007-1226(83)90002-4">doi.org/10.1016/0007-1226(83)90002-4</a></li>
+    <li id="ref-6">Soutar DS, McGregor IA. The radial forearm flap in intraoral reconstruction: the experience of 60 consecutive cases. Plast Reconstr Surg. 1986;78(1):1-8. <a href="https://doi.org/10.1097/00006534-198607000-00001">doi.org/10.1097/00006534-198607000-00001</a></li>
+    <li id="ref-7">Muller S, Tilakaratne WM. Update from the 5th edition of the World Health Organization classification of head and neck tumors: tumours of the oral cavity and mobile tongue. Head Neck Pathol. 2022;16(1):54-62. <a href="https://doi.org/10.1007/s12105-021-01402-9">doi.org/10.1007/s12105-021-01402-9</a></li>
+    <li id="ref-8">Champy M, Loddé JP, Schmitt R, Jaeger JH, Muster D. Mandibular osteosynthesis by miniature screwed plates via a buccal approach. J Maxillofac Surg. 1978;6(1):14-21. <a href="https://doi.org/10.1016/s0301-0503(78)80062-9">doi.org/10.1016/s0301-0503(78)80062-9</a></li>
+    <li id="ref-9">AO Foundation Technical Commission. Locking Reconstruction Plate 2.4 and Mini Plate 2.0 System (approved solution, 2014). Mini Plate 2.0: 1.0 to 2.0 mm thick, 2.0 mm screws. <a href="https://www.aofoundation.org/approved/approvedsolutionsfolder/2014/locking-reconstruction-plate-24-and-mini-plate-20-system">www.aofoundation.org/approved/approvedsolutionsfolder/2014/locking-reconstruction-plate-24-and-mini-plate-20-system</a></li>
+    <li id="ref-10">Sobti N, Ahmed KS, Polanco T, et al. Mini-plate versus reconstruction bar fixation for oncologic mandibular reconstruction with free fibula flaps: a systematic review and meta-analysis. J Plast Reconstr Aesthet Surg. 2022;75(8):2691-2701. <a href="https://doi.org/10.1016/j.bjps.2022.04.097">doi.org/10.1016/j.bjps.2022.04.097</a></li>
+    <li id="ref-11">Chang TY, Lai YS, Lin CY, et al. Plate-related complication and health-related quality of life after mandibular reconstruction by fibula flap with reconstruction plate or miniplate versus anterolateral thigh flap with reconstruction plate. Microsurgery. 2023;43(2):131-141. <a href="https://doi.org/10.1002/micr.30893">doi.org/10.1002/micr.30893</a></li>
+    <li id="ref-12">DePuy Synthes. MatrixMANDIBLE Preformed Reconstruction Plates: instructions for use, SE_530350 AE, 10/2015. <a href="https://ifu.depuysynthes.com/binary/org/DPY_SYN_EMEA/ifu_documents/CMF/MatrixMANDIBLE_Preformed_Reconstruction_Plates%20se_530350_AE_eng.pdf">ifu.depuysynthes.com/binary/org/DPY_SYN_EMEA/ifu_documents/CMF/MatrixMANDIBLE_Preformed_Reconstruction_Plates%20se_530350_AE_eng.pdf</a></li>
   </ol>
 </details>
 </section>
 
-<p class="small" data-i18n="version">Version 1.0, 6 November 2026.</p>
+<p class="small" data-i18n="version">Version 2.0, 22 December 2026.</p>
 </main>
 <script src="ja.js"></script>
 <script src="vi.js"></script>
 <script src="/head-neck/i18n-engine.js"></script>
 <script src="/head-neck/theme.js"></script>
-<script src="/head-neck/vendor/three/three.min.js"></script>
-<script src="/head-neck/vendor/three/GLTFLoader.js"></script>
-<script src="/head-neck/vendor/three/DRACOLoader.js"></script>
-<script src="/head-neck/vendor/three/OrbitControls.js"></script>
-<script src="/head-neck/section.js"></script>
-<script src="/head-neck/case-viewer.js"></script>
+<script src="viewer.js"></script>
 <script src="/contact.js"></script>
 <script src="/model-page.js"></script>
 <script src="/fullscreen.js"></script>

@@ -5,7 +5,7 @@ import { disclaimerHref } from '../disclaimer-text';
 import { useI18n } from '../i18n/context';
 import { format } from '../i18n/dictionaries';
 import { plain, Ruby } from '../i18n/ruby';
-import { showPart, type ModelViewerElement } from '../model-parts';
+import { baseName, showPart, type ModelViewerElement } from '../model-parts';
 import { AfterHydration } from '../script-mount';
 import { currentReview } from '../models/reviews';
 import { FavouriteStar } from './quick';
@@ -56,11 +56,16 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     const el = viewer.current;
     if (!el || !ready) return;
     const onLoad = () => {
+      const names = new Set((el.model?.materials ?? []).map((m) => baseName(m.name)));
+      names.forEach((name) => showPart(el, name, true));
       (view.hide ?? []).forEach((name) => showPart(el, name, false));
       const hidden = hiddenLayersRef.current;
       layers.forEach((layer) => {
         if (hidden.includes(layer.key)) layer.materials.forEach((m) => showPart(el, m, false));
       });
+      el.cameraOrbit = view.orbit ?? spec.orbit ?? '0deg 75deg auto';
+      el.cameraTarget = view.target ?? spec.target ?? 'auto auto auto';
+      el.fieldOfView = view.fov ?? spec.fov ?? '30deg';
       setLoading(false);
       setFailed(false);
     };
@@ -69,13 +74,15 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     el.addEventListener('error', onError);
     if (el.loaded) onLoad();
     return () => { el.removeEventListener('load', onLoad); el.removeEventListener('error', onError); };
-  }, [ready, view, layers]);
+  }, [ready, view, layers, spec]);
 
   // Keep the chosen view in the address, so a bookmark or shared link opens on it.
   const choose = useCallback((i: number) => {
     const next = (i + spec.views.length) % spec.views.length;
     if (next === index) return;
-    setLoading(true);
+    const el = viewer.current;
+    // Only show loading spinner when switching to a different GLB file.
+    if (spec.views[next].glb !== spec.views[index].glb || !el?.loaded) setLoading(true);
     setIndex(next);
     setActivePreset(presets[0]?.id ?? '');
     try { history.replaceState(null, '', `/show?model=${slug}&view=${spec.views[next].id}`); } catch { /* ignore */ }
@@ -123,6 +130,7 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
       hiddenLayersRef.current = [];
       setHiddenLayers([]);
       layers.forEach((layer) => layer.materials.forEach((m) => showPart(el, m, true)));
+      (view.hide ?? []).forEach((name) => showPart(el, name, false));
     }
   };
   const toggleFull = () => {
@@ -140,7 +148,7 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     'camera-orbit': view.orbit ?? spec.orbit ?? '0deg 75deg auto',
     'camera-target': view.target ?? spec.target,
     ...(view.fov ?? spec.fov ? { 'field-of-view': view.fov ?? spec.fov } : {}),
-    'max-camera-orbit': 'auto auto 1.2m',
+    'max-camera-orbit': 'auto auto 1.6m',
     'shadow-intensity': '0.7',
     'environment-image': 'neutral',
     'interaction-prompt': 'none',

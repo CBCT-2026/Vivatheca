@@ -24,7 +24,7 @@ const SHOTS: Shot[] = [
   { name: 'dentigerous-cyst', path: '/dentigerous-cyst/index.html', kind: 'model-viewer' },
   { name: 'stainless-steel-crown', path: '/stainless-steel-crown/index.html', kind: 'model-viewer' },
   { name: 'orthognathic', path: '/orthognathic/index.html', kind: 'model-viewer' },
-  { name: 'head-neck-scc', path: '/head-neck/scc/index.html', kind: 'three' },
+  { name: 'head-neck-scc', path: '/head-neck/scc/index.html', kind: 'model-viewer' },
   { name: 'head-neck-ameloblastoma', path: '/head-neck/ameloblastoma/index.html', kind: 'three' },
   { name: 'head-neck-okc', path: '/head-neck/okc/index.html', kind: 'three' },
   { name: 'head-neck-mec', path: '/head-neck/mec/index.html', kind: 'three' },
@@ -54,8 +54,12 @@ for (const shot of SHOTS) {
     // A model added by this PR has no page on the base branch, so there is no "before" picture.
     test.skip(!res?.ok(), `${shot.path} is not on this branch (new model)`);
     test.skip(testInfo.config.updateSnapshots !== 'all' && !existsSync(testInfo.snapshotPath(`${shot.name}.png`)), 'no base-branch picture to compare (new model)');
+    const actualKind: Shot['kind'] =
+      shot.kind === 'model-viewer' && (await page.locator('model-viewer').count()) === 0
+        ? 'three'
+        : shot.kind;
     let target;
-    if (shot.kind === 'model-viewer') {
+    if (actualKind === 'model-viewer') {
       await steadyModelViewer(page);
       target = page.locator('model-viewer').first();
     } else {
@@ -67,7 +71,7 @@ for (const shot of SHOTS) {
     }
     // Pin the viewer to one fixed size, so a page layout change (a wider text column, a different
     // breakpoint) does not read as a model change. The check is about the model, not the page.
-    const box = shot.kind === 'model-viewer' ? target : page.locator('.viewer').first();
+    const box = actualKind === 'model-viewer' ? target : page.locator('.viewer').first();
     await box.evaluate((el: HTMLElement) => {
       Object.assign(el.style, { width: '960px', height: '600px', maxWidth: 'none', maxHeight: 'none', minHeight: '0', marginLeft: '0' });
     });

@@ -104,7 +104,7 @@ test('a static model page (periodontitis) and an app page (bone graft) both add 
 });
 
 test('a three.js page (head and neck case) captures its view and a CC BY model keeps its own licence', async ({ page }) => {
-  await page.goto('/head-neck/scc/index.html');
+  await page.goto('/head-neck/ameloblastoma/index.html');
   const panel = page.locator('.vt-share');
   await expect(panel.getByRole('button', { name: 'Draw on it' })).toBeVisible({ timeout: 30_000 });
   await page.waitForFunction(() => !!(document.querySelector('#viewer') as unknown as { vtView?: unknown } | null)?.vtView, null, { timeout: 60_000 });
@@ -120,9 +120,24 @@ test('a three.js page (head and neck case) captures its view and a CC BY model k
   await page.goto('/visit-pack');
   const sheet = page.locator('.vp-sheet');
   await expect(sheet.locator('.vp-pictures img')).toHaveCount(2);
-  await expect(sheet.getByRole('heading', { name: 'Cancer of the gum and jaw bone' })).toBeVisible();
+  await expect(sheet.getByRole('heading', { name: 'Ameloblastoma of the jaw' })).toBeVisible();
   await expect(sheet.locator('[data-vp-model="endodontic"]')).toContainText('CC BY 4.0');
   await expect(sheet.locator('[data-vp-model="endodontic"]')).not.toContainText('CC BY-SA');
+  await page.getByRole('button', { name: 'Empty the visit pack' }).click();
+});
+
+test('the SCC v2.0 model-viewer page adds a view with seven sources to the visit pack', async ({ page }) => {
+  await page.goto('/head-neck/scc/index.html');
+  const panel = page.locator('.vt-share');
+  await expect(panel.getByRole('button', { name: 'Draw on it' })).toBeVisible({ timeout: 30_000 });
+  await modelsLoaded(page);
+  await panel.getByRole('button', { name: 'Add view to visit pack' }).click();
+  await expect(panel.locator('.vt-status')).toHaveText('Added to the visit pack (1 of 4).', { timeout: 20_000 });
+
+  await page.goto('/visit-pack');
+  const sheet = page.locator('.vp-sheet');
+  await expect(sheet.getByRole('heading', { name: 'Cancer of the gum and jaw bone' })).toBeVisible();
+  await expect(sheet.locator('[data-vp-model="head-neck-scc"] .vp-sources li')).toHaveCount(7);
   await page.getByRole('button', { name: 'Empty the visit pack' }).click();
 });
 
