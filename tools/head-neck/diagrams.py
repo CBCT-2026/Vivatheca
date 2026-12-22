@@ -109,29 +109,39 @@ def fibula_svg():
     b = letter(24, 36, 'A') + letter(400, 36, 'B')
     ox, oy = 110, 40
     b += leg(ox, oy)
-    # removed middle part of the fibula (kept 6 cm at knee and ankle) shown highlighted
-    b += f'<path d="M{ox + 66},{oy + 95} C{ox + 70},{oy + 160} {ox + 78},{oy + 220} {ox + 80},{oy + 262}" stroke="{ART}" stroke-width="2.4" fill="none"/>'
-    b += f'<path d="M{ox + 62},{oy + 95} C{ox + 66},{oy + 160} {ox + 74},{oy + 220} {ox + 76},{oy + 262}" stroke="{VEIN}" stroke-width="2.4" fill="none"/>'
-    for y in (95, 262):
-        b += f'<line x1="{ox + 52}" y1="{oy + y}" x2="{ox + 96}" y2="{oy + y}" stroke="{MARK}" stroke-width="2.4" stroke-dasharray="5 4"/>'
-    b += f'<ellipse cx="{ox + 64}" cy="{oy + 185}" rx="20" ry="46" fill="none" stroke="{MARK}" stroke-width="2" stroke-dasharray="6 4"/>'
-    b += mark(60, 120, 1, ox + 70, oy + 150) + mark(60, 230, 2, ox + 66, oy + 200) + mark(300, 70, 3, ox + 120, oy + 50) + mark(300, 330, 4, ox + 84, oy + 300)
-    b += mark(300, 200, 5, ox + 64, oy + 185)
-    # B: the jaw after reconstruction, drawn like a panoramic X-ray (patient's right on the left)
-    left = 'M604,206 L720,206 C728,200 732,160 738,118 L748,114 C752,128 758,138 764,140 C768,120 772,100 776,94 L790,96 C792,140 790,230 788,268 C782,292 766,306 740,316 C690,330 640,336 604,338 Z'
-    ghost = 'M590,206 L474,206 C466,200 462,160 456,118 L446,114 C442,128 436,138 430,140 C426,120 422,100 418,94 L404,96 C402,140 404,230 406,268 C412,292 428,306 454,316 C504,330 554,336 590,338'
-    b += path(ghost, 'none', BONE_S, 1.6, 'stroke-dasharray="5 5"')
-    b += path(left, BONE, BONE_S)
-    b += teeth_row(608, 716, 206, n=6)
-    A, Bp, C, D = (606, 312), (522, 318), (436, 288), (420, 112)
-    b += seg(D, C, 26) + seg(C, Bp, 28) + seg(Bp, A, 28)
-    b += f'<path d="M462,288 Q530,282 596,296" stroke="{SKIN_S}" stroke-width="8" fill="none" stroke-linecap="round"/>'
-    b += f'<path d="M462,288 Q530,282 596,296" stroke="{SKIN}" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    b += plate_line([(590, 304), (626, 304)], 4) + plate_line([(590, 324), (626, 324)], 4)
-    b += plate_line([(500, 324), (546, 324)], 4) + plate_line([(426, 226), (432, 290), (470, 306)], 5)
-    b += f'<path d="M500,334 C496,360 480,380 452,396" stroke="{ART}" stroke-width="3" fill="none"/><path d="M490,334 C486,356 470,374 444,388" stroke="{VEIN}" stroke-width="3" fill="none"/>'
+    # Harvested middle part of right fibula: 67 mm ankle spared, two segments (46 + 30 mm)
+    b += f'<path d="M{ox + 66},{oy + 115} C{ox + 70},{oy + 165} {ox + 77},{oy + 210} {ox + 80},{oy + 245}" stroke="{ART}" stroke-width="2.6" fill="none"/>'
+    b += f'<path d="M{ox + 61},{oy + 115} C{ox + 65},{oy + 165} {ox + 72},{oy + 210} {ox + 75},{oy + 245}" stroke="{VEIN}" stroke-width="2.4" fill="none"/>'
+    for y in (122, 198, 246):
+        b += f'<line x1="{ox + 52}" y1="{oy + y}" x2="{ox + 96}" y2="{oy + y}" stroke="{MARK}" stroke-width="2.2" stroke-dasharray="5 4"/>'
+    b += f'<ellipse cx="{ox + 64}" cy="{oy + 165}" rx="18" ry="34" fill="none" stroke="{MARK}" stroke-width="2" stroke-dasharray="6 4"/>'
+    b += mark(60, 148, 1, ox + 70, oy + 160) + mark(60, 224, 2, ox + 66, oy + 205) + mark(300, 74, 3, ox + 115, oy + 58) + mark(300, 318, 4, ox + 84, oy + 292)
+    b += mark(300, 182, 5, ox + 64, oy + 165)
+    # B: jaw after reconstruction, drawn like a panoramic X-ray (patient's right intact on left, rebuilt left on right)
+    right_jaw = 'M590,206 L474,206 C466,200 462,160 456,118 L446,114 C442,128 436,138 430,140 C426,120 422,100 418,94 L404,96 C402,140 404,230 406,268 C412,292 428,306 454,316 C504,330 554,336 590,338 Z'
+    # Retained anterior left symphysis (teeth 31-33) + spared left condyle & coronoid stump
+    front_left = 'M590,206 L640,206 L640,328 C622,334 606,337 590,338 Z'
+    upper_left = 'M734,190 L740,122 L750,116 C754,130 760,140 766,142 C770,122 774,102 778,96 L792,98 C794,132 792,168 788,196 Z'
+    ghost_cut = 'M640,206 L722,206 L734,190 L788,196 C784,238 776,264 762,282 C734,308 690,324 640,328'
+    b += path(ghost_cut, 'none', BONE_S, 1.6, 'stroke-dasharray="5 5"')
+    b += path(right_jaw, BONE, BONE_S)
+    b += path(front_left, BONE, BONE_S)
+    b += path(upper_left, BONE, BONE_S)
+    b += teeth_row(478, 636, 206, n=10, gap=2.5)
+    # Two rigid right fibula segments: 46.2 mm body (A->B) + 30.0 mm ramus (B->C)
+    A, Bp, C = (640, 314), (734, 286), (766, 192)
+    b += seg(A, Bp, 26) + seg(Bp, C, 24)
+    # Intraoral skin paddle
+    b += f'<path d="M644,296 Q692,284 728,274" stroke="{SKIN_S}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    b += f'<path d="M644,296 Q692,284 728,274" stroke="{SKIN}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    # Paired 2.0 mm miniplates at symphysis & angle, single plate at upper ramus
+    b += plate_line([(622, 304), (660, 304)], 4) + plate_line([(622, 323), (660, 323)], 4)
+    b += plate_line([(712, 286), (746, 266)], 4) + plate_line([(718, 302), (754, 280)], 4)
+    b += plate_line([(758, 172), (768, 212)], 4)
+    # Pedicle vessels descending to left neck
+    b += f'<path d="M704,302 C714,334 726,362 742,390" stroke="{ART}" stroke-width="3" fill="none"/><path d="M694,304 C704,336 716,364 732,392" stroke="{VEIN}" stroke-width="3" fill="none"/>'
     b += letter(404, 412, 'R') + letter(772, 412, 'L')
-    b += mark(470, 60, 1, 426, 170) + mark(560, 390, 2, 523, 324) + mark(400, 370, 3, 448, 392) + mark(700, 150, 4, 680, 190) + mark(540, 240, 5, 530, 285) + mark(640, 80, 6, 452, 118)
+    b += mark(702, 62, 1, 748, 224) + mark(632, 390, 2, 642, 326) + mark(774, 368, 3, 738, 386) + mark(520, 146, 4, 535, 186) + mark(674, 240, 5, 686, 282) + mark(590, 74, 6, 704, 206)
     return svg(800, 420, b)
 
 
@@ -282,6 +292,58 @@ def okc_svg():
     return svg(800, 580, b)
 
 
-for name, fn in (('fibula-flap', fibula_svg), ('radial-forearm-flap', rfff_svg), ('ameloblastoma-plate', amelo_svg), ('palate-cover-plate', mec_svg), ('okc-treatments', okc_svg)):
+def neck_dissection_svg():
+    """Wordless left lateral neck diagram showing cervical lymph node levels I-V and
+    the three preserved structures of a Type III modified radical neck dissection (SCM, IJV, CN XI)."""
+    b = letter(24, 36, 'A') + letter(416, 36, 'B')
+    # Shared left profile silhouette helper (jaw + neck + clavicle)
+    def profile(ox):
+        s = path(
+            f'M{ox + 60},58 L{ox + 260},58 C{ox + 295},92 {ox + 298},168 {ox + 292},232 '
+            f'C{ox + 290},290 {ox + 318},330 {ox + 356},356 L{ox + 44},356 '
+            f'C{ox + 72},312 {ox + 78},248 {ox + 74},188 L{ox + 42},174 C{ox + 26},162 {ox + 28},136 {ox + 42},120 Z',
+            '#f4f7f9', '#94a3b8', 1.6
+        )
+        # Jaw outline
+        s += path(
+            f'M{ox + 38},138 C{ox + 66},168 {ox + 122},174 {ox + 168},158 L{ox + 178},92 L{ox + 194},92 '
+            f'L{ox + 188},168 C{ox + 182},184 {ox + 166},190 {ox + 132},192 C{ox + 90},194 {ox + 58},182 {ox + 38},166 Z',
+            BONE, BONE_S, 1.5
+        )
+        # Clavicle base bar
+        s += path(f'M{ox + 46},336 C{ox + 122},322 {ox + 228},322 {ox + 322},338 L{ox + 320},354 C{ox + 226},340 {ox + 122},340 {ox + 46},354 Z', BONE, BONE_S, 1.5)
+        return s
+
+    # Panel A: Cervical lymph node levels I-V (shaded zones)
+    b += profile(16)
+    b += path('M88,186 L154,186 L158,214 L98,216 Z', '#fde68a', '#b45309', 1.5)  # I
+    b += path('M176,162 L236,158 L228,224 L168,224 Z', '#fca5a5', '#991b1b', 1.5)  # II
+    b += path('M166,226 L226,226 L218,278 L158,278 Z', '#fdba74', '#9a3412', 1.5)  # III
+    b += path('M156,280 L216,280 L210,326 L152,326 Z', '#93c5fd', '#1d4ed8', 1.5)  # IV
+    b += path('M238,188 L278,200 L306,322 L222,322 Z', '#c4b5fd', '#5b21b6', 1.5)  # V
+    # Small metastatic nodes inside levels IB/IIA/III/IV/VB
+    for nx, ny, r in ((128, 200, 6), (200, 190, 9), (192, 250, 7), (186, 302, 6), (260, 276, 6)):
+        b += f'<circle cx="{nx}" cy="{ny}" r="{r}" fill="#8a1f2b" stroke="#fff" stroke-width="1.2"/>'
+    b += mark(66, 206, 1, 118, 200) + mark(150, 118, 2, 196, 184) + mark(120, 256, 3, 180, 252)
+    b += mark(106, 306, 4, 174, 302) + mark(320, 240, 5, 268, 264)
+
+    # Panel B: Type III MRND — nodes cleared, SCM + IJV + CN XI preserved
+    ox = 412
+    b += profile(ox)
+    # Internal jugular vein (blue) and carotid artery (red)
+    b += path(f'M{ox + 178},128 L{ox + 190},128 L{ox + 180},332 L{ox + 166},332 Z', VEIN, '#1e3a8a', 1.2)
+    b += path(f'M{ox + 160},134 L{ox + 169},134 L{ox + 162},332 L{ox + 153},332 Z', ART, '#7f1d1d', 1.2)
+    # Translucent SCM ribbon (preserved)
+    b += path(f'M{ox + 216},134 L{ox + 244},140 L{ox + 132},332 L{ox + 104},326 Z', '#d97777', '#7f1d1d', 1.5, 'fill-opacity="0.48"')
+    # Spinal accessory nerve CN XI (preserved yellow curve across posterior triangle)
+    b += f'<path d="M{ox + 206},144 C{ox + 232},186 {ox + 258},238 {ox + 286},304" stroke="#eab308" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    # Tiny titanium hemoclips marking cleared bed
+    for cx, cy in ((ox + 132, 206), (ox + 150, 224), (ox + 194, 212), (ox + 196, 264), (ox + 236, 248)):
+        b += f'<line x1="{cx - 4}" y1="{cy - 2}" x2="{cx + 4}" y2="{cy + 2}" stroke="{METAL_S}" stroke-width="2.2" stroke-linecap="round"/>'
+    b += mark(ox + 92, 246, 6, ox + 154, 276) + mark(ox + 306, 152, 7, ox + 184, 174) + mark(ox + 318, 264, 8, ox + 260, 244)
+    return svg(800, 420, b)
+
+
+for name, fn in (('fibula-flap', fibula_svg), ('neck-dissection', neck_dissection_svg), ('radial-forearm-flap', rfff_svg), ('ameloblastoma-plate', amelo_svg), ('palate-cover-plate', mec_svg), ('okc-treatments', okc_svg)):
     open(os.path.join(OUT, name + '.svg'), 'w').write(fn())
     print('wrote', name)

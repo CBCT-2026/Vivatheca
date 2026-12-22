@@ -1097,56 +1097,54 @@ window.VT_VIDEOS = {
  },
  "head-neck-scc": {
   "sources": [
-   "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077. https://doi.org/10.7759/cureus.56077",
+   "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073. https://doi.org/10.7759/cureus.96073",
+   "Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758. https://doi.org/10.1001/archotol.128.7.751",
    "Hidalgo DA. Fibula free flap: a new method of mandible reconstruction. Plast Reconstr Surg. 1989;84(1):71-79. https://pubmed.ncbi.nlm.nih.gov/2734406/"
   ],
   "en": {
    "title": "Mouth cancer in the lower jaw: one real case",
-   "seconds": 33,
+   "seconds": 29,
    "lines": [
     {
-     "text": "This model follows one real, published case.",
+     "text": "This model follows one published case of mouth cancer.",
      "cite": [
       1
      ]
     },
     {
-     "text": "A woman aged 72 had a cancer on her right lower gum, and it had grown into the bone.",
+     "text": "Cancer grew into the left lower jaw and spread to neck lymph glands.",
      "cite": [
       1
      ]
     },
     {
-     "text": "Surgeons took out the right side of her lower jaw in one piece, with its 8 teeth.",
+     "text": "Surgeons removed that jaw segment with a clear safety margin.",
      "cite": [
       1
      ]
     },
     {
-     "text": "This left a large gap.",
-     "cite": []
-    },
-    {
-     "text": "They rebuilt the jaw with bone from her leg (fibula).",
+     "text": "They cleared the left neck glands while keeping the main muscle, vein, and shoulder nerve.",
      "cite": [
       1,
       2
      ]
     },
     {
-     "text": "Surgeons join its blood vessels to vessels in the neck, so the bone stays alive.",
+     "text": "Two straight pieces of right leg bone rebuilt the jaw.",
      "cite": [
-      2
+      1,
+      3
      ]
     },
     {
-     "text": "Nine months later the new bone had taken well.",
+     "text": "Its vessels join neck vessels so the bone stays alive.",
      "cite": [
-      1
+      3
      ]
     },
     {
-     "text": "If you have had mouth cancer, you need regular checks for many years.",
+     "text": "Regular checks follow mouth cancer treatment for many years.",
      "cite": [
       1
      ]
@@ -1158,48 +1156,45 @@ window.VT_VIDEOS = {
    "seconds": 41,
    "lines": [
     {
-     "text": "この{模型|もけい}は、{論文|ろんぶん}で{発表|はっぴょう}された{実際|じっさい}の{一例|いちれい}をもとにしています。",
+     "text": "この{模型|もけい}は、{公開|こうかい}された{口|くち}のがんの{一例|いちれい}をもとにしています。",
      "cite": [
       1
      ]
     },
     {
-     "text": "72{歳|さい}の{女性|じょせい}の{右下|みぎした}の{歯|は}ぐきにがんができ、{骨|ほね}まで{広|ひろ}がっていました。",
+     "text": "{左|ひだり}の{下|した}あごの{骨|ほね}と{首|くび}のリンパ{節|せつ}にがんが{広|ひろ}がっていました。",
      "cite": [
       1
      ]
     },
     {
-     "text": "{手術|しゅじゅつ}で、{下|した}あごの{右側|みぎがわ}を、{歯|は}8{本|ほん}といっしょに{取|と}りました。",
+     "text": "{外科医|げかい}は{安全|あんぜん}のための{余白|よはく}をつけて、あごの{骨|ほね}を{取|と}りました。",
      "cite": [
       1
      ]
     },
     {
-     "text": "{大|おお}きなすき{間|ま}ができます。",
-     "cite": []
-    },
-    {
-     "text": "{足|あし}の{骨|ほね}（ひ{骨|こつ}）で、あごを{作|つく}り{直|なお}しました。",
+     "text": "{主|おも}な{筋肉|きんにく}や{静脈|じょうみゃく}・{肩|かた}の{神経|しんけい}は{残|のこ}し、{左|ひだり}{首|くび}のリンパ{節|せつ}を{取|と}りました。",
      "cite": [
       1,
       2
      ]
     },
     {
-     "text": "{骨|ほね}の{血管|けっかん}を{首|くび}の{血管|けっかん}につなぐので、{骨|ほね}は{生|い}きたままです。",
+     "text": "{右足|みぎあし}の{細|ほそ}い{骨|ほね}（ひ{骨|こつ}）2{本|ほん}で、あごを{作|つく}り{直|なお}しました。",
      "cite": [
-      2
+      1,
+      3
      ]
     },
     {
-     "text": "9か{月|げつ}{後|ご}、{新|あたら}しい{骨|ほね}はよくついていました。",
+     "text": "{骨|ほね}が{生|い}き{続|つづ}けるように、{血管|けっかん}を{首|くび}の{血管|けっかん}につなぎます。",
      "cite": [
-      1
+      3
      ]
     },
     {
-     "text": "{口|くち}のがんの{後|あと}は、{長|なが}い{間|あいだ}、{定期的|ていきてき}な{検査|けんさ}が{必要|ひつよう}です。",
+     "text": "{口|くち}のがんの{治療|ちりょう}の{後|あと}は、{長|なが}い{間|あいだ}、{定期的|ていきてき}な{検査|けんさ}が{必要|ひつよう}です。",
      "cite": [
       1
      ]

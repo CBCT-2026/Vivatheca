@@ -1,164 +1,197 @@
 {
  "slug": "head-neck-scc",
  "models": {
-  "m": "/head-neck/models/scc-case.glb"
+  "m": "/head-neck/models/scc-v2.glb"
  },
  "style": {
-  "^margin": {
-   "opacity": 0.18
+  "^margin$": {
+   "opacity": 0.24
   },
-  "^excised": {
-   "opacity": 0.55
+  "^skull$": {
+   "color": "#ddd1b8"
   },
-  "^mucosa$": {
-   "opacity": 0.4
+  "^mandible$": {
+   "color": "#d6c19c"
   },
-  "^cover_plate": {
-   "opacity": 0.45
-  },
-  "^fibula": {
-   "color": "#c8a47a"
+  "^spine_clavicle$": {
+   "color": "#d4c3a4"
   }
  },
  "anchors": {
+  "focus": {
+   "node": "^specimen_bone$",
+   "at": [
+    0.5,
+    0.35,
+    0.45
+   ]
+  },
   "lesion": {
    "node": "^lesion$",
    "at": [
-    0.5,
     0.6,
+    0.55,
+    0.55
+   ]
+  },
+  "nodes": {
+   "node": "^nodes_positive$",
+   "at": [
+    0.6,
+    0.55,
     0.5
    ]
   },
   "specimen": {
-   "node": "^specimen_bone",
+   "node": "^specimen_bone$",
    "at": [
-    0.3,
+    0.6,
     0.5,
-    0.6
+    0.55
+   ]
+  },
+  "ijv": {
+   "node": "^vein$",
+   "at": [
+    0.6,
+    0.48,
+    0.45
    ]
   },
   "fibula": {
-   "node": "^fibula",
+   "node": "^fibula$",
    "at": [
-    0.3,
-    0.5,
-    0.6
+    0.65,
+    0.22,
+    0.72
    ]
   },
-  "plate": {
-   "node": "^plate$",
+  "anast": {
+   "node": "^pedicle_artery$",
    "at": [
-    0.5,
-    0.5,
-    0.9
+    0.55,
+    0.55,
+    0.45
    ]
   }
  },
  "scenes": {
   "pre": {
    "from": [
-    -60,
-    14,
-    4.2
+    52,
+    4,
+    2.95
    ],
    "to": [
-    -48,
-    14,
-    4.2
+    64,
+    4,
+    2.95
    ],
    "chip": "pre",
-   "hide": "^margin|^excised|(fibula|plate|screws|prf|cover_plate|dressing|free_flap|obturator)",
+   "hide": "^(ghost_head|scm|normal_mandible|normal_teeth|nodes_stage0_only|option-recon-plate|margin|neck_clips|fibula|plate|screw|pedicle_artery|pedicle_vein|skin_paddle)$",
    "labels": [
     [
      "lesion",
-     "r",
+     "l",
      230
+    ],
+    [
+     "nodes",
+     "r",
+     560
     ]
    ]
   },
   "op": {
    "from": [
-    -48,
-    14,
-    4.2
+    64,
+    4,
+    2.95
    ],
    "to": [
-    -38,
-    14,
-    4.2
+    50,
+    6,
+    2.95
    ],
    "chip": "op",
-   "hide": "^margin|(fibula|plate|screws|prf|cover_plate|dressing|free_flap|obturator)",
+   "hide": "^(ghost_head|scm|normal_mandible|normal_teeth|nodes_stage0_only|option-recon-plate|neck_clips|fibula|plate|screw|pedicle_artery|pedicle_vein|skin_paddle)$",
    "lift": {
-    "match": "^(specimen|extracted|lesion|removed|excised|margin|root_tips)",
-    "dy": 0.03
+    "match": "^(specimen_bone|specimen_teeth|lesion|margin|ian_resected)$",
+    "dy": 0.022
    },
    "labels": [
     [
      "specimen",
      "l",
-     230
+     225
     ]
    ]
   },
-  "post": {
+  "neck": {
    "from": [
-    -38,
-    14,
-    4.2
+    50,
+    6,
+    2.75
    ],
    "to": [
-    -30,
-    14,
-    4.2
+    68,
+    2,
+    2.65
    ],
-   "chip": "post",
-   "hide": "^(specimen|extracted|lesion|removed|excised|margin|root_tips)|(fibula|plate|screws|prf|cover_plate|dressing|free_flap|obturator)",
-   "labels": []
+   "chip": "neck",
+   "hide": "^(ghost_head|scm|normal_mandible|normal_teeth|nodes_stage0_only|option-recon-plate|specimen_bone|specimen_teeth|lesion|margin|ian_resected|nodes_positive|nodes_normal|submandibular_gland|fibula|plate|screw|pedicle_artery|pedicle_vein|skin_paddle)$",
+   "labels": [
+    [
+     "ijv",
+     "r",
+     545
+    ]
+   ]
   },
   "recon": {
    "from": [
-    -30,
-    14,
-    4.2
+    68,
+    2,
+    2.65
    ],
    "to": [
-    -42,
-    18,
-    4.2
+    52,
+    5,
+    2.7
    ],
    "chip": "recon",
-   "hide": "^(specimen|extracted|lesion|removed|excised|margin|root_tips)",
+   "hide": "^(ghost_head|scm|normal_mandible|normal_teeth|nodes_stage0_only|option-recon-plate|specimen_bone|specimen_teeth|lesion|margin|ian_resected|nodes_positive|nodes_normal|submandibular_gland)$",
    "labels": [
     [
      "fibula",
      "l",
-     560
+     240
     ],
     [
-     "plate",
+     "anast",
      "r",
-     230
+     555
     ]
    ]
   },
   "end": {
    "from": [
-    -42,
-    18,
-    4.2
+    52,
+    5,
+    2.7
    ],
    "to": [
-    -62,
-    20,
-    4.5360000000000005
+    42,
+    8,
+    2.95
    ],
    "chip": "recon",
-   "hide": "^(specimen|extracted|lesion|removed|excised|margin|root_tips)"
+   "hide": "^(ghost_head|scm|normal_mandible|normal_teeth|nodes_stage0_only|option-recon-plate|specimen_bone|specimen_teeth|lesion|margin|ian_resected|nodes_positive|nodes_normal|submandibular_gland)$"
   }
  },
  "sources": [
-  "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative verrucous leukoplakia presenting as a ring around the collar and cancer: a case report. Cureus. 2024;16(3):e56077. https://doi.org/10.7759/cureus.56077",
+  "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite design of in-house manufactured patient-specific instruments for precision mandibular reconstruction using fibula free flap. Cureus. 2025;17(11):e96073. https://doi.org/10.7759/cureus.96073",
+  "Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758. https://doi.org/10.1001/archotol.128.7.751",
   "Hidalgo DA. Fibula free flap: a new method of mandible reconstruction. Plast Reconstr Surg. 1989;84(1):71-79. https://pubmed.ncbi.nlm.nih.gov/2734406/"
  ],
  "en": {
@@ -166,7 +199,7 @@
   "chips": {
    "pre": "1 · Before surgery",
    "op": "2 · What is removed",
-   "post": "3 · After removal",
+   "neck": "3 · Neck lymph glands",
    "recon": "4 · Rebuilding"
   },
   "labels": {
@@ -174,17 +207,25 @@
     "Cancer",
     "squamous cell carcinoma"
    ],
+   "nodes": [
+    "Neck glands",
+    "lymph nodes with cancer"
+   ],
    "specimen": [
     "Bone removed",
-    "with 8 teeth"
+    "with safety margin"
+   ],
+   "ijv": [
+    "Main neck vein",
+    "kept intact"
    ],
    "fibula": [
     "Leg bone",
-    "fibula"
+    "fibula, 2 pieces"
    ],
-   "plate": [
-    "Titanium plate",
-    ""
+   "anast": [
+    "Blood vessels",
+    "joined to neck vessels"
    ]
   },
   "paragraphs": [
@@ -192,13 +233,13 @@
     "scene": "pre",
     "sentences": [
      {
-      "text": "This model follows one real, published case.",
+      "text": "This model follows one published case of mouth cancer.",
       "cite": [
        1
       ]
      },
      {
-      "text": "A woman aged 72 had a cancer on her right lower gum, and it had grown into the bone.",
+      "text": "Cancer grew into the left lower jaw and spread to neck lymph glands.",
       "cite": [
        1
       ]
@@ -209,7 +250,7 @@
     "scene": "op",
     "sentences": [
      {
-      "text": "Surgeons took out the right side of her lower jaw in one piece, with its 8 teeth.",
+      "text": "Surgeons removed that jaw segment with a clear safety margin.",
       "cite": [
        1
       ]
@@ -217,11 +258,14 @@
     ]
    },
    {
-    "scene": "post",
+    "scene": "neck",
     "sentences": [
      {
-      "text": "This left a large gap.",
-      "cite": []
+      "text": "They cleared the left neck glands while keeping the main muscle, vein, and shoulder nerve.",
+      "cite": [
+       1,
+       2
+      ]
      }
     ]
    },
@@ -229,17 +273,16 @@
     "scene": "recon",
     "sentences": [
      {
-      "text": "They rebuilt the jaw with bone from her leg (fibula).",
+      "text": "Two straight pieces of right leg bone rebuilt the jaw.",
       "cite": [
        1,
-       2
-      ],
-      "tts": "They rebuilt the jaw with bone from her leg, the fibula."
+       3
+      ]
      },
      {
-      "text": "Surgeons join its blood vessels to vessels in the neck, so the bone stays alive.",
+      "text": "Its vessels join neck vessels so the bone stays alive.",
       "cite": [
-       2
+       3
       ]
      }
     ]
@@ -248,13 +291,7 @@
     "scene": "end",
     "sentences": [
      {
-      "text": "Nine months later the new bone had taken well.",
-      "cite": [
-       1
-      ]
-     },
-     {
-      "text": "If you have had mouth cancer, you need regular checks for many years.",
+      "text": "Regular checks follow mouth cancer treatment for many years.",
       "cite": [
        1
       ]
@@ -268,25 +305,33 @@
   "chips": {
    "pre": "1 · {手術|しゅじゅつ}の{前|まえ}",
    "op": "2 · {取|と}るところ",
-   "post": "3 · {取|と}ったあと",
+   "neck": "3 · {首|くび}のリンパ{節|せつ}",
    "recon": "4 · {治|なお}す"
   },
   "labels": {
    "lesion": [
     "がん",
-    "{扁平|へんぺい}{上皮|じょうひ}がん"
+    "{口|くち}のがん"
+   ],
+   "nodes": [
+    "リンパ{節|せつ}",
+    "はれたリンパ{節|せつ}"
    ],
    "specimen": [
     "{取|と}る{骨|ほね}",
-    "{歯|は}8{本|ほん}といっしょに"
+    "{安全|あんぜん}{域|いき}をふくむ"
+   ],
+   "ijv": [
+    "{首|くび}の{静脈|じょうみゃく}",
+    "{残|のこ}す"
    ],
    "fibula": [
     "{足|あし}の{骨|ほね}",
-    "ひ{骨|こつ}"
+    "ひ{骨|こつ}・2{本|ほん}"
    ],
-   "plate": [
-    "チタンのプレート",
-    ""
+   "anast": [
+    "{血管|けっかん}",
+    "つなぎ{目|め}"
    ]
   },
   "paragraphs": [
@@ -294,17 +339,16 @@
     "scene": "pre",
     "sentences": [
      {
-      "text": "この{模型|もけい}は、{論文|ろんぶん}で{発表|はっぴょう}された{実際|じっさい}の{一例|いちれい}をもとにしています。",
+      "text": "この{模型|もけい}は、{公開|こうかい}された{口|くち}のがんの{一例|いちれい}をもとにしています。",
       "cite": [
        1
       ]
      },
      {
-      "text": "72{歳|さい}の{女性|じょせい}の{右下|みぎした}の{歯|は}ぐきにがんができ、{骨|ほね}まで{広|ひろ}がっていました。",
+      "text": "{左|ひだり}の{下|した}あごの{骨|ほね}と{首|くび}のリンパ{節|せつ}にがんが{広|ひろ}がっていました。",
       "cite": [
        1
-      ],
-      "tts": "ななじゅうにさいの、じょせいの、みぎしたの、はぐきに、がんができ、ほねまで、ひろがっていました。"
+      ]
      }
     ]
    },
@@ -312,20 +356,22 @@
     "scene": "op",
     "sentences": [
      {
-      "text": "{手術|しゅじゅつ}で、{下|した}あごの{右側|みぎがわ}を、{歯|は}8{本|ほん}といっしょに{取|と}りました。",
+      "text": "{外科医|げかい}は{安全|あんぜん}のための{余白|よはく}をつけて、あごの{骨|ほね}を{取|と}りました。",
       "cite": [
        1
-      ],
-      "tts": "しゅじゅつで、したあごの、みぎがわを、は、はっぽんと、いっしょに、とりました。"
+      ]
      }
     ]
    },
    {
-    "scene": "post",
+    "scene": "neck",
     "sentences": [
      {
-      "text": "{大|おお}きなすき{間|ま}ができます。",
-      "cite": []
+      "text": "{主|おも}な{筋肉|きんにく}や{静脈|じょうみゃく}・{肩|かた}の{神経|しんけい}は{残|のこ}し、{左|ひだり}{首|くび}のリンパ{節|せつ}を{取|と}りました。",
+      "cite": [
+       1,
+       2
+      ]
      }
     ]
    },
@@ -333,17 +379,16 @@
     "scene": "recon",
     "sentences": [
      {
-      "text": "{足|あし}の{骨|ほね}（ひ{骨|こつ}）で、あごを{作|つく}り{直|なお}しました。",
+      "text": "{右足|みぎあし}の{細|ほそ}い{骨|ほね}（ひ{骨|こつ}）2{本|ほん}で、あごを{作|つく}り{直|なお}しました。",
       "cite": [
        1,
-       2
-      ],
-      "tts": "あしの、ほね、ひこつで、あごを、つくりなおしました。"
+       3
+      ]
      },
      {
-      "text": "{骨|ほね}の{血管|けっかん}を{首|くび}の{血管|けっかん}につなぐので、{骨|ほね}は{生|い}きたままです。",
+      "text": "{骨|ほね}が{生|い}き{続|つづ}けるように、{血管|けっかん}を{首|くび}の{血管|けっかん}につなぎます。",
       "cite": [
-       2
+       3
       ]
      }
     ]
@@ -352,14 +397,7 @@
     "scene": "end",
     "sentences": [
      {
-      "text": "9か{月|げつ}{後|ご}、{新|あたら}しい{骨|ほね}はよくついていました。",
-      "cite": [
-       1
-      ],
-      "tts": "きゅうかげつごに、あたらしいほねは、よくついていました。"
-     },
-     {
-      "text": "{口|くち}のがんの{後|あと}は、{長|なが}い{間|あいだ}、{定期的|ていきてき}な{検査|けんさ}が{必要|ひつよう}です。",
+      "text": "{口|くち}のがんの{治療|ちりょう}の{後|あと}は、{長|なが}い{間|あいだ}、{定期的|ていきてき}な{検査|けんさ}が{必要|ひつよう}です。",
       "cite": [
        1
       ]

@@ -399,13 +399,14 @@ const en = {
     termsHeading: 'Key terms',
     terms: [
       { term: 'Segmental and marginal mandibulectomy', text: 'A segmental resection removes a full-height section of the mandible and breaks its continuity. A marginal (rim) resection removes the alveolar part and keeps the lower border, so continuity is kept.[3][5]' },
-      { term: 'Brown classification (mandible)', text: 'Brown and colleagues classify mandibular defects by which of the four corners (both angles and both canines) are removed, with the suffix c when the condyle is included.[3] The SCC model is a class IIc defect.[1][3]' },
+      { term: 'Brown classification (mandible)', text: 'Brown and colleagues classify mandibular defects by which of the four corners (both angles and both canines) are removed, with the suffix c when the condyle is included.[3] The SCC model is a class I lateral defect (sparing the condyle and coronoid).[1][3]' },
       { term: 'Fibula free flap', text: 'A vascularised segment of fibula, cut into pieces to follow the jaw’s curve. Hidalgo introduced it for mandibular reconstruction in 1989.[2]' },
       { term: 'Radial forearm free flap', text: 'A thin, pliable fasciocutaneous flap from the forearm, introduced for intraoral reconstruction by Soutar and colleagues in 1983.[4]' },
+      { term: 'Modified radical neck dissection (Type III)', text: 'Clears cervical lymph node levels I–V while preserving the sternocleidomastoid muscle, internal jugular vein and spinal accessory nerve (Robbins classification).[12]' },
     ],
     mechanicsHeading: 'The four cases',
     mechanics: [
-      'Squamous cell carcinoma: gingival proliferative verrucous leukoplakia with malignant transformation, with SCC of the right buccal gingiva at 45–47 invading the mandible. Treatment was a right segmental mandibulectomy, reconstruction with a fibula free flap in three segments, and adjuvant radiotherapy.[1]',
+      'Squamous cell carcinoma: left mandibular buccal gingival SCC (20 × 15 mm, pT4aN3bM0, Stage IVB) invading cancellous bone toward the inferior alveolar canal in a 78-year-old man. Treatment was a left segmental mandibulectomy (Brown class I lateral defect), ipsilateral Type III modified radical neck dissection (levels I–V; 11/37 metastatic nodes including level IIA extranodal extension), rigid 2-segment right fibula free flap reconstruction and adjuvant chemoradiotherapy.[1][3][12]',
       'Ameloblastoma: a 32-year-old man with a multilocular radiolucency at 32–35. A marginal mandibulectomy kept about 6 mm of the lower border, reinforced with a titanium reconstruction plate.[5]',
       'Odontogenic keratocyst: a 54-year-old man with a unilocular radiolucency at the roots of 34 and 35. Enucleation, apicectomy of both teeth and a piezo peripheral ostectomy kept the teeth; there was no recurrence at 36 months.[7]',
       'Mucoepidermoid carcinoma: a 42-year-old man with a 6 mm low-grade (AFIP) tumour of the right hard palate. Wide local excision with periosteum, no bone removal and a palatal cover plate; peripheral margins were over 5 mm and the deep margin 0.2 mm with a clear periosteal layer.[11]',
@@ -427,9 +428,9 @@ const en = {
     ],
     simplifyHeading: 'What the models simplify',
     simplify: [
-      'All four cases use one Z-Anatomy skull and mandible, not the patients’ scans. Lesions are simple shapes; where the article gives no size, the size is our choice and is stated on the case page.',
-      'The SCC extent is taken from the one-month OPG because the article gives no operative detail; the case used a left fibula, the model a right fibula mesh.[1]',
-      'Soft tissue, nerves and muscles are not modelled except where tissue is removed, and the neck is not shown, although neck surgery is often part of cancer treatment.',
+      'All four cases use Z-Anatomy skull and mandible meshes (and right donor fibula for the SCC case), not the patients’ scans. Lesions and lymph nodes are simple shapes; where the article gives no size, the size is our choice and is stated on the case page.',
+      'The SCC v2.0 model reproduces the published VSP osteotomy lengths (body 46.84 mm, ramus 30.57 mm; published 46.21 and 29.97 mm) on the Z-Anatomy mandible using rigid SE(3) fitting with zero scaling.[1]',
+      'Recipient vessel names are omitted in the case report, so the SCC model shows illustrative facial-vessel anastomoses and a toggleable skin paddle. The older ameloblastoma, OKC and palatal cases omit neck anatomy.',
     ],
     questionsHeading: 'Check your understanding',
     questions: [
@@ -532,7 +533,7 @@ const en = {
       'Axial slices are shown from below, with the patient’s right on the left of the screen, as in clinical CBCT software. Coronal slices are seen from the front.',
       'The bone window shows cortical and cancellous bone and teeth; the soft-tissue window brings out the nerve canal and the tumour; the metal window shows the plate and screws without blooming.',
       'In the wisdom tooth scan, follow the inferior alveolar canal (the darker grey channel) along the axial slices until it meets the root of the impacted tooth.',
-      'In the cancer case, compare the scan before surgery with the one after: the segmental resection, the three fibula segments, and the plate crossing the gaps.',
+      'In the cancer case, compare the scan before surgery with the one after: the segmental resection, the two fibula segments, and the plate crossing the gaps.',
     ],
     valuesHeading: 'Values used for each tissue',
     valuesIntro: 'Medical CT reports Hounsfield units (HU), where water is 0 and air is −1000.[2] Dental CBCT grey values are not calibrated Hounsfield units and vary between machines, fields of view and positions in the scan, so the numbers here are only a convention for the model.[1]',
@@ -1269,8 +1270,8 @@ const en = {
       'head-neck-scc': {
         title: 'Squamous cell carcinoma of the mandibular gingiva: segmental mandibulectomy and fibula free flap reconstruction',
         specialty: 'Oral and maxillofacial surgery (head and neck)',
-        summary: 'One published case: cancer of the right lower gum grown into the bone. The right side of the jaw is removed and rebuilt with leg bone (fibula) in three pieces, as on her X-ray.',
-        pairing: 'Before surgery, what is removed, the gap, and the rebuilt jaw',
+        summary: 'One published case: cancer of the left lower gum grown into the jaw bone with spread to neck lymph glands. The left jaw segment and lymph glands are removed, and the jaw is rebuilt with two straight pieces of leg bone (fibula) and blood vessels joined in the neck.',
+        pairing: 'Matched normal jaw and neck, cancer, margin, neck dissection, leg bone graft, and complete flap',
       },
       'head-neck-ameloblastoma': {
         title: 'Ameloblastoma of the mandible: marginal mandibulectomy',
@@ -2070,6 +2071,11 @@ const en = {
       class3Before: 'Class III before',
       class3After: 'Class III after',
       class3Genio: 'Class III after, with chin surgery',
+      sccTumour: 'Cancer and lymph glands',
+      sccResection: 'Safety margin and cuts',
+      sccNeck: 'Neck glands cleared',
+      sccFibula: 'Leg bone and plates',
+      sccFlap: 'Vessels joined and flap',
     },
   },
   visitPack: {
@@ -2220,8 +2226,9 @@ const en = {
         heading: 'Cancer of the gum and jaw bone',
         text: [
           'Mouth cancer (squamous cell carcinoma) can start on the gum and grow into the jaw bone under it.[1][2]',
-          'When the cancer has grown into the bone, surgeons remove that part of the jaw with a safety margin. The jaw can be rebuilt with bone from elsewhere in the body, often the lower leg (fibula).[3][4]',
-          'This model follows one published case. Your own treatment is planned for you. Your team will talk with you about the choices.[5]',
+          'When cancer grows into the bone, surgeons remove that part of the jaw with a safety margin. They may also remove lymph glands in the neck to check and clear any spread.[3][6]',
+          'The jaw can be rebuilt with bone from the lower leg (fibula), with its blood vessels joined to vessels in the neck so the bone stays alive.[3][4]',
+          'This model follows one published case. Your own treatment is planned for you, and your team will talk with you about the choices.[5]',
         ],
       },
       'head-neck-ameloblastoma': {

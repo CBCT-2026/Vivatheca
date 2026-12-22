@@ -85,7 +85,7 @@ test('Japanese button and disclaimer with furigana', async ({ page, context }) =
 
 test('head and neck three.js viewer opens the parts on show in a hidden model-viewer', async ({ page }) => {
   await fakeAR(page);
-  await page.goto('/head-neck/scc/index.html');
+  await page.goto('/head-neck/ameloblastoma/index.html');
   await expect(page.locator('#viewer .vt-callout').first()).toBeVisible({ timeout: 30_000 });
   const btn = page.locator('#viewer .vt-ar-btn');
   await expect(btn).toBeVisible();
@@ -97,6 +97,22 @@ test('head and neck three.js viewer opens the parts on show in a hidden model-vi
   const c = await calls(page);
   expect(c[0].src).toMatch(/^blob:/);
   expect(c[0].modes).toBe('webxr quick-look');
+});
+
+test('head and neck SCC model-viewer page opens AR directly', async ({ page }) => {
+  await fakeAR(page);
+  await page.goto('/head-neck/scc/index.html');
+  await page.locator('model-viewer').first().scrollIntoViewIfNeeded();
+  const btn = page.locator('model-viewer .vt-ar-btn');
+  await expect(btn).toBeVisible({ timeout: 30_000 });
+  await btn.click();
+  const dlg = page.locator('dialog.vt-ar-dlg');
+  await expect(dlg).toBeVisible();
+  await dlg.getByRole('button', { name: 'Open the camera' }).click();
+  const c = await calls(page);
+  expect(c).toHaveLength(1);
+  expect(c[0].modes).toBe('webxr scene-viewer quick-look');
+  expect(c[0].scale).toBeNull();
 });
 
 test('app page viewer (wisdom tooth compare) gets the AR button', async ({ page }) => {

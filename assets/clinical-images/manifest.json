@@ -290,44 +290,84 @@
       "checked": "2026-11-05"
     },
     {
-      "id": "hn-scc-vergier-fig2",
-      "file": "public/images/clinical/head-neck/scc/scc-before-surgery.jpg",
+      "id": "hn-scc-yamamoto-fig1",
+      "file": "public/images/clinical/head-neck/scc/yamamoto-fig1-preop.jpg",
       "pages": [
         "/head-neck/scc/"
       ],
-      "type": "Clinical photos + histology + PET-CT",
-      "description": "Figure 2. (A) Swelling of buccal gingiva at lower right second premolar to second molar; (B) second site, lingual gingiva 42-43; (C) biopsy 45/46: SCC in situ; (D) Ki-67 at 42-43; (E) PET-CT axial showing SCC invading right mandible.",
-      "source_url": "https://doi.org/10.7759/cureus.56077",
-      "figure_source": "https://europepmc.org/article/PMC/PMC11009891",
-      "author": "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I",
-      "article": "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative Verrucous Leukoplakia Presenting as a Ring Around the Collar and Cancer: A Case Report. Cureus. 2024;16(3):e56077. doi:10.7759/cureus.56077",
+      "type": "Clinical photo (intraoral) + panoramic radiograph (OPG)",
+      "description": "Figure 1. (A) Intraoral view of left lower buccal gingival squamous cell carcinoma beside missing posterior teeth; (B) preoperative panoramic radiograph showing alveolar bone erosion in the left mandibular molar region.",
+      "source_url": "https://doi.org/10.7759/cureus.96073",
+      "figure_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12676989/",
+      "author": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M",
+      "article": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite Design of In-House Manufactured Patient-Specific Instruments for Precision Mandibular Reconstruction Using Fibula Free Flap. Cureus. 2025;17(11):e96073. doi:10.7759/cureus.96073",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Unchanged (publisher's 750 px JPEG).",
-      "consent": "Journal statement (Human Ethics): 'Consent was obtained or waived by all participants in this study.' Intraoral photos only, no face; radiograph shows only R/L markers; PET slice has no burned-in identifiers.",
+      "consent": "Journal statement (Cureus Human Ethics): written informed consent obtained from the patient; intraoral retractor view and OPG only, no face or burned-in identifiers. Figure 7 (face photo) and Figure 11 (Adobe Stock) excluded.",
       "nc_limits": false,
-      "reasoning": "Article published under CC BY 4.0 (licence statement in the article itself; copyright held by the authors, so they could license it). Figure is the authors' own case, not reproduced from another source. Case matches the Vivatheca model for this page (see README).",
-      "checked": "2026-11-06"
+      "reasoning": "Article published under CC BY 4.0 (PMC12676989). Authors' own case image matching the Vivatheca v2.0 left mandibular SCC model.",
+      "checked": "2026-12-22"
     },
     {
-      "id": "hn-scc-vergier-fig3",
-      "file": "public/images/clinical/head-neck/scc/scc-after-fibula.jpg",
+      "id": "hn-scc-yamamoto-fig2",
+      "file": "public/images/clinical/head-neck/scc/yamamoto-fig2-ct-nodes.jpg",
       "pages": [
         "/head-neck/scc/"
       ],
-      "type": "Panoramic radiograph (OPG) + intraoral photos",
-      "description": "Figure 3. (A) OPG one month after right segmental mandibulectomy reconstructed with a LEFT fibula free flap and plates; (B, C) intraoral views nine months after surgery and radiotherapy.",
-      "source_url": "https://doi.org/10.7759/cureus.56077",
-      "figure_source": "https://europepmc.org/article/PMC/PMC11009891",
-      "author": "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I",
-      "article": "Vergier V, Czarny K, Brau J-J, Le Pelletier F, Taihi I. Proliferative Verrucous Leukoplakia Presenting as a Ring Around the Collar and Cancer: A Case Report. Cureus. 2024;16(3):e56077. doi:10.7759/cureus.56077",
+      "type": "Axial CT and contrast-enhanced CT",
+      "description": "Figure 2. (A) Axial bone-window CT showing cortical bone destruction in the left posterior mandible; (B) contrast-enhanced axial CT showing enlarged metastatic left cervical lymph nodes (levels IB/IIA, arrowheads).",
+      "source_url": "https://doi.org/10.7759/cureus.96073",
+      "figure_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12676989/",
+      "author": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M",
+      "article": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite Design of In-House Manufactured Patient-Specific Instruments for Precision Mandibular Reconstruction Using Fibula Free Flap. Cureus. 2025;17(11):e96073. doi:10.7759/cureus.96073",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Unchanged (publisher's 750 px JPEG).",
-      "consent": "Journal statement (Human Ethics): 'Consent was obtained or waived by all participants in this study.' Intraoral photos only, no face; radiograph shows only R/L markers; PET slice has no burned-in identifiers.",
+      "consent": "Journal statement (Cureus Human Ethics): written informed consent obtained from the patient; axial CT slices only, no burned-in identifiers.",
       "nc_limits": false,
-      "reasoning": "Article published under CC BY 4.0 (licence statement in the article itself; copyright held by the authors, so they could license it). Figure is the authors' own case, not reproduced from another source. Case matches the Vivatheca model for this page (see README).",
-      "checked": "2026-11-06"
+      "reasoning": "Article published under CC BY 4.0 (PMC12676989). Authors' own case image demonstrating marrow invasion and ipsilateral nodal disease modelled in v2.0.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hn-scc-yamamoto-fig4",
+      "file": "public/images/clinical/head-neck/scc/yamamoto-fig4-vsp.jpg",
+      "pages": [
+        "/head-neck/scc/"
+      ],
+      "type": "3D virtual surgical planning (VSP) renders + axial CT overlay",
+      "description": "Figure 4. (A) 3D VSP showing left segmental mandibulectomy (orange) sparing condyle/coronoid and planned 2-segment fibula; (B) axial CT contour overlay; (C) right donor fibula measurements: 67.21 mm distal ankle spared, 46.21 mm body and 29.97 mm ramus segments.",
+      "source_url": "https://doi.org/10.7759/cureus.96073",
+      "figure_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12676989/",
+      "author": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M",
+      "article": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite Design of In-House Manufactured Patient-Specific Instruments for Precision Mandibular Reconstruction Using Fibula Free Flap. Cureus. 2025;17(11):e96073. doi:10.7759/cureus.96073",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Unchanged (publisher's 750 px JPEG).",
+      "consent": "Journal statement (Cureus Human Ethics): written informed consent obtained from the patient; de-identified skeletal VSP and axial bone slice only.",
+      "nc_limits": false,
+      "reasoning": "Article published under CC BY 4.0 (PMC12676989). Primary target reference for v2.0 rigid 2-segment fibula osteotomy geometry.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hn-scc-yamamoto-fig8",
+      "file": "public/images/clinical/head-neck/scc/yamamoto-fig8-opg.jpg",
+      "pages": [
+        "/head-neck/scc/"
+      ],
+      "type": "Panoramic radiographs (pre-op and 1-month post-op OPG)",
+      "description": "Figure 8. (A) Preoperative panoramic radiograph; (B) 1-month postoperative panoramic radiograph showing 2-segment left fibula free flap fixed with paired 2.0 mm miniplates at symphysis and angle, upper ramus plate below spared condyle, and left neck dissection hemoclips.",
+      "source_url": "https://doi.org/10.7759/cureus.96073",
+      "figure_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12676989/",
+      "author": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M",
+      "article": "Yamamoto R, Wakabayashi Y, Kawamura M, Michida T, Sakata K, Hojo M. Composite Design of In-House Manufactured Patient-Specific Instruments for Precision Mandibular Reconstruction Using Fibula Free Flap. Cureus. 2025;17(11):e96073. doi:10.7759/cureus.96073",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Unchanged (publisher's 750 px JPEG).",
+      "consent": "Journal statement (Cureus Human Ethics): written informed consent obtained from the patient; de-identified panoramic radiographs only.",
+      "nc_limits": false,
+      "reasoning": "Article published under CC BY 4.0 (PMC12676989). Confirms exact MINI_2_0 paired miniplate layout and left neck dissection clips modelled in v2.0.",
+      "checked": "2026-12-22"
     },
     {
       "id": "hn-amelo-sikri-fig1",

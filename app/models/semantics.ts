@@ -110,6 +110,8 @@ const M = {
   masticatoryMuscles: { id: 'D008410', label: 'Masticatory Muscles' },
   exerciseTherapy: { id: 'D005081', label: 'Exercise Therapy' },
   careTeam: { id: 'D010348', label: 'Patient Care Team' },
+  neckDissection: { id: 'D037981', label: 'Neck Dissection' },
+  lymphNodes: { id: 'D008198', label: 'Lymph Nodes' },
 } satisfies Record<string, Code>;
 
 export const modelCodes: Record<string, ModelCodes> = {
@@ -124,7 +126,7 @@ export const modelCodes: Record<string, ModelCodes> = {
   vpi: { subjects: [M.vpi, M.cleftPalate, M.vpSphincter, M.speechTherapy], anatomy: [A.softPalate, A.nasopharynx, A.levatorVeliPalatini, A.hardPalate] },
   'stainless-steel-crown': { subjects: [M.caries, M.crowns, M.deciduous], anatomy: [A.deciduousTooth, A.pulp] },
   'head-neck': { subjects: [M.hnNeoplasms, M.mandibularRecon, M.freeFlaps], anatomy: [A.mandible, A.fibula, A.hardPalate] },
-  'head-neck-scc': { subjects: [M.hnscc, M.mouthNeoplasms, M.mandibularRecon, M.freeFlaps], anatomy: [A.mandible, A.fibula] },
+  'head-neck-scc': { subjects: [M.hnscc, M.mouthNeoplasms, M.neckDissection, M.lymphNodes, M.mandibularRecon, M.freeFlaps], anatomy: [A.mandible, A.fibula, A.gingiva, A.lowerTeeth, A.ian] },
   'head-neck-ameloblastoma': { subjects: [M.ameloblastoma, M.mandibularNeoplasms, M.mandibularRecon], anatomy: [A.mandible] },
   'head-neck-okc': { subjects: [M.odontogenicCysts], anatomy: [A.mandible] },
   'head-neck-mec': { subjects: [M.mec, M.palatalNeoplasms, M.salivaryNeoplasms], anatomy: [A.hardPalate, A.minorSalivary, A.maxilla] },

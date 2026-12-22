@@ -21,10 +21,10 @@ import trimesh
 # Approximate CT numbers (HU) by tissue, from Schneider U, Pedroni E, Lomax A. Phys Med Biol 1996;41:111-124
 # (soft tissue 0-100, cortical bone ~1000-1500) and dental enamel/metal values well above that.
 DEFAULT_HU = {
-    'tooth': 2200, 'teeth': 2200, 'enamel': 2800, 'dentine': 1800, 'crown': 2200,
-    'bone': 1200, 'mandible': 1200, 'maxilla': 1200, 'fibula': 1100, 'specimen_bone': 1200, 'specimen_teeth': 2200,
-    'plate': 3000, 'screw': 3000, 'screws': 3000,
-    'nerve': 150, 'lesion': 60, 'margin': 60, 'tumour': 60, 'soft': 40, 'gum': 40, 'sinus': -900,
+    'tooth': 2200, 'teeth': 2200, 'normal_teeth': 2200, 'upper_teeth': 2200, 'enamel': 2800, 'dentine': 1800, 'crown': 2200,
+    'bone': 1200, 'mandible': 1200, 'normal_mandible': 1200, 'maxilla': 1200, 'skull': 1200, 'spine_clavicle': 1150, 'fibula': 1100, 'specimen_bone': 1200, 'specimen_teeth': 2200,
+    'plate': 3000, 'option-recon-plate': 3000, 'screw': 3000, 'screws': 3000, 'neck_clips': 2900,
+    'nerve': 150, 'ian_resected': 150, 'lesion': 60, 'margin': 60, 'tumour': 60, 'soft': 40, 'gum': 40, 'sinus': -900,
 }
 BACKGROUND = -1000  # air
 

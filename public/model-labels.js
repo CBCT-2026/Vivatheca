@@ -45,6 +45,8 @@
     bergland: ['Bergland O, Semb G, Abyholm FE. Elimination of the residual alveolar cleft by secondary bone grafting and subsequent orthodontic treatment. Cleft Palate J. 1986;23(3):175-205.', 'https://pubmed.ncbi.nlm.nih.gov/3524905/'],
     parvini: ['Parvini P, Obreja K, Begic A, et al. Decision-making in closure of oroantral communication and fistula. Int J Implant Dent. 2019;5(1):13.', 'https://doi.org/10.1186/s40729-019-0165-7'],
     egyedi: ['Egyedi P. Utilization of the buccal fat pad for closure of oro-antral and/or oro-nasal communications. J Maxillofac Surg. 1977;5(4):241-244.', 'https://doi.org/10.1016/s0301-0503(77)80117-3'],
+    robbins: ['Robbins KT, Clayman G, Levine PA, et al. Neck dissection classification update: revisions proposed by the American Head and Neck Society and the American Academy of Otolaryngology-Head and Neck Surgery. Arch Otolaryngol Head Neck Surg. 2002;128(7):751-758.', 'https://doi.org/10.1001/archotol.128.7.751'],
+    hidalgo: ['Hidalgo DA. Fibula free flap: a new method of mandible reconstruction. Plast Reconstr Surg. 1989;84(1):71-79.', 'https://pubmed.ncbi.nlm.nih.gov/2734406/'],
   };
   const ANAT = ['ta2', 'taj'];
 
@@ -154,6 +156,15 @@
     buccalFlap: T(['Buccal advancement flap', '{頬側|きょうそく}{前進|ぜんしん}{弁|べん}', 'Vạt trượt phía má'], ['Gum tissue from the cheek side stretched over the opening', 'ほお{側|がわ}の{歯|は}ぐきをのばして{穴|あな}をおおう', 'Mô lợi phía má được kéo phủ lên lỗ'], ['parvini']),
     palatalFlap: T(['Palatal rotation flap', '{口蓋|こうがい}{回転|かいてん}{弁|べん}', 'Vạt xoay khẩu cái'], ['Roof-of-mouth tissue turned over the opening', '{上|うわ}あごの{粘膜|ねんまく}を{回|まわ}して{穴|あな}をおおう', 'Mô vòm miệng được xoay phủ lên lỗ'], ['parvini']),
     bfp: T(['Buccal fat pad flap', '{頬脂肪体|きょうしぼうたい}{弁|べん}', 'Vạt mỡ má'], ['Fat from inside the cheek moved over the opening', 'ほおの{中|なか}の{脂肪|しぼう}を{移|うつ}して{穴|あな}をおおう', 'Mỡ trong má được chuyển phủ lên lỗ'], ['ta2', 'egyedi', 'parvini']),
+    cervicalMeta: T(['Metastatic cervical lymph nodes', '{頸部|けいぶ}リンパ{節|せつ}{転移|てんい}', 'Hạch bạch huyết cổ di căn'], ['Neck lymph glands enlarged with cancer', 'がんが{広|ひろ}がって{腫|は}れた{首|くび}のリンパ{節|せつ}', 'Hạch cổ sưng do tế bào ung thư lan tới'], ['robbins', 'mesh']),
+    cervicalNodes: T(['Cervical lymph nodes', '{頸部|けいぶ}リンパ{節|せつ}', 'Hạch bạch huyết cổ'], ['Normal lymph glands in the neck', '{首|くび}の{正常|せいじょう}なリンパ{節|せつ}', 'Hạch bạch huyết bình thường ở cổ'], ['ta2', 'robbins']),
+    ijv: T(['Internal jugular vein', '{内頸静脈|ないけいじょうみゃく}', 'Tĩnh mạch cảnh trong'], ['Main vein running down the neck', '{首|くび}を{通|とお}る{太|ふと}い{静脈|じょうみゃく}', 'Tĩnh mạch chính chạy dọc vùng cổ'], ['ta2', 'robbins']),
+    carotid: T(['Common and external carotid arteries', '{総頸動脈|そうけいどうみゃく}・{外頸動脈|がいけいどうみゃく}', 'Động mạch cảnh chung và cảnh ngoài'], ['Main arteries supplying the neck and jaw', '{首|くび}とあごへ{血|ち}を{送|おく}る{太|ふと}い{動脈|どうみゃく}', 'Động mạch chính cấp máu cho cổ và hàm'], ['ta2', 'robbins']),
+    pedicleAnast: T(['Vascular pedicle anastomosis', '{血管茎|けっかんけい}{吻合|ふんごう}', 'Nối cuống mạch vi phẫu'], ['Leg bone vessels joined to neck vessels', '{首|くび}の{血管|けっかん}につないだすねの{骨|ほね}の{血管|けっかん}', 'Mạch máu của xương mác nối vào mạch máu cổ'], ['hidalgo', 'ta2']),
+    skinPaddle: T(['Osteocutaneous skin paddle', '{皮島|ひとう}（{口腔内|こうくうない}{被覆|ひふく}）', 'Đảo da kèm vạt xương'], ['Thin skin patch lining the mouth', '{口|くち}の{中|なか}をおおう{薄|うす}い{皮膚|ひふ}', 'Mảnh da mỏng lót lại phần nướu trong miệng'], ['hidalgo', 'mesh']),
+    reconPlate: T(['Locking reconstruction plate (2.4 mm)', '{再建|さいけん}プレート（2.4 mm）', 'Nẹp tái tạo khóa (2,4 mm)'], ['Strong bar spanning the bone pieces', 'あごと{移植|いしょく}の{骨|ほね}を{支|ささ}える{太|ふと}い{板|いた}', 'Thanh nẹp dày giữ các đoạn xương ghép'], ['champy', 'mesh']),
+    scm: T(['Sternocleidomastoid muscle', '{胸鎖乳突筋|きょうさにゅうとつきん}', 'Cơ ức đòn chũm'], ['Main muscle on the side of the neck', '{首|くび}の{横|よこ}にある{大|おお}きな{筋肉|きんにく}', 'Cơ lớn ở mặt bên cổ'], ['ta2', 'robbins']),
+    submandGland: T(['Submandibular gland', '{顎下腺|がっかせん}', 'Tuyến dưới hàm'], ['Salivary gland under the lower jaw', '{下|した}あごの{下|した}にあるだ{液|えき}{腺|せん}', 'Tuyến nước bọt nằm dưới hàm dưới'], ['ta2', 'robbins']),
   };
 
   // ---- Which parts get a label, by GLB path (node or material name -> term). Order = priority when labels overlap.
@@ -188,7 +199,7 @@
     [/^\/vpi\/models\/flap/, { flap: 'pharyngealFlap', muscle: 'levator', soft: 'softPalate', mucosa: 'pharynxWall', air: 'airflow', tongue: 'tongue' }],
     [/^\/vpi\/models\/sphincter/, { flap: 'sphincterFlap', muscle: 'levator', soft: 'softPalate', mucosa: 'pharynxWall', air: 'airflow', tongue: 'tongue' }],
     [/^\/vpi\//, { leak: 'nasalEmission', muscle: 'levator', soft: 'softPalate', mucosa: 'pharynxWall', air: 'airflow', tongue: 'tongue' }],
-    [/^\/head-neck\/models\/scc/, { lesion: 'scc', margin: 'margin', specimen_bone: 'specimen', fibula: 'fibula', plate: 'miniplate', bone: 'mandible', teeth: 'teethLower' }],
+    [/^\/head-neck\/models\/scc/, { lesion: 'scc', nodes_positive: 'cervicalMeta', margin: 'margin', specimen_bone: 'specimen', fibula: 'fibula', pedicle_artery: 'pedicleAnast', skin_paddle: 'skinPaddle', 'option-recon-plate': 'reconPlate', plate: 'miniplate', vein: 'ijv', artery: 'carotid', scm: 'scm', submandibular_gland: 'submandGland', nodes_normal: 'cervicalNodes', nerve: 'ian', mandible: 'mandible', teeth: 'teethLower' }],
     [/^\/head-neck\/models\/ameloblastoma/, { lesion: 'amelo', margin: 'margin', specimen_bone: 'specimen', plate: 'miniplate', bone: 'mandible', teeth: 'teethLower' }],
     [/^\/head-neck\/models\/okc/, { lesion: 'okc', removed_bone: 'removedBone', root_tips: 'rootTips', prf: 'prf', bone: 'mandible', teeth: 'teethLower' }],
     [/^\/head-neck\/models\/mec/, { lesion: 'mec', margin: 'margin', excised_mucoperiosteum: 'mucoperiosteum', mucosa: 'palMucosa', bone: 'maxilla', teeth: 'teethUpper' }],
