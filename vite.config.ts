@@ -1,6 +1,10 @@
 import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
-import { defineConfig } from 'vite';
+import { defineConfig, type CSSOptions, type UserConfig } from 'vite';
+
+type PostCSSPlugin = NonNullable<
+  Exclude<NonNullable<CSSOptions['postcss']>, string>['plugins']
+>[number];
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === 'seatbelt';
@@ -15,13 +19,16 @@ const localBindingConfig = {
   // (worker/store.ts). SQLite-backed Durable Objects need no set-up in the Cloudflare account.
   durable_objects: { bindings: [{ name: 'STORE', class_name: 'VivathecaStore' }] },
   migrations: [{ tag: 'v1', new_sqlite_classes: ['VivathecaStore'] }],
+  // Wrangler 4.173+ `wrangler preview` in Cloudflare Workers Builds requires an explicit previews block;
+  // branch previews omit Durable Objects and fall back cleanly (see worker/store.ts).
+  previews: {},
   // Large downloads (over the 25 MiB static-file limit) are served from Cloudflare R2 at /files/<name>
   // (worker/index.ts). Create the bucket first (docs/hosting/r2-downloads.md), then uncomment this:
   // deploying with the binding but no bucket fails.
   // r2_buckets: [{ binding: 'DOWNLOADS', bucket_name: 'vivatheca-downloads' }],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async (): Promise<UserConfig> => {
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= 'false';
@@ -32,7 +39,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
-    css: { postcss: { plugins: [tailwindcss()] } },
+    css: { postcss: { plugins: [tailwindcss() as unknown as PostCSSPlugin] } },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
