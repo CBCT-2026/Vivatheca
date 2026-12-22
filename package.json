@@ -71,7 +71,7 @@
     "vinext": "1.0.0-beta.3",
     "vite": "8.0.13",
     "workbox-build": "^7.4.1",
-    "wrangler": "4.92.0"
+    "wrangler": "4.176.0"
   },
   "type": "module",
   "packageManager": "pnpm@10.28.0",
