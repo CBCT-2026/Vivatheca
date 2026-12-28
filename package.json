@@ -42,7 +42,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@annotorious/openseadragon": "^3.9.5",
+    "@annotorious/openseadragon": "^3.10.1",
     "@axe-core/playwright": "^4.14.0",
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "4.20260515.1",
