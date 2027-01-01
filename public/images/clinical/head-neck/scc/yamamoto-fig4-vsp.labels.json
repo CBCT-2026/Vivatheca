@@ -1,0 +1,43 @@
+{
+  "image": "/images/clinical/head-neck/scc/yamamoto-fig4-vsp.jpg",
+  "width": 750,
+  "height": 466,
+  "note": "Rectangles are image pixels. Every label comes from Figure 4 of Yamamoto et al. 2025 (Cureus 17(11):e96073, doi:10.7759/cureus.96073, CC BY 4.0) or from measurements plainly visible on the image.",
+  "labels": [
+    {
+      "id": "vsp-skull",
+      "rect": [95, 25, 260, 200],
+      "en": "3D virtual surgical plan (A): skull and retained right/anterior lower jaw (blue) before cutting the left side.",
+      "ja": "3D{術前|じゅつぜん}{計画|けいかく}（A）：{左側|ひだりがわ}を{切|き}る{前|まえ}の{頭蓋|ずがい}と{残|のこ}す{右|みぎ}・{前|まえ}の{下|した}あご（{青|あお}）。",
+      "source": "Figure 4A: 3D virtual surgical planning overview"
+    },
+    {
+      "id": "vsp-defect",
+      "rect": [145, 95, 130, 125],
+      "en": "Planned left jaw removal (orange) replaced by two shaped fibula segments (yellow body and green ramus).",
+      "ja": "{予定|よてい}する{左|ひだり}のあごの{切除|せつじょ}{範囲|はんい}（オレンジ）と、{置|お}きかえる2つのひ{骨|こつ}{分節|ぶんせつ}（{黄|き}の{体部|たいぶ}・{緑|みどり}の{枝部|しぶ}）。",
+      "source": "Figure 4A: mandibular resection and 2-segment fibula design"
+    },
+    {
+      "id": "vsp-axial",
+      "rect": [440, 35, 260, 185],
+      "en": "Axial CT contour overlay (B): verifies alignment between the planned fibula graft and the natural lower jaw curve.",
+      "ja": "{水平|すいへい}CT{輪郭|りんかく}の{重|かさ}ね{合|あ}わせ（B）：{計画|けいかく}したひ{骨|こつ}と{元|もと}のあごのカーブの{一致|いっち}を{確認|かくにん}します。",
+      "source": "Figure 4B: axial CT contour alignment"
+    },
+    {
+      "id": "vsp-ankle",
+      "rect": [220, 365, 85, 55],
+      "en": "67.21 mm of lower right fibula left intact above the ankle to keep the ankle joint stable.",
+      "ja": "{足首|あしくび}の{関節|かんせつ}を{安定|あんてい}に{保|たも}つため、{右|みぎ}ひ{骨|こつ}の{足首|あしくび}{側|がわ}に67.21 mmを{残|のこ}します。",
+      "source": "Figure 4C: distal fibula length measurement (67.21 mm)"
+    },
+    {
+      "id": "vsp-segments",
+      "rect": [295, 345, 155, 65],
+      "en": "Harvested right fibula segments: 46.21 mm body segment (yellow) and 29.97 mm ramus segment (green) with peroneal vessels (red).",
+      "ja": "{採取|さいしゅ}する{右|みぎ}ひ{骨|こつ}の{分節|ぶんせつ}：{体部|たいぶ}46.21 mm（{黄|き}）と{枝部|しぶ}29.97 mm（{緑|みどり}）、ひ{骨|こつ}{血管|けっかん}（{赤|あか}）。",
+      "source": "Figure 4C: donor fibula segment lengths and vascular pedicle"
+    }
+  ]
+}

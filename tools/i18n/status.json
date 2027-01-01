@@ -1,6 +1,6 @@
 {
  "dictionary": {
-  "total": 2015,
+  "total": 2056,
   "extraInJa": [
    "builder.models.oroantral",
    "builder.models.periodontitis",
@@ -118,7 +118,7 @@
   "byStatus": {
    "reviewed": 0,
    "changed": 0,
-   "unreviewed": 2025
+   "unreviewed": 2066
   },
   "changed": []
  },
@@ -142,12 +142,12 @@
    "page": "development",
    "tracked": true,
    "file": "i18n.js",
-   "needed": 41,
+   "needed": 47,
    "missing": [],
    "byStatus": {
     "reviewed": 0,
     "changed": 0,
-    "unreviewed": 41
+    "unreviewed": 47
    }
   },
   {
@@ -234,12 +234,12 @@
    "page": "head-neck/scc",
    "tracked": true,
    "file": "ja.js",
-   "needed": 43,
+   "needed": 64,
    "missing": [],
    "byStatus": {
     "reviewed": 0,
     "changed": 0,
-    "unreviewed": 43
+    "unreviewed": 64
    }
   },
   {

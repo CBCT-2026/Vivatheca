@@ -1,0 +1,50 @@
+{
+  "image": "/images/clinical/head-neck/scc/yamamoto-fig8-opg.jpg",
+  "width": 750,
+  "height": 814,
+  "note": "Rectangles are image pixels. Every label comes from Figure 8 of Yamamoto et al. 2025 (Cureus 17(11):e96073, doi:10.7759/cureus.96073, CC BY 4.0) or from features plainly visible on the panoramic radiograph.",
+  "labels": [
+    {
+      "id": "opg-pre",
+      "rect": [30, 20, 690, 340],
+      "en": "Before surgery (A): panoramic X-ray of both jaws before removal of the left lower jaw section.",
+      "ja": "{手術|しゅじゅつ}{前|まえ}（A）：{左側|ひだりがわ}の{下|した}あごを{切除|せつじょ}する{前|まえ}のパノラマX{線|せん}{写真|しゃしん}。",
+      "source": "Figure 8A: preoperative panoramic radiograph"
+    },
+    {
+      "id": "opg-retained",
+      "rect": [285, 600, 140, 140],
+      "en": "Retained anterior mandible and lower teeth (right side and left front teeth 31–33) next to the front cut.",
+      "ja": "{前方|ぜんぽう}の{切|き}り{口|くち}の{隣|となり}に{残|のこ}った{下|した}あごの{前歯|まえば}{部|ぶ}と{右|みぎ}・{左前歯|ひだりまえば}（31〜33）。",
+      "source": "Figure 8B: postoperative panoramic radiograph"
+    },
+    {
+      "id": "opg-ant-plates",
+      "rect": [380, 710, 75, 60],
+      "en": "Paired 2.0 mm titanium miniplates joining the fibula body segment to the native front mandible.",
+      "ja": "ひ{骨|こつ}の{体部|たいぶ}と{元|もと}の{前|まえ}のあごをつなぐ、2{枚|まい}の2.0 mmチタンミニプレート。",
+      "source": "Visible in Figure 8B"
+    },
+    {
+      "id": "opg-body-angle",
+      "rect": [440, 640, 155, 115],
+      "en": "Fibula body segment (46.21 mm) joined to the ramus segment at the jaw angle with paired miniplates.",
+      "ja": "あごの{角|かど}で2{枚|まい}のミニプレートにより{枝部|しぶ}とつながるひ{骨|こつ}{体部|たいぶ}（46.21 mm）。",
+      "source": "Figure 8B and Figure 4C measurements"
+    },
+    {
+      "id": "opg-ramus-plate",
+      "rect": [565, 535, 80, 135],
+      "en": "Fibula ramus segment (29.97 mm) fixed to the spared native condylar and coronoid stump with an upper miniplate.",
+      "ja": "{残|のこ}した{関節|かんせつ}{突起|とっき}・{筋突起|きんとっき}に{上端|じょうたん}のミニプレートで{固定|こてい}されたひ{骨|こつ}{枝部|しぶ}（29.97 mm）。",
+      "source": "Figure 8B and operative description"
+    },
+    {
+      "id": "opg-clips",
+      "rect": [570, 670, 135, 125],
+      "en": "Small bright metal vascular clips visible across the left neck dissection bed.",
+      "ja": "{左|ひだり}の{首|くび}のリンパ{節|せつ}を{取|と}った{範囲|はんい}に{見|み}える{小|ちい}さな{金属|きんぞく}の{血管|けっかん}クリップ。",
+      "source": "Visible in Figure 8B"
+    }
+  ]
+}

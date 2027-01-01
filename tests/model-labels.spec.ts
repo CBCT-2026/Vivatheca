@@ -24,8 +24,21 @@ test('labels follow the language, in Japanese with furigana', async ({ page, con
 });
 
 test('head and neck case viewer labels the disease', async ({ page }) => {
+  await page.goto('/head-neck/ameloblastoma/index.html');
+  await expect(page.locator('#viewer .vt-callout[data-key="amelo"]')).toContainText('Ameloblastoma', { timeout: 30_000 });
+});
+
+test('head and neck SCC model-viewer labels the fibula flap and switches to cancer labels', async ({ page }) => {
   await page.goto('/head-neck/scc/index.html');
-  await expect(page.locator('#viewer .vt-callout[data-key="scc"]')).toContainText('Squamous cell carcinoma', { timeout: 30_000 });
+  await page.locator('model-viewer').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('model-viewer .vt-callout[data-key="fibula"]')).toContainText('Fibula free flap', { timeout: 30_000 });
+  await page.locator('button[data-stage="1"]').click();
+  await expect(page.locator('model-viewer .vt-hotspot[data-key="scc"], model-viewer .vt-hotspot[data-key="cervicalMeta"]').first()).toBeAttached({ timeout: 30_000 });
+  await expect.poll(async () => {
+    const scc = await page.locator('model-viewer .vt-callout[data-key="scc"]').isVisible();
+    const meta = await page.locator('model-viewer .vt-callout[data-key="cervicalMeta"]').isVisible();
+    return scc || meta;
+  }, { timeout: 15_000 }).toBe(true);
 });
 
 test('wisdom tooth compare viewer labels the nerve on both models', async ({ page }) => {

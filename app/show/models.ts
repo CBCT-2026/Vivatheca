@@ -83,6 +83,30 @@ export const showSpecs: Record<string, ShowSpec> = {
     ['class3-before', 'class3Before'], ['class3-after', 'class3After'], ['class3-after-genio', 'class3Genio'],
   ].map(([id, label]) => ({ id, glb: `${ortho}${id}.glb`, label, hide: ['before'] })) },
   fixation: { orbit: '70deg 80deg 0.12m', target: '0m 0m 0m', views: ['1-cut', '2-lined-up', '3-plate', '4-drill', '5-first-screw', '6-all-screws', '7-see-through'].map((id, i) => ({ id, glb: `/fixation/models/${id}.glb`, label: '', step: i + 1 })) },
+  'head-neck-scc': {
+    stage: 'dark',
+    orbit: '52deg 88deg 0.72m',
+    target: '0.020m 0.022m -0.010m',
+    fov: '30deg',
+    views: [
+      { id: 'normal', glb: '/head-neck/models/scc-v2.glb', label: 'normal', hide: ['specimen_bone', 'specimen_teeth', 'lesion', 'margin', 'nodes_positive', 'neck_clips', 'fibula', 'plate', 'screw', 'option-recon-plate', 'pedicle_artery', 'pedicle_vein', 'skin_paddle', 'scm'] },
+      { id: 'tumour', glb: '/head-neck/models/scc-v2.glb', label: 'sccTumour', hide: ['normal_mandible', 'normal_teeth', 'nodes_stage0_only', 'margin', 'neck_clips', 'fibula', 'plate', 'screw', 'option-recon-plate', 'pedicle_artery', 'pedicle_vein', 'skin_paddle', 'scm'] },
+      { id: 'resection', glb: '/head-neck/models/scc-v2.glb', label: 'sccResection', hide: ['normal_mandible', 'normal_teeth', 'nodes_stage0_only', 'neck_clips', 'fibula', 'plate', 'screw', 'option-recon-plate', 'pedicle_artery', 'pedicle_vein', 'skin_paddle', 'scm'] },
+      { id: 'neck', glb: '/head-neck/models/scc-v2.glb', label: 'sccNeck', hide: ['normal_mandible', 'normal_teeth', 'nodes_normal', 'nodes_stage0_only', 'submandibular_gland', 'ian_resected', 'specimen_bone', 'specimen_teeth', 'lesion', 'margin', 'nodes_positive', 'fibula', 'plate', 'screw', 'option-recon-plate', 'pedicle_artery', 'pedicle_vein', 'skin_paddle', 'scm'] },
+      { id: 'fibula', glb: '/head-neck/models/scc-v2.glb', label: 'sccFibula', hide: ['normal_mandible', 'normal_teeth', 'nodes_normal', 'nodes_stage0_only', 'submandibular_gland', 'ian_resected', 'specimen_bone', 'specimen_teeth', 'lesion', 'margin', 'nodes_positive', 'option-recon-plate', 'pedicle_artery', 'pedicle_vein', 'skin_paddle', 'scm'] },
+      { id: 'flap', glb: '/head-neck/models/scc-v2.glb', label: 'sccFlap', hide: ['normal_mandible', 'normal_teeth', 'nodes_normal', 'nodes_stage0_only', 'submandibular_gland', 'ian_resected', 'specimen_bone', 'specimen_teeth', 'lesion', 'margin', 'nodes_positive', 'option-recon-plate', 'scm'] },
+    ],
+    layers: [
+      { key: 'ghost_head', materials: ['ghost_head'] },
+      { key: 'gum', materials: ['gum'] },
+      { key: 'bone', materials: ['skull', 'mandible', 'spine_clavicle'] },
+    ],
+    presets: [
+      { id: 'oblique', labelKey: 'viewOblique', orbit: '52deg 88deg 0.72m', target: '0.020m 0.022m -0.010m', fov: '30deg' },
+      { id: 'side', labelKey: 'viewSide', orbit: '90deg 88deg 0.72m', target: '0.020m 0.022m -0.010m', fov: '30deg' },
+      { id: 'medial', labelKey: 'viewLingual', orbit: '-90deg 88deg 0.72m', target: '0.020m 0.022m -0.010m', fov: '30deg' },
+    ],
+  },
 };
 
 // Where a quick-pick tile goes: the show mode, or the full page's viewer.

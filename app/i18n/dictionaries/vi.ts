@@ -573,7 +573,7 @@ const vi = withFallback(en, {
       },
       {
         "term": "Phân loại Brown (xương hàm dưới)",
-        "text": "Brown và cộng sự phân loại khuyết hổng xương hàm dưới theo việc cắt bỏ góc nào trong bốn góc (hai góc hàm và hai răng nanh), thêm hậu tố c khi lấy cả lồi cầu.[3] Mô hình SCC là khuyết hổng loại IIc.[1][3]"
+        "text": "Brown và cộng sự phân loại khuyết hổng xương hàm dưới theo việc cắt bỏ góc nào trong bốn góc (hai góc hàm và hai răng nanh), thêm hậu tố c khi lấy cả lồi cầu.[3] Mô hình SCC là khuyết hổng bên loại I (giữ lồi cầu và mỏm vẹt).[1][3]"
       },
       {
         "term": "Vạt xương mác tự do",
@@ -582,11 +582,15 @@ const vi = withFallback(en, {
       {
         "term": "Vạt cẳng tay quay tự do",
         "text": "Vạt cân - da mỏng, mềm dẻo lấy từ cẳng tay, được Soutar và cộng sự đưa vào tái tạo trong miệng năm 1983.[4]"
+      },
+      {
+        "term": "Nạo vét hạch cổ cải biên (loại III)",
+        "text": "Loại bỏ các nhóm hạch cổ I–V đồng thời giữ lại cơ ức đòn chũm, tĩnh mạch cảnh trong và dây thần kinh phụ (phân loại Robbins).[12]"
       }
     ],
     "mechanicsHeading": "Bốn ca bệnh",
     "mechanics": [
-      "Ung thư biểu mô tế bào vảy: bạch sản sùi tăng sinh ở lợi chuyển dạng ác tính, với ung thư biểu mô tế bào vảy ở lợi phía má bên phải vùng 45–47 xâm lấn xương hàm dưới. Điều trị gồm cắt đoạn xương hàm dưới bên phải, tái tạo bằng vạt xương mác tự do chia ba đoạn, và xạ trị bổ trợ.[1]",
+      "Ung thư biểu mô tế bào vảy: SCC lợi phía má hàm dưới bên trái (20 × 15 mm, pT4aN3bM0, giai đoạn IVB) xâm lấn xương xốp về phía ống hàm dưới ở nam 78 tuổi. Điều trị gồm cắt đoạn xương hàm dưới trái (khuyết hổng loại I theo Brown), nạo vét hạch cổ cải biên loại III cùng bên (nhóm I–V; 11/37 hạch di căn có xâm lấn ngoài vỏ ở nhóm IIA), tái tạo cứng bằng vạt xương mác phải 2 đoạn và hóa xạ trị bổ trợ.[1][3][12]",
       "U nguyên bào men: nam 32 tuổi, vùng thấu quang nhiều hốc ở 32–35. Cắt bờ xương hàm dưới giữ lại khoảng 6 mm bờ dưới, gia cố bằng nẹp tái tạo titan.[5]",
       "Nang sừng do răng: nam 54 tuổi, vùng thấu quang một hốc ở chân răng 34 và 35. Bóc nang, cắt chóp cả hai răng và mài xương ngoại vi bằng siêu âm piezo giúp giữ được răng; không tái phát sau 36 tháng.[7]",
       "Ung thư biểu mô nhầy - biểu bì: nam 42 tuổi, khối u độ thấp (AFIP) 6 mm ở khẩu cái cứng bên phải. Cắt rộng tại chỗ kèm màng xương, không cắt xương, đặt máng che khẩu cái; diện cắt ngoại vi trên 5 mm và diện cắt sâu 0,2 mm với lớp màng xương sạch u.[11]"
@@ -632,9 +636,9 @@ const vi = withFallback(en, {
     ],
     "simplifyHeading": "Những gì các mô hình đơn giản hóa",
     "simplify": [
-      "Cả bốn ca dùng một hộp sọ và xương hàm dưới Z-Anatomy, không dùng phim chụp của bệnh nhân. Tổn thương là các hình đơn giản; khi bài báo không cho kích thước, kích thước do chúng tôi chọn và được ghi trên trang ca bệnh.",
-      "Phạm vi SCC lấy từ phim toàn cảnh sau một tháng vì bài báo không mô tả chi tiết phẫu thuật; ca bệnh dùng xương mác trái, mô hình dùng lưới xương mác phải.[1]",
-      "Mô mềm, dây thần kinh và cơ không được làm, trừ chỗ mô bị cắt bỏ, và vùng cổ không được thể hiện, dù phẫu thuật vùng cổ thường là một phần của điều trị ung thư."
+      "Cả bốn ca dùng lưới hộp sọ và xương hàm dưới Z-Anatomy (và xương mác phải cho ca SCC), không dùng phim chụp của bệnh nhân. Tổn thương và hạch là các hình đơn giản; khi bài báo không cho kích thước, kích thước do chúng tôi chọn và được ghi trên trang ca bệnh.",
+      "Mô hình SCC v2.0 tái tạo chiều dài cắt xương VSP đã công bố (thân hàm 46,84 mm, cành lên 30,57 mm; công bố 46,21 và 29,97 mm) trên hàm dưới Z-Anatomy bằng khớp cứng SE(3) không co giãn.[1]",
+      "Tên mạch nhận ở cổ không có trong bài báo, nên mô hình SCC hiển thị các nối mạch vùng mặt minh họa và đảo da bật/tắt được. Các ca u lành và vòm miệng cũ hơn không hiển thị vùng cổ."
     ],
     "questionsHeading": "Tự kiểm tra",
     "questions": [
@@ -694,7 +698,7 @@ const vi = withFallback(en, {
       "Lát cắt ngang được nhìn từ dưới lên, bên phải bệnh nhân nằm bên trái màn hình, như trong phần mềm CBCT lâm sàng. Lát cắt đứng ngang được nhìn từ phía trước.",
       "Cửa sổ xương cho thấy xương vỏ, xương xốp và răng; cửa sổ mô mềm làm rõ ống thần kinh và khối u; cửa sổ kim loại cho thấy nẹp và vít mà không bị lóa.",
       "Trong phim răng khôn, hãy theo ống thần kinh răng dưới (rãnh màu xám đậm hơn) qua các lát cắt ngang cho đến khi gặp chân răng mọc ngầm.",
-      "Trong ca ung thư, so sánh phim trước mổ với phim sau mổ: đoạn xương bị cắt, ba đoạn xương mác, và nẹp bắc qua các khoảng hở."
+      "Trong ca ung thư, so sánh phim trước mổ với phim sau mổ: đoạn xương bị cắt, hai đoạn xương mác, và nẹp bắc qua các khoảng hở."
     ],
     "valuesHeading": "Giá trị dùng cho từng mô",
     "valuesIntro": "CT y khoa dùng đơn vị Hounsfield (HU), trong đó nước là 0 và không khí là −1000.[2] Giá trị xám của CBCT nha khoa không phải đơn vị Hounsfield đã hiệu chuẩn và khác nhau giữa các máy, trường chụp và vị trí trong phim, nên các con số ở đây chỉ là quy ước cho mô hình.[1]",
@@ -1651,8 +1655,8 @@ const vi = withFallback(en, {
       "head-neck-scc": {
         "title": "Ung thư biểu mô tế bào vảy nướu hàm dưới: cắt đoạn xương hàm dưới và tái tạo bằng vạt xương mác tự do",
         "specialty": "Phẫu thuật miệng và hàm mặt (đầu và cổ)",
-        "summary": "Một ca đã công bố: ung thư lợi hàm dưới bên phải đã lan vào xương. Nửa phải xương hàm được cắt bỏ và tái tạo bằng xương mác ở chân, chia ba đoạn, đúng như trên phim X-quang của bệnh nhân.",
-        "pairing": "Trước phẫu thuật, phần được cắt bỏ, khuyết hổng và xương hàm đã tái tạo"
+        "summary": "Một ca đã công bố: ung thư lợi hàm dưới bên trái lan vào xương và hạch cổ. Đoạn xương hàm trái cùng hạch cổ được cắt bỏ, và hàm được tái tạo bằng hai đoạn xương mác ở cẳng chân kèm nối mạch máu ở cổ.",
+        "pairing": "Hàm và cổ bình thường đối chiếu, khối u, bờ an toàn, nạo hạch cổ, mảnh ghép xương mác và vạt hoàn chỉnh"
       },
       "head-neck-ameloblastoma": {
         "title": "U nguyên bào men xương hàm dưới: cắt bờ xương hàm dưới",
@@ -2539,7 +2543,12 @@ const vi = withFallback(en, {
       "class2Genio": "Loại II sau, có phẫu thuật cằm",
       "class3Before": "Loại III trước",
       "class3After": "Loại III sau",
-      "class3Genio": "Loại III sau, có phẫu thuật cằm"
+      "class3Genio": "Loại III sau, có phẫu thuật cằm",
+      "sccTumour": "Ung thư và hạch cổ",
+      "sccResection": "Viền an toàn và đường cắt",
+      "sccNeck": "Sau nạo hạch cổ",
+      "sccFibula": "Xương mác và nẹp",
+      "sccFlap": "Nối mạch và vạt"
     }
   },
   "visitPack": {
@@ -2688,7 +2697,8 @@ const vi = withFallback(en, {
         "heading": "Ung thư ở lợi và xương hàm",
         "text": [
           "Ung thư miệng (ung thư biểu mô tế bào vảy) có thể bắt đầu ở lợi và lan vào xương hàm bên dưới.[1][2]",
-          "Khi ung thư đã lan vào xương, bác sĩ phẫu thuật cắt bỏ phần xương hàm đó cùng bờ an toàn. Xương hàm có thể được tái tạo bằng xương lấy từ nơi khác trong cơ thể, thường là xương cẳng chân (xương mác).[3][4]",
+          "Khi ung thư đã lan vào xương, bác sĩ phẫu thuật cắt bỏ phần xương hàm đó cùng bờ an toàn. Họ cũng có thể nạo bỏ các hạch bạch huyết ở cổ để kiểm tra và loại bỏ di căn.[3][6]",
+          "Xương hàm có thể được tái tạo bằng xương cẳng chân (xương mác), với các mạch máu được nối vào mạch máu ở cổ để xương tiếp tục sống.[3][4]",
           "Mô hình này dựa trên một ca bệnh đã công bố. Việc điều trị của bạn được lên kế hoạch riêng cho bạn, và nhóm điều trị sẽ trao đổi với bạn về các lựa chọn.[5]"
         ]
       },

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // Cross-section tool (public/head-neck/section.js) on the three.js head and neck viewers.
-for (const path of ['/head-neck/scc/index.html', '/head-neck/index.html']) {
+for (const path of ['/head-neck/ameloblastoma/index.html', '/head-neck/index.html']) {
   test(`cut through the model on ${path}`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
