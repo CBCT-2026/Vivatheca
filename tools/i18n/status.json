@@ -1,6 +1,6 @@
 {
  "dictionary": {
-  "total": 2059,
+  "total": 2066,
   "extraInJa": [
    "builder.models.oroantral",
    "builder.models.periodontitis",
@@ -118,7 +118,7 @@
   "byStatus": {
    "reviewed": 0,
    "changed": 0,
-   "unreviewed": 2069
+   "unreviewed": 2076
   },
   "changed": []
  },

@@ -5,7 +5,7 @@ import { toggleFavourite, useFavourites } from '../favourites';
 import { useI18n } from '../i18n/context';
 import { format } from '../i18n/dictionaries';
 import { plain, Ruby } from '../i18n/ruby';
-import { catalogue } from '../models/catalogue';
+import { catalogue, flagshipSlugs } from '../models/catalogue';
 import { quickHref, showSpecs } from './models';
 
 // Star button: adds a model to "My models" (this browser only, see app/favourites.ts).
@@ -61,14 +61,11 @@ export function MyModels({ empty = false }: { empty?: boolean }) {
 }
 
 // Every model as a one-tap tile, with a filter box. Used on the homepage and /show.
-// `limit` shows only the first few tiles until the visitor asks for all (the filter always searches all).
-// When the list is cut, these models come first so the shortened grid spans the
-// specialties (surgery, development, perio, restorative, endo, cleft, prostho,
-// orthognathic, head and neck pathology, paediatric, cysts). The rest follow in catalogue order.
-const featured = [
-  'impacted-wisdom-tooth', 'dental-development', 'periodontitis', 'oroantral', 'cracked-tooth',
-  'endodontic', 'vpi', 'prosthodontic', 'orthognathic', 'head-neck-okc',
-  'stainless-steel-crown', 'dentigerous-cyst',
+// The five flagship demonstrations always come first, followed by key specialties and the rest in catalogue order.
+const featured: readonly string[] = [
+  ...flagshipSlugs,
+  'alveolar-bone-graft', 'orthognathic', 'cracked-tooth',
+  'endodontic', 'prosthodontic', 'vpi', 'dentigerous-cyst',
 ];
 const featuredFirst = [...catalogue].sort((a, b) => {
   const rank = (slug: string) => { const i = featured.indexOf(slug); return i < 0 ? featured.length : i; };
@@ -97,10 +94,10 @@ export function QuickPick({ headingLevel = 2, limit }: { headingLevel?: 2 | 3; l
   const columns = useColumns(grid);
   // Round the limit up to whole rows (8 tiles in 5 columns becomes 10) so no row is left half empty.
   const rowLimit = limit && columns > 0 ? Math.ceil(limit / columns) * columns : limit;
-  const words = useMemo(() => (limit ? featuredFirst : catalogue).map((m) => {
+  const words = useMemo(() => featuredFirst.map((m) => {
     const item = t.library.items[m.slug];
     return { slug: m.slug, text: plain(`${item?.title ?? ''} ${item?.specialty ?? ''} ${item?.summary ?? ''} ${item?.pairing ?? ''}`).toLowerCase() };
-  }), [t, limit]);
+  }), [t]);
   const q = query.trim().toLowerCase();
   const matches = q ? words.filter((w) => q.split(/\s+/).every((part) => w.text.includes(part))) : words;
   const cut = Boolean(rowLimit && !q && !all && matches.length > rowLimit);

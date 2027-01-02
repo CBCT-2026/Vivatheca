@@ -47,6 +47,23 @@ export const catalogue: CatalogueModel[] = [
   { slug: 'fixation', href: '/fixation/', image: '/assets/renders/fixation.webp', version: '0.1', updated: '2026-11-06', icon: 'general-surgery', terms: [{ text: 'Champy M, Loddé JP, Schmitt R, Jaeger JH, Muster D. Mandibular osteosynthesis by miniature screwed plates via a buccal approach. J Maxillofac Surg. 1978;6(1):14-21.', href: 'https://pubmed.ncbi.nlm.nih.gov/274501/' }] },
 ];
 
+export const flagshipSlugs = [
+  'impacted-wisdom-tooth',
+  'head-neck-scc',
+  'periodontitis',
+  'stainless-steel-crown',
+  'dental-development',
+] as const;
+export type FlagshipSlug = (typeof flagshipSlugs)[number];
+
+export function isFlagship(slug: string): slug is FlagshipSlug {
+  return (flagshipSlugs as readonly string[]).includes(slug);
+}
+
+export const flagshipModels: CatalogueModel[] = flagshipSlugs
+  .map((slug) => catalogue.find((m) => m.slug === slug))
+  .filter((m): m is CatalogueModel => Boolean(m));
+
 export function formatDate(iso: string, intl: string) {
   return new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 }

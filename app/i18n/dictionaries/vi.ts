@@ -1559,6 +1559,13 @@ const vi = withFallback(en, {
     "notReviewed": "Chưa được thẩm định lâm sàng",
     "videoBadge": "Video",
     "watchVideo": "Xem video {s} giây",
+    "flagshipsHeading": "Các mô hình trọng điểm",
+    "flagshipsIntro": "Năm mô hình 3D nhiều giai đoạn đại diện cho các chuyên ngành chính, được xây dựng để giải thích tại ghế khám, quan sát giải phẫu theo từng lớp và giảng dạy.",
+    "flagshipsListLabel": "Các mô hình trọng điểm",
+    "flagshipBadge": "Trọng điểm",
+    "moreModelsHeading": "Các mô hình khác theo chuyên ngành",
+    "moreModelsIntro": "Các mô hình bệnh lý và giải phẫu tham chiếu thuộc những chuyên ngành nha khoa và hàm mặt còn lại, sắp xếp theo chuyên ngành.",
+    "moreModelsListLabel": "Các mô hình khác theo chuyên ngành",
     "items": {
       "averaged-jaw": {
         "title": "Xương hàm dưới và cung răng dưới trung bình của người trưởng thành: trung bình thống kê từ các phim CT công khai",

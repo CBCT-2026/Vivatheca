@@ -3,8 +3,22 @@ import { expect, test } from '@playwright/test';
 test('model library lists each model with its pairing and review status', async ({ page }) => {
   await page.goto('/models');
   await expect(page.getByRole('heading', { name: 'Models with a normal to compare', level: 1 })).toBeVisible();
-  const cards = page.getByRole('list', { name: 'Models' }).getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2 }) });
+  const cards = page.locator('.library-grid > .library-card');
   await expect(cards).toHaveCount(21);
+  const flagships = page.getByRole('region', { name: 'Flagship demonstrations' }).locator('.flagship-grid > .library-card');
+  await expect(flagships).toHaveCount(5);
+  await expect(flagships.locator('.library-card-link')).toHaveCount(5);
+  const flagshipHrefs = await flagships.locator('.library-card-link').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+  expect(flagshipHrefs).toEqual([
+    '/models/impacted-wisdom-tooth',
+    '/head-neck/scc/',
+    '/periodontitis/',
+    '/stainless-steel-crown/',
+    '/development/',
+  ]);
+  await expect(flagships.locator('.library-flagship-badge')).toHaveCount(5);
+  const rest = page.getByRole('region', { name: 'More models by specialty' }).locator('.library-grid > .library-card');
+  await expect(rest).toHaveCount(16);
   await expect(page.locator('.library-grid .library-card-link', { hasText: 'Mesioangular impacted mandibular third molar' })).toHaveAttribute('href', '/models/impacted-wisdom-tooth');
   await expect(page.locator('.library-grid .library-card-link', { hasText: 'Mixed dentition: development and eruption of the permanent teeth, 6.5 to 12.5 years' })).toHaveAttribute('href', '/development/');
   await expect(page.getByText('Not yet clinically reviewed', { exact: true })).toHaveCount(21);
@@ -31,7 +45,7 @@ test('wisdom tooth page compares impacted and normal models with downloads and d
   await expect(page.getByRole('checkbox', { name: 'Turn both together' })).toBeChecked();
   await page.locator('.compare-presets').getByRole('button', { name: 'Tooth & nerve', exact: true }).click();
   await expect(page.locator('.compare-presets').getByRole('button', { name: 'Tooth & nerve', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('.compare-reset').click();
+  await page.locator('.compare .compare-reset').click();
   await expect(page.locator('.compare-presets').getByRole('button', { name: 'Side view', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
   for (const href of ['/models/impacted-molar-half-head.glb', '/models/vivatheca-wisdom-tooth-impacted-stl.zip', '/models/wisdom-tooth-normal-half-head.glb', '/models/vivatheca-wisdom-tooth-normal-stl.zip']) {
@@ -45,8 +59,8 @@ test('wisdom tooth page compares impacted and normal models with downloads and d
   }
   await expect(page.locator('.source-list li')).toHaveCount(20);
   await expect(page.locator('a[href="#src-6"]').first()).toBeVisible();
-  await expect(page.locator('.model-disclaimer')).toContainText('Not yet clinically reviewed.');
-  await expect(page.locator('.model-disclaimer').getByRole('link', { name: 'Full disclaimer' })).toHaveAttribute('href', '/disclaimer');
+  await expect(page.locator('.model-disclaimer').first()).toContainText('Not yet clinically reviewed.');
+  await expect(page.locator('.model-disclaimer').first().getByRole('link', { name: 'Full disclaimer' })).toHaveAttribute('href', '/disclaimer');
   await expect(page.locator('.report-band a')).toHaveAttribute('href', '/report?model=impacted-wisdom-tooth');
 });
 
@@ -122,11 +136,18 @@ test('bone graft page offers CC BY-SA downloads with the review status and credi
 
 test('the collection is sorted by specialty, then title', async ({ page }) => {
   const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true, ignorePunctuation: true });
-  for (const [route, grid, heading] of [['/models', '.library-grid:not(.showcase-grid)', 'h2']] as const) {
+  for (const [route, grid, heading] of [['/models', '.library-grid:not(.showcase-grid)', 'h3']] as const) {
     await page.goto(route);
     const rows = await page.locator(`${grid} > .library-card`).evaluateAll((cards, h) => cards.map((card) => [card.querySelector('.library-meta')?.textContent?.trim() ?? '', card.querySelector(h)?.textContent?.trim() ?? '']), heading);
     expect(rows.length, route).toBeGreaterThan(1);
     const sorted = [...rows].sort((a, b) => collator.compare(a[0], b[0]) || collator.compare(a[1], b[1]));
     expect(rows, route).toEqual(sorted);
   }
+});
+
+test('discipline filter places matching flagships first and shows only matching models', async ({ page }) => {
+  await page.goto('/models?discipline=oral-surgery');
+  const firstCard = page.locator('.library-grid > .library-card').first();
+  await expect(firstCard.locator('.library-card-link')).toHaveAttribute('href', '/models/impacted-wisdom-tooth');
+  await expect(firstCard.locator('.library-flagship-badge')).toBeVisible();
 });

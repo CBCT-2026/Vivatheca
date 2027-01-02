@@ -1182,6 +1182,13 @@ const en = {
     showReady: 'Show mode',
     videoBadge: 'Video',
     watchVideo: 'Watch the {s}-second video',
+    flagshipsHeading: 'Flagship demonstrations',
+    flagshipsIntro: 'Five multi-stage 3D demonstrations leading each major discipline, built for chairside explanation, layered anatomy inspection and teaching.',
+    flagshipsListLabel: 'Flagship demonstrations',
+    flagshipBadge: 'Flagship',
+    moreModelsHeading: 'More models by specialty',
+    moreModelsIntro: 'Condition and reference models across the remaining dental and maxillofacial disciplines, ordered by specialty.',
+    moreModelsListLabel: 'More models by specialty',
     items: {
       'impacted-wisdom-tooth': {
         title: 'Mesioangular impacted mandibular third molar',
