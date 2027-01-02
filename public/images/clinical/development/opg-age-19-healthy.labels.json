@@ -1,0 +1,40 @@
+{
+  "image": "/images/clinical/development/opg-age-19-healthy.jpg",
+  "width": 1200,
+  "height": 621,
+  "note": "Rectangles are image pixels. Every anatomical landmark is directly visible on this public-domain panoramic radiograph of a 19-year-old with complete permanent dentition (Roquex, Wikimedia Commons Idealpano.png, CC0 1.0).",
+  "labels": [
+    {
+      "id": "adult-arch",
+      "rect": [290, 215, 620, 260],
+      "en": "Complete adult dentition: all baby teeth are gone and all permanent teeth sit lined up in occlusion.",
+      "ja": "{完成|かんせい}した{永久|えいきゅう}{歯列|しれつ}。{乳歯|にゅうし}はすべて{抜|ぬ}け、すべての{永久歯|えいきゅうし}がかみ{合|あ}わせの{位置|いち}に{並|なら}んでいます。",
+      "vi": "Bộ răng vĩnh viễn hoàn chỉnh: tất cả răng sữa đã rụng và toàn bộ răng vĩnh viễn nằm đều trên cung hàm.",
+      "source": "Visible on radiograph (Roquex Commons description)"
+    },
+    {
+      "id": "retainers",
+      "rect": [518, 330, 155, 100],
+      "en": "Thin bright wires behind the upper and lower front teeth: fixed retainers worn after orthodontic treatment.",
+      "ja": "{上下|じょうげ}の{前歯|まえば}の{裏|うら}にある{細|ほそ}く{白|しろ}い{線|せん}。{矯正|きょうせい}{治療|ちりょう}のあとに{付|つ}ける{固定式|こていしき}の{保定装置|ほていそうち}です。",
+      "vi": "Các dây sáng mảnh phía sau răng cửa trên và dưới: dây duy trì cố định đeo sau điều trị chỉnh nha.",
+      "source": "Visible on radiograph"
+    },
+    {
+      "id": "wisdom-teeth",
+      "rect": [265, 225, 85, 235],
+      "en": "Right upper and lower wisdom teeth (FDI 18 and 48) fully erupted at the back of the arches.",
+      "ja": "{歯列|しれつ}のいちばん{奥|おく}までしっかり{生|は}えた{右|みぎ}{上下|じょうげ}の{親知|おやし}らず（FDI 18・48）。",
+      "vi": "Răng khôn hàm trên và hàm dưới bên phải (FDI 18 và 48) đã mọc hoàn toàn ở phía sau cung hàm.",
+      "source": "Visible on radiograph (Roquex Commons description)"
+    },
+    {
+      "id": "closed-apices",
+      "rect": [715, 380, 150, 120],
+      "en": "Fully formed roots with closed tips, compared with the open, growing root ends seen in the 8-year-old X-ray.",
+      "ja": "{根|ね}の{先|さき}が{閉|と}じて{完成|かんせい}した{歯根|しこん}。8{歳|さい}のX{線|せん}で{見|み}える{成長|せいちょう}{中|ちゅう}の{開|ひら}いた{根|ね}の{先|さき}と{比|くら}べられます。",
+      "vi": "Chân răng đã hình thành hoàn toàn với chóp đóng kín, đối chiếu với đầu chân răng còn mở ở phim 8 tuổi.",
+      "source": "Visible on radiograph; root maturation (Moorrees et al. 1963)"
+    }
+  ]
+}

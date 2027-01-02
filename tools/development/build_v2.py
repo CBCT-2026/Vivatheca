@@ -69,6 +69,7 @@ ap.add_argument('--skull', default='/tmp/zanat_skull_raw.glb')
 ap.add_argument('--ortho', default='/tmp/ortho_normal_uncompressed.glb')
 ap.add_argument('--out-dir', default='/tmp/dev_v2_raw')
 ap.add_argument('--out-blend', default='')
+ap.add_argument('--stl-dir', default='')
 args = ap.parse_args(argv)
 
 HERE = Path(__file__).resolve().parent
@@ -98,6 +99,7 @@ BABY_LEN = {'upper': {'i1': 15.6, 'i2': 15.2, 'c': 18.2, 'm1': 14.8, 'm2': 16.8}
 COL_BONE_CORTEX = np.array([0.62, 0.52, 0.39, 1.0])
 COL_BONE_CUT    = np.array([0.40, 0.25, 0.12, 1.0])
 COL_BONE_OV     = [0.68, 0.60, 0.47, 0.52]
+COL_GUM         = [0.76, 0.24, 0.31, 0.46]  # Soft translucent healthy pink gingiva (linear RGB)
 
 COL_ADULT_CROWN = np.array([0.82, 0.52, 0.04, 1.0])  # Rich Schour-Massler amber-gold enamel
 COL_ADULT_ROOT  = np.array([0.50, 0.32, 0.07, 1.0])  # Warm ochre-dentine root
@@ -610,6 +612,131 @@ def build_jaw_pair(solid_m, cutter_m, keep_right_only=True, max_y=None):
     return drop_tiny(win, 0.02), drop_tiny(ov, 0.02)
 
 
+def build_gum_collar(solid_m, base_teeth, jaw):
+    """Build a smooth, organically contoured gingival collar wrapping ~0.9 mm outside
+    the alveolar cortical bone and tapering gently to the cervical margin (CEJ).
+    Single closed manifold shell so semi-transparent BLEND rendering has zero double-wall artifacts."""
+    PERM = ['I1', 'I2', 'C', 'PM1', 'PM2', 'M1', 'M2']
+    raw_xz = [base_teeth[(jaw, t)]['cej'][[0, 2]] for t in PERM]
+    p_start = np.array([0.0, raw_xz[0][1] - 0.2])
+    d_end = raw_xz[-1] - raw_xz[-2]
+    p_end = raw_xz[-1] + d_end / max(np.linalg.norm(d_end), 1e-6) * 3.8
+    ctrl = np.vstack([p_start, raw_xz, p_end])
+
+    cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(ctrl, axis=0), axis=1))])
+    ns = 44
+    s_grid = np.linspace(0.0, cum[-1], ns)
+    arch_x = np.interp(s_grid, cum, ctrl[:, 0])
+    arch_z = np.interp(s_grid, cum, ctrl[:, 1])
+    for _ in range(3):
+        arch_x[1:-1] = 0.25 * arch_x[:-2] + 0.5 * arch_x[1:-1] + 0.25 * arch_x[2:]
+        arch_z[1:-1] = 0.25 * arch_z[:-2] + 0.5 * arch_z[1:-1] + 0.25 * arch_z[2:]
+    pts = np.column_stack([arch_x, arch_z])
+
+    centre_xz = np.array([0.0, base_teeth[(jaw, 'M1')]['cej'][2]])
+    nrms = []
+    tangs = []
+    for i in range(ns):
+        d = pts[min(i + 1, ns - 1)] - pts[max(i - 1, 0)]
+        t_vec = d / max(np.linalg.norm(d), 1e-6)
+        n = np.array([t_vec[1], -t_vec[0]])
+        if n @ (pts[i] - centre_xz) < 0:
+            n = -n
+        nrms.append(n)
+        tangs.append(t_vec)
+    nrms = np.array(nrms)
+    tangs = np.array(tangs)
+
+    # Cervical margin (CEJ) height curve along the arch so erupted crowns sit cleanly above the gumline
+    cej_ys = np.array([base_teeth[(jaw, t)]['cej'][1] for t in PERM])
+    cej_ctrl = np.concatenate([[cej_ys[0]], cej_ys, [cej_ys[-1]]])
+    cej_y = np.interp(s_grid, cum, cej_ctrl)
+    for _ in range(3):
+        cej_y[1:-1] = 0.25 * cej_y[:-2] + 0.5 * cej_y[1:-1] + 0.25 * cej_y[2:]
+
+    # Measure actual buccal & lingual alveolar bone profile from solid_m within a tight tangential slice
+    sv = solid_m.vertices
+    d_buc = np.zeros(ns)
+    d_lin = np.zeros(ns)
+    for i in range(ns):
+        if jaw == 'lower':
+            ymask = (sv[:, 1] >= cej_y[i] - 9.5) & (sv[:, 1] <= cej_y[i] + 0.8)
+        else:
+            ymask = (sv[:, 1] >= cej_y[i] - 0.8) & (sv[:, 1] <= cej_y[i] + 9.5)
+        dxz = sv[:, [0, 2]] - pts[i]
+        t_dist = np.abs(dxz @ tangs[i])
+        n_proj = dxz @ nrms[i]
+        near = ymask & (t_dist < 3.2) & (np.abs(n_proj) < 9.5)
+        if near.sum() >= 10:
+            proj = n_proj[near]
+            d_buc[i] = float(np.quantile(proj, 0.94)) + 0.95
+            d_lin[i] = float(np.quantile(proj, 0.06)) - 0.85
+        else:
+            d_buc[i] = 3.8
+            d_lin[i] = -3.8
+        d_buc[i] = np.clip(d_buc[i], 2.4, 7.6)
+        d_lin[i] = np.clip(d_lin[i], -7.4, -2.4)
+    for _ in range(4):
+        d_buc[1:-1] = 0.25 * d_buc[:-2] + 0.5 * d_buc[1:-1] + 0.25 * d_buc[2:]
+        d_lin[1:-1] = 0.25 * d_lin[:-2] + 0.5 * d_lin[1:-1] + 0.25 * d_lin[2:]
+
+    n_ring = 20
+    bm = bmesh.new()
+    rings = []
+    for i in range(ns):
+        u = i / float(ns - 1)
+        back_taper = smoothstep(min(1.0, (1.0 - u) / 0.14))
+        height = lerp(6.0, 9.2, back_taper)
+        if jaw == 'lower':
+            y_hi = cej_y[i] - 0.15
+            y_lo = y_hi - height
+        else:
+            y_lo = cej_y[i] + 0.15
+            y_hi = y_lo + height
+
+        d_mid = 0.5 * (d_lin[i] + d_buc[i])
+        d_rad = max(1.8, 0.5 * (d_buc[i] - d_lin[i]) * lerp(0.76, 1.0, back_taper))
+        y_mid = 0.5 * (y_lo + y_hi)
+        y_rad = max(1.6, 0.5 * (y_hi - y_lo))
+
+        ring = []
+        for k in range(n_ring):
+            ang = 2.0 * math.pi * k / n_ring
+            ca, sa = math.cos(ang), math.sin(ang)
+            sd = math.copysign(abs(ca) ** 0.78, ca)
+            sy = math.copysign(abs(sa) ** 0.78, sa)
+            # Gently taper width near the gingival crest so mucosa hugs the tooth necks cleanly
+            crest_side = sy if jaw == 'lower' else -sy
+            crest_pinch = 1.0 - 0.16 * max(0.0, crest_side)
+            depth = d_mid + d_rad * sd * crest_pinch
+            y_val = y_mid + y_rad * sy
+            px = pts[i, 0] + nrms[i, 0] * depth
+            pz = pts[i, 1] + nrms[i, 1] * depth
+            ring.append(bm.verts.new((px, y_val, pz)))
+        rings.append(ring)
+
+    for i in range(ns - 1):
+        for k in range(n_ring):
+            kn = (k + 1) % n_ring
+            bm.faces.new((rings[i][k], rings[i + 1][k], rings[i + 1][kn], rings[i][kn]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    v = np.array([vt.co[:] for vt in bm.verts], dtype=np.float64)
+    f = []
+    for face in bm.faces:
+        vs = [vt.index for vt in face.verts]
+        for j in range(1, len(vs) - 1):
+            f.append([vs[0], vs[j], vs[j + 1]])
+    bm.free()
+    gum = trimesh.Trimesh(v, np.array(f, dtype=np.int64), process=True)
+    if not gum.is_volume:
+        gum.fix_normals()
+    M = to_manifold(gum).trim_by_plane([-1.0, 0.0, 0.0], 0.0)  # Clean right-half sagittal cut (X <= 0)
+    return from_manifold(M)
+
+
 # ---------------------------------------------------------------------------
 # 4. Clinical Eruption & Root Formation Kinematics (London Atlas / Moorrees / ADA)
 # ---------------------------------------------------------------------------
@@ -917,9 +1044,11 @@ def main():
 
     lower_win_base, lower_ov_base = build_jaw_pair(solid_jaws['lower'], lower_cutter, keep_right_only=True)
     upper_win_base, upper_ov_base = build_jaw_pair(solid_jaws['upper'], upper_cutter, keep_right_only=True, max_y=1575.0)
+    lower_gum_base = build_gum_collar(solid_jaws['lower'], base_teeth, 'lower')
+    upper_gum_base = build_gum_collar(solid_jaws['upper'], base_teeth, 'upper')
 
-    print(f'Lower window: {len(lower_win_base.vertices)}v | Lower overlay: {len(lower_ov_base.vertices)}v')
-    print(f'Upper window: {len(upper_win_base.vertices)}v | Upper overlay: {len(upper_ov_base.vertices)}v')
+    print(f'Lower window: {len(lower_win_base.vertices)}v | Lower overlay: {len(lower_ov_base.vertices)}v | Lower gum: {len(lower_gum_base.vertices)}v')
+    print(f'Upper window: {len(upper_win_base.vertices)}v | Upper overlay: {len(upper_ov_base.vertices)}v | Upper gum: {len(upper_gum_base.vertices)}v')
 
     # Precompute warm cortical + golden cancellous bevel vertex colours on window bones
     lower_win_vcols = fast_bone_vcols(lower_win_base.vertices, lower_cutter)
@@ -933,24 +1062,35 @@ def main():
     centre_mm = 0.5 * (mid_all.min(0) + mid_all.max(0))
     print('Global model centre (mm):', np.round(centre_mm, 2))
 
+    import zipfile
+    stl_out_dir = Path(args.stl_dir) if args.stl_dir else None
+    if stl_out_dir is not None:
+        stl_out_dir.mkdir(parents=True, exist_ok=True)
+
     # -------------------------------------------------------------------------
     # PART A: Export 7 High-Res Static Per-Age GLBs (age-6-5.glb .. age-12-5.glb)
+    #         and optional v2 1.5x multi-part STL print zips
     # -------------------------------------------------------------------------
     for age in AGES:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        m_bone = make_vcol_material('bone', roughness=0.58)
-        m_ov   = make_vcol_material('bone_overlay', roughness=0.45, alpha=COL_BONE_OV[3], base_rgba=COL_BONE_OV)
+        m_bone  = make_vcol_material('bone', roughness=0.58)
+        m_ov    = make_vcol_material('bone_overlay', roughness=0.45, alpha=COL_BONE_OV[3], base_rgba=COL_BONE_OV)
+        m_gum   = make_vcol_material('gum', roughness=0.40, alpha=COL_GUM[3], base_rgba=COL_GUM)
         m_adult = make_vcol_material('teeth', roughness=0.21)
         m_baby  = make_vcol_material('baby-teeth', roughness=0.25)
+        stl_parts = {}
 
-        for jaw, win_b, ov_b, win_vc in (
-            ('lower', lower_win_base, lower_ov_base, lower_win_vcols),
-            ('upper', upper_win_base, upper_ov_base, upper_win_vcols),
+        for jaw, win_b, ov_b, gum_b, win_vc in (
+            ('lower', lower_win_base, lower_ov_base, lower_gum_base, lower_win_vcols),
+            ('upper', upper_win_base, upper_ov_base, upper_gum_base, upper_win_vcols),
         ):
             w_m = trimesh.Trimesh(deform_pts(win_b.vertices, age, jaw), win_b.faces, process=False)
             o_m = trimesh.Trimesh(deform_pts(ov_b.vertices, age, jaw), ov_b.faces, process=False)
+            g_m = trimesh.Trimesh(deform_pts(gum_b.vertices, age, jaw), gum_b.faces, process=False)
             create_mesh_obj(f'{jaw}-bone', w_m, m_bone, vcol_fn=lambda _, c=win_vc: c, centre_mm=centre_mm)
             create_mesh_obj(f'{jaw}-bone-overlay', o_m, m_ov, vcol_fn=None, centre_mm=centre_mm)
+            create_mesh_obj(f'{jaw}-gum', g_m, m_gum, vcol_fn=None, centre_mm=centre_mm)
+            stl_parts[f'{jaw}-bone.stl'] = w_m
 
         for jaw in ('upper', 'lower'):
             adult_meshes, adult_cols = [], []
@@ -981,6 +1121,7 @@ def main():
                 merged = trimesh.util.concatenate(adult_meshes)
                 vc = np.vstack(adult_cols)
                 create_mesh_obj(f'{jaw}-adult-teeth', merged, m_adult, vcol_fn=lambda _, c=vc: c, centre_mm=centre_mm, auto_smooth_deg=36.0)
+                stl_parts[f'{jaw}-adult-teeth.stl'] = merged
 
             baby_meshes, baby_cols = [], []
             for name, _ in BABY:
@@ -1008,6 +1149,7 @@ def main():
                 merged = trimesh.util.concatenate(baby_meshes)
                 vc = np.vstack(baby_cols)
                 create_mesh_obj(f'{jaw}-baby-teeth', merged, m_baby, vcol_fn=lambda _, c=vc: c, centre_mm=centre_mm, auto_smooth_deg=36.0)
+                stl_parts[f'{jaw}-baby-teeth.stl'] = merged
 
         tag = f'age-{str(age).replace(".", "-")}'
         out_path = str(OUT / f'{tag}.glb')
@@ -1020,6 +1162,16 @@ def main():
             export_yup=True,
         )
         print(f'Exported static {tag}.glb')
+
+        if stl_out_dir is not None:
+            zip_path = stl_out_dir / f'vivatheca-dental-development-{tag}-1.5x.zip'
+            with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
+                for fname, m_mm in sorted(stl_parts.items()):
+                    # 1.5x life size in millimetres, Z-up print coordinates matching Vivatheca /print
+                    v_print = to_bl((m_mm.vertices - centre_mm) * 1.5)
+                    pm = trimesh.Trimesh(v_print, m_mm.faces, process=False)
+                    zf.writestr(fname, pm.export(file_type='stl'))
+            print(f'Exported v2 1.5x STL zip: {zip_path.name} ({len(stl_parts)} parts)')
 
     # -------------------------------------------------------------------------
     # PART B: Export Unified Smoothly Animated Timeline GLB (6.5 -> 12.5 years)
@@ -1034,6 +1186,7 @@ def main():
 
     m_bone  = make_vcol_material('bone', roughness=0.58)
     m_ov    = make_vcol_material('bone_overlay', roughness=0.45, alpha=COL_BONE_OV[3], base_rgba=COL_BONE_OV)
+    m_gum   = make_vcol_material('gum', roughness=0.40, alpha=COL_GUM[3], base_rgba=COL_GUM)
     m_adult = make_vcol_material('teeth', roughness=0.21)
     m_baby  = make_vcol_material('baby-teeth', roughness=0.25)
 
@@ -1043,7 +1196,7 @@ def main():
     #     bone local X = world X_bl (1.0)
     #     bone local Y = world Y_bl (posterior length scale kp!)
     #     bone local Z = world Z_bl (vertical ramus height scale rr!)
-    def build_growing_jaw_rig(jaw, win_b, ov_b, win_vc):
+    def build_growing_jaw_rig(jaw, win_b, ov_b, gum_b, win_vc):
         arm_data = bpy.data.armatures.new(f'{jaw}_jaw_arm')
         arm_obj = bpy.data.objects.new(f'{jaw}_jaw_rig', arm_data)
         bpy.context.collection.objects.link(arm_obj)
@@ -1068,6 +1221,7 @@ def main():
         for suffix, mesh_b, mat, vcol_arr in (
             ('bone', win_b, m_bone, win_vc),
             ('bone-overlay', ov_b, m_ov, None),
+            ('gum', gum_b, m_gum, None),
         ):
             obj = create_mesh_obj(
                 f'{jaw}-{suffix}', mesh_b, mat,
@@ -1105,8 +1259,8 @@ def main():
                 for kp_pt in fc.keyframe_points:
                     kp_pt.interpolation = 'LINEAR'
 
-    build_growing_jaw_rig('lower', lower_win_base, lower_ov_base, lower_win_vcols)
-    build_growing_jaw_rig('upper', upper_win_base, upper_ov_base, upper_win_vcols)
+    build_growing_jaw_rig('lower', lower_win_base, lower_ov_base, lower_gum_base, lower_win_vcols)
+    build_growing_jaw_rig('upper', upper_win_base, upper_ov_base, upper_gum_base, upper_win_vcols)
 
     sample_ages = [AGE_MIN + 0.25 * k for k in range(25)]
     TINY = 1e-5

@@ -7,7 +7,7 @@ import { catalogue } from '../models/catalogue';
 // Models whose viewer needs its own code (the three.js head and neck cases) have no entry
 // and open their full page at the viewer instead (quickHref).
 export type ShowView = { id: string; glb: string; label: string; age?: string; step?: number; hide?: string[]; orbit?: string; target?: string; fov?: string };
-export type ShowLayer = { key: string; materials: string[] };
+export type ShowLayer = { key: string; materials: string[]; defaultHidden?: boolean };
 export type ShowPreset = { id: string; labelKey: 'viewSide' | 'viewCloseup' | 'viewLingual' | 'viewOblique'; orbit: string; target: string; fov?: string };
 export type ShowSpec = { orbit?: string; target?: string; fov?: string; stage?: 'dark'; views: ShowView[]; layers?: ShowLayer[]; presets?: ShowPreset[] };
 
@@ -36,7 +36,27 @@ export const showSpecs: Record<string, ShowSpec> = {
       { id: 'lingual', labelKey: 'viewLingual', orbit: '-92deg 84deg 0.18m', target: '0.026m -0.002m -0.010m', fov: '28deg' },
     ],
   },
-  'dental-development': { stage: 'dark', orbit: '-82deg 82deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age, hide: ['bone_overlay'] })) },
+  'dental-development': {
+    stage: 'dark',
+    orbit: '-82deg 82deg auto',
+    views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({
+      id: `age-${age}`,
+      glb: `${d}age-${age.replace('.', '-')}.glb`,
+      label: '',
+      age,
+    })),
+    layers: [
+      { key: 'gum', materials: ['gum'], defaultHidden: true },
+      { key: 'bone_overlay', materials: ['bone_overlay'], defaultHidden: true },
+      { key: 'baby-teeth', materials: ['baby-teeth'] },
+      { key: 'bone', materials: ['bone'] },
+    ],
+    presets: [
+      { id: 'side', labelKey: 'viewSide', orbit: '-82deg 82deg auto', target: 'auto auto auto' },
+      { id: 'oblique', labelKey: 'viewOblique', orbit: '-42deg 78deg auto', target: 'auto auto auto' },
+      { id: 'lingual', labelKey: 'viewLingual', orbit: '86deg 82deg auto', target: 'auto auto auto' },
+    ],
+  },
   periodontitis: { orbit: '-35deg 75deg auto', views: [
     { id: 'healthy', glb: '/periodontitis/models/healthy.glb', label: 'healthy' },
     ...[1, 2, 3, 4].map((n) => ({ id: `stage-${n}`, glb: `/periodontitis/models/stage-${n}.glb`, label: `stage${n}`, hide: ['lost-bone'] })),

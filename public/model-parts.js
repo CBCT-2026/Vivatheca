@@ -106,7 +106,7 @@
   function place(viewer, panel) {
     let after = viewer;
     let next = viewer.nextElementSibling;
-    while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint') || next.getAttribute('role') === 'group')) {
+    while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map') || next.getAttribute('role') === 'group')) {
       after = next; next = next.nextElementSibling;
     }
     after.insertAdjacentElement('afterend', panel);
@@ -191,8 +191,9 @@
     const byName = (n) => mats().filter((m) => base(m.name) === n);
     const alphaOf = (m) => m.pbrMetallicRoughness.baseColorFactor[3];
     const setAlpha = (m, a, mode) => { const c = m.pbrMetallicRoughness.baseColorFactor.slice(0, 3); m.setAlphaMode(mode); m.pbrMetallicRoughness.setBaseColorFactor([...c, a]); };
+    const skip = new Set((mv.dataset.vtPartsSkip || '').split(/[,\s]+/).filter(Boolean));
     const adapter = {
-      names: () => [...new Set(mats().map((m) => base(m.name)))],
+      names: () => [...new Set(mats().map((m) => base(m.name)))].filter((n) => !skip.has(n)),
       colour: (n) => {
         const m = byName(n)[0]; if (!m) return '';
         const c = m.pbrMetallicRoughness.baseColorFactor.slice(0, 3).map((v) => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));

@@ -30,6 +30,20 @@ test('SCC page: the after-surgery X-ray opens with labels, in English and Japane
   await expect(page.locator('dialog.clinical-zoom ruby rt').first()).toBeAttached();
 });
 
+test('Development page: age-8 OPG opens with 6 orthodontic labels', async ({ page }) => {
+  await page.goto('/development/index.html');
+  const figure = page.locator('#img-1');
+  await figure.scrollIntoViewIfNeeded();
+  await figure.getByRole('button', { name: 'Explore with labels' }).click();
+  const dialog = page.locator('dialog.clinical-zoom');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.cz-list li')).toHaveCount(6);
+  await expect(dialog.locator('.cz-list li').first()).toContainText('Upper right adult canine (FDI 13)');
+  await expect(dialog.locator('.cz-viewer .cz-badge')).toHaveCount(6);
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
 test('pages without labels get no button', async ({ page }) => {
   await page.goto('/head-neck/okc/index.html');
   await expect(page.locator('.cz-open')).toHaveCount(0);
