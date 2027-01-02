@@ -369,9 +369,9 @@ const en = {
     ],
     simplifyHeading: 'What the model simplifies',
     simplify: [
-      'The tooth is a Z-Anatomy permanent lower first molar and pulp, scaled to typical primary second molar dimensions (crown 9.9 mm mesiodistal, 8.7 mm buccolingual, crown height 5.5 mm, root 9.8 mm), with the roots straightened and flared.[7]',
-      'The preparation is illustrative: 1.5 mm occlusal reduction following the cusps, 1.0 mm mesial and distal slices, no buccal or lingual reduction, and the margin 0.5 mm below the CEJ. These are teaching values, not taken from one source.',
-      'The crown wall is 0.35 mm, thicker than a real crown so that it prints. The gum and bone are a teaching block. The Hall Technique is described but not modelled as a separate stage.',
+      'Version 2.0 is built from BodyParts3D 4.0 (CC BY 4.0): permanent lower left first molar (36), developing premolar crowns (34, 35) and mandibular contour posed rigidly without scaling, alongside parametrically sculpted primary molars (74, 75) sized to Wheeler\'s Dental Anatomy (75 crown 10.2 mm mesiodistal, 9.24 mm buccolingual, 5.54 mm high, root apex −9.8 mm).[7]',
+      'The illustrative preparation keeps buccal and lingual contours, reduces occlusal height 1.5 mm following the cusps, slices mesial and distal contacts 1.0 mm, and places the margin 0.5 mm below the CEJ. The digital crown shell is 0.30 mm nominal wall (0.18 mm target visual bevel, satin NiCr) with luting cement filling the intaglio gap; these are teaching values, not patient measurements.',
+      'Six clinical stages include a separate Hall Technique stage with blue elastomeric separators, plus three animated clips (conventional placement, Hall Technique, and natural exfoliation). The separate 2× 3D-printable STL kit uses thicker walls and slip-fit sockets so the digital WebGL models stay uncompromised.',
     ],
     questionsHeading: 'Check your understanding',
     questions: [
@@ -652,10 +652,10 @@ const en = {
     ],
     simplifyHeading: 'What the models simplify',
     simplify: [
-      'All five models use the same adult lower jaw and 14 teeth from Z-Anatomy, with no wisdom teeth. The CEJ of each tooth was placed from typical crown and root lengths.[6]',
-      'The healthy crest sits 1.5 mm below the CEJ, inside the range reported for health.[5] Each stage lowers the bone by a set share of root length (Stage I 10%, II 25%, III 40%, IV 60%), chosen to sit inside each stage’s band.[1]',
-      'Bone loss is mostly even around the jaw (generalised). Real periodontitis is often uneven, with vertical defects at single sites.',
-      'The gingiva and the attachment are not modelled, so the models cannot show CAL or probing depth, the main staging measures. Grades cannot be modelled at all.',
+      'Version 2.0 uses BodyParts3D 4.0 (CC BY 4.0): 28 individual permanent teeth in occlusion with maxillae, palatines and mandible (no third molars), posed strictly rigidly with uniform scale.',
+      'The healthy crest sits 1.5 mm below the curved CEJ, inside the range reported for health.[5][6] Gingivitis shows reversible swelling and a 3.5 mm pseudopocket with zero bone loss.[8] Stages I to IV apply progressive horizontal and vertical loss, furcation openings, tooth loss (2 in Stage III; 6 in Stage IV) and rigid Stage IV migration.[1][12]',
+      'A separate 0.16 mm sagittal cutaway (45 and 46) demonstrates PDL destruction, subgingival calculus and a UNC-15 probe. Local overhanging restoration ledges[9][10] and smoking tar staining with blanched marginal gingiva[11] are toggleable overlays; real patterns vary widely between individuals.',
+      'Separate simplified printable STL editions are thickened (>=1.4 mm gingival walls) for reliable 3D printing and omit micro-scale PDL fibres, biofilms and stains. Grades depend on rate and risk modifiers and are shown via the interactive calculator rather than separate 3D bone meshes.[1]',
     ],
     questionsHeading: 'Check your understanding',
     questions: [
@@ -1198,8 +1198,8 @@ const en = {
       periodontitis: {
         title: 'Periodontitis, Stages I to IV (2017 AAP/EFP classification)',
         specialty: 'Periodontics',
-        summary: 'Bone loss around the lower teeth at each stage of periodontitis, beside a healthy jaw. Pictured: healthy (left) and Stage III (right).',
-        pairing: 'Condition stages + healthy normal',
+        summary: 'Six states across upper and lower jaws (healthy, reversible gingivitis, and Stages I to IV) with peel-back gums, calculus, furcations, tooth migration, a molar pocket and UNC-15 probe cutaway, plus smoking staining and overhanging filling plaque-trap overlays. Pictured: healthy (left) and Stage IV with X-ray gums (right).',
+        pairing: 'Six states + healthy normal + pocket cutaway + risk factors',
       },
       oroantral: {
         title: 'Oroantral communication and oroantral fistula after maxillary molar extraction',
@@ -1258,8 +1258,8 @@ const en = {
       'stainless-steel-crown': {
         title: 'Preformed metal (stainless steel) crown on a mandibular second primary molar',
         specialty: 'Paediatric dentistry',
-        summary: 'Five stages from a healthy baby molar through decay and tooth preparation to a fitted stainless steel crown. Pictured: decay (left) and the crown (right).',
-        pairing: 'Healthy normal + treatment stages',
+        summary: 'Six stages in a child\'s lower left quadrant (teeth 74, 75 and 36 with developing 34 and 35 below), including Hall Technique spacers, plus three animations. Pictured: decay (left) and the crown (right).',
+        pairing: 'Healthy normal + treatment stages + animations',
       },
       'head-neck': {
         title: 'Head and neck',
@@ -1445,6 +1445,7 @@ const en = {
       teeth_lower: 'Lower teeth',
       teeth_upper: 'Upper teeth',
       skull: 'Skull and upper jaw',
+      calculus: 'Tartar',
     } as Record<string, string>,
   },
   compare: {
@@ -2035,6 +2036,7 @@ const en = {
     views: {
       normal: 'Normal',
       healthy: 'Healthy',
+      gingivitis: 'Gingivitis',
       impacted: 'Impacted wisdom tooth',
       stage1: 'Stage I',
       stage2: 'Stage II',
@@ -2056,6 +2058,7 @@ const en = {
       abscessCut: 'Abscess, cut open',
       decay: 'Decay',
       shaped: 'Shaped',
+      hallSpacers: 'Hall spacers',
       steelCrown: 'Steel crown',
       abgBefore: 'Before',
       abgGraft: 'After the graft',

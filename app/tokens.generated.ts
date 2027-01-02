@@ -47,6 +47,15 @@ export const colours = {
     "muscle": "#B5534A",
     "muscleDeep": "#C47A6E",
     "disc": "#7FB3D5",
+    "gumInflamed": "#D55748",
+    "gumSmoker": "#C9A3A0",
+    "calculus": "#4C3E30",
+    "biofilm": "#E5DEC6",
+    "tobaccoStain": "#3D2616",
+    "amalgam": "#7D848D",
+    "pdl": "#E8DFC8",
+    "lostBone": "#D55748",
+    "separator": "#1E78D6",
     "printBase": "#00244D",
     "printLabel": "#FFFFFF"
   }

@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preformed metal (stainless steel) crown on a mandibular second primary molar | Vivatheca</title>
-<meta name="description" content="Interactive 3D model of a child's back tooth: healthy, with large decay, with a large filling, shaped for a crown, and with a stainless steel crown. With the evidence for crowns, cited.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<meta name="description" content="Interactive 3D model of a child's lower left back jaw quadrant: healthy, with large decay, with a large filling, shaped for a crown, with Hall Technique blue spacers, and with a stainless steel crown, plus three animations. Cited evidence included.">
 <meta name="robots" content="noindex">
 <!-- Generated from tools/ssc/page-src.html by tools/ssc/gen.py ({漢字|かな} marks furigana). Edit the source, not this file. -->
 <script>
 try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
 // Language and furigana use the same cookies as the rest of the site (app/i18n/config.ts).
 (function () { const c = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1];
-  if (c('vivatheca-lang') === 'ja') document.documentElement.lang = 'ja';
+  if (c('vivatheca-lang') === 'ja' || c('vivatheca-lang') === 'vi') document.documentElement.lang = c('vivatheca-lang');
   document.documentElement.dataset.furigana = c('vivatheca-furigana') === 'off' ? 'off' : 'on'; })();
 // The models are Draco-compressed; the decoder is served from this site (shared with /development/).
 self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor/draco/', location.href).href };
@@ -19,28 +23,133 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
 <link rel="stylesheet" href="../development/style.css">
 <style>
   /* Show only the visitor's language (the language switcher buttons always show). */
-  html[lang="en"] [lang="ja"]:not(#langs button), html[lang="ja"] [lang="en"]:not(#langs button) { display: none !important; }
-  .stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
-  .stages button { min-height: 52px; padding: 6px 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
-    color: var(--text); font: 600 14px/1.15 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; cursor: pointer; }
-  .stages button small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
-  .stages button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--bg); }
-  @media (max-width: 420px) { .stages button { font-size: 13px; } }
-  .stage { background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0 0; border: 0; }
-  .stage p { margin: 0; }
-  .status { font-weight: 700; color: var(--heading); }
-  .dot.tooth { background: #f3eee4; } .dot.decay { background: #61462b; } .dot.filling { background: #ad98dd; }
-  .dot.steel { background: linear-gradient(135deg, #f2f2f4, #9a9ca2); } .dot.cement { background: #f8f3e6; }
+  html[lang="en"] [lang="ja"]:not(#langs button), html[lang="ja"] [lang="en"]:not(#langs button), html[lang="vi"] [lang="ja"]:not(#langs button) { display: none !important; }
+
+  .kids-link { margin: 8px 0 14px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-weight: 600; }
+
+  /* Deep Studio Obsidian Theatre chrome (WCAG 2.1 AA contrast verified) */
+  .ssc-theatre {
+    background: #001a37;
+    color: #e8eef5;
+    border: 1px solid #16375e;
+    border-radius: 18px;
+    padding: 16px;
+    margin: 14px 0 20px;
+    --bg: #08182e;
+    --card: #0c2342;
+    --line: #2f5179;
+    --text: #e8eef5;
+    --heading: #f3f7fc;
+    --muted: #b8c7d9;
+    --accent: #67e8f9;
+  }
+  .ssc-theatre a { color: #67e8f9; }
+  .ssc-theatre h2 { color: #f3f7fc; margin: 0 0 6px; font-size: 1.2rem; }
+  .theatre-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .theatre-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #67e8f9; }
+  .theatre-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; font-size: 12px; color: #d3e2f2; }
+  .theatre-badges span { padding: 3px 9px; border-radius: 999px; background: #0c2342; border: 1px solid #2f5179; }
+
+  .ssc-viewer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ssc-viewer-grid.comparing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 720px) { .ssc-viewer-grid.comparing { grid-template-columns: minmax(0, 1fr); } }
+  .ssc-viewer-main, .ssc-compare-pane { min-width: 0; }
+  .ssc-compare-pane { display: flex; flex-direction: column; gap: 6px; }
+  .compare-label { margin: 0; font-size: 13px; font-weight: 700; color: #67e8f9; }
+
+  .ssc-theatre model-viewer {
+    width: 100%;
+    height: min(62vh, 470px);
+    min-height: 300px;
+    background: #090b0f;
+    border: 1px solid #203c5f;
+    border-radius: 12px;
+    display: block;
+  }
+  .viewer-note { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #d3e2f2; }
+  .viewer-note .status { color: #ffffff; font-weight: 700; }
+
+  .stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
+  @media (max-width: 720px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 390px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stages button {
+    min-height: 54px; padding: 7px 5px; border-radius: 10px;
+    border: 1px solid #355983; background: #0c2342; color: #e8eef5;
+    font: 600 13.5px/1.15 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; cursor: pointer;
+  }
+  .stages button small { display: block; font-weight: 500; font-size: 11px; color: #b8c7d9; margin-top: 2px; }
+  .stages button[aria-pressed="true"] { background: #006670; border-color: #67e8f9; color: #ffffff; }
+  .stages button[aria-pressed="true"] small { color: #e6fbff; }
+
+  .ssc-theatre .controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .ssc-theatre .controls button, .anim-controls button, #btn-load-anim {
+    min-height: 44px; padding: 8px 13px; border-radius: 999px;
+    border: 1px solid #355983; background: #0c2342; color: #e8eef5;
+    font: 600 13.5px/1.2 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; cursor: pointer;
+  }
+  .ssc-theatre .controls button[aria-pressed="true"],
+  .anim-controls button[aria-pressed="true"] {
+    background: #006670; border-color: #67e8f9; color: #ffffff;
+  }
+  .ssc-theatre button:focus-visible, .anim-controls input:focus-visible {
+    outline: 3px solid #67e8f9; outline-offset: 2px;
+  }
+
+  .ssc-theatre .legend { color: #e8eef5; margin: 10px 0 0; }
+  .stage { background: #0c2342; border: 1px solid #244369; border-radius: 12px; padding: 12px 14px; margin: 12px 0 0; }
+  .stage h2 { margin: 0 0 4px; color: #f3f7fc; font-size: 1.15rem; }
+  .stage p { margin: 0; color: #e8eef5; }
+
+  .ssc-theatre .vt-parts { border-color: #2f5179; background: #08182e; }
+  .ssc-theatre .vt-parts h2 { color: #f3f7fc; }
+  .ssc-theatre .vt-parts p { color: #b8c7d9; }
+  .ssc-theatre .vt-parts button { background: #0c2342; border-color: #355983; color: #e8eef5; }
+  .ssc-theatre .vt-parts button[aria-pressed="true"] { background: #006670; border-color: #67e8f9; color: #ffffff; }
+  .ssc-theatre .vt-parts button:focus-visible { outline-color: #67e8f9; }
+  .ssc-theatre .vt-parts .vt-label { color: #b8c7d9; }
+
+  .dot.tooth { background: #f3eee4; } .dot.adult { background: #ebe4d5; } .dot.decay { background: #61462b; }
+  .dot.filling { background: #ad98dd; } .dot.separator { background: #1e78d6; }
+  .dot.steel { background: linear-gradient(135deg, #f2f2f4, #8a8f98); } .dot.cement { background: #f8f3e6; }
   .dot.gum { background: #cf7c80; } .dot.bone { background: #d7cbbb; } .dot.pulp { background: #c9262e; }
+
+  /* Theatre 2: Procedure & Exfoliation Animation */
+  .anim-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 220px; padding: 20px; border-radius: 12px; background: #090b0f; border: 1px dashed #355983;
+    text-align: center; color: #d3e2f2;
+  }
+  .anim-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
+  @media (max-width: 640px) { .anim-clips { grid-template-columns: minmax(0, 1fr); } }
+  .anim-clips button {
+    min-height: 52px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid #355983; background: #0c2342; color: #e8eef5;
+    font: 600 13.5px/1.25 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; cursor: pointer;
+  }
+  .anim-clips button small { display: block; font-size: 11px; font-weight: 500; color: #b8c7d9; margin-top: 2px; }
+  .anim-clips button[aria-pressed="true"] { background: #006670; border-color: #67e8f9; color: #ffffff; }
+  .anim-clips button[aria-pressed="true"] small { color: #e6fbff; }
+  .anim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
+  .anim-controls[hidden] { display: none; }
+  .anim-scrub-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 180px; }
+  .anim-scrub-wrap input[type="range"] { flex: 1 1 auto; accent-color: #67e8f9; height: 28px; cursor: pointer; }
+  .anim-time { font-variant-numeric: tabular-nums; font-size: 13px; color: #d3e2f2; min-width: 72px; text-align: right; }
+  .anim-caption { background: #0c2342; border: 1px solid #244369; border-radius: 12px; padding: 10px 14px; margin: 10px 0 0; color: #e8eef5; }
+  .anim-caption p { margin: 0; }
+
   table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--heading); }
   .table-wrap { overflow-x: auto; }
   details.clin summary { cursor: pointer; font-weight: 600; color: var(--heading); }
   .download { display: inline-block; margin-top: 4px; }
+  .status { font-weight: 700; color: var(--heading); }
 </style>
 <script type="module" src="../development/vendor/model-viewer/model-viewer.min.js"></script>
 <link rel="stylesheet" href="/site-header.css">
+<!-- vt:jsonld -->
+<script type="application/ld+json">{}</script>
+<!-- /vt:jsonld -->
 </head>
 <body>
 <header class="bar">
@@ -58,43 +167,95 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
   <h1><span lang="en"><span class="pitk-skip">Preformed metal (stainless steel) crown on a mandibular second primary molar</span></span><span lang="ja"><span class="pitk-skip">{下顎|かがく}{第二乳臼歯|だいににゅうきゅうし}の{既製|きせい}{金属|きんぞく}{冠|かん}（ステンレススチールクラウン）</span></span></h1>
   <p class="small term-sources"><span lang="en">Name and classification:</span><span lang="ja">{名称|めいしょう}と{分類|ぶんるい}：</span> <a href="https://doi.org/10.1002/14651858.CD005512.pub3">Innes NPT, Ricketts D, Chong LY, Keightley AJ, Lamont T, Santamaria RM. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512.</a></p>
 
-  <model-viewer id="mv"
-    src="models/healthy.glb"
-    alt="3D model of a healthy baby back tooth in a block of gum and bone, with the adult tooth growing under it."
-    camera-controls camera-orbit="-30deg 68deg 46mm" camera-target="0mm -1mm 0mm" min-camera-orbit="auto auto 20mm" touch-action="pan-y" interaction-prompt="auto"
-    shadow-intensity="1" exposure="1.05" environment-image="neutral" loading="eager">
-    <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
-  </model-viewer>
+  <p class="kids-link" data-justify-skip><a href="/stainless-steel-crown/kids/"><span lang="en">For kids: a simple, friendly page</span><span lang="ja">{子|こ}ども{向|む}け：やさしい{説明|せつめい}のページ</span></a></p>
 
-  <p class="small"><span class="status">Not yet clinically reviewed.</span><span lang="en"> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></span><span lang="ja"><br><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a></span></p>
+  <section class="ssc-theatre" aria-label="Interactive 3D clinical stages">
+    <div class="theatre-head" data-justify-skip>
+      <p class="theatre-kicker"><span lang="en">Paediatric Dentistry Flagship · v2.0</span><span lang="ja">{小児歯科|しょうにしか}フラッグシップ・v2.0</span></p>
+      <p class="theatre-badges">
+        <span><span lang="en">Teeth 74 – 75 – 36 + 34 / 35</span><span lang="ja">{歯|は} 74・75・36 + 34 / 35</span></span>
+        <span><span lang="en">BodyParts3D 4.0 (CC BY 4.0)</span><span lang="ja">BodyParts3D 4.0 (CC BY 4.0)</span></span>
+      </p>
+    </div>
 
-  <div class="stages" role="group" aria-label="Choose a stage">
-    <button type="button" data-stage="healthy" aria-pressed="true"><span lang="en">Healthy</span><span lang="ja">{健康|けんこう}</span><small lang="en">normal</small><small lang="ja">ふつう</small></button>
-    <button type="button" data-stage="decay" aria-pressed="false"><span lang="en">Decay</span><span lang="ja">むし{歯|ば}</span><small lang="en">large holes</small><small lang="ja">{大|おお}きな{穴|あな}</small></button>
-    <button type="button" data-stage="filling" aria-pressed="false"><span lang="en">Filling</span><span lang="ja">{詰|つ}め{物|もの}</span><small lang="en">large</small><small lang="ja">{大|おお}きい</small></button>
-    <button type="button" data-stage="prepared" aria-pressed="false"><span lang="en">Shaped</span><span lang="ja">{形|かたち}を{整|ととの}える</span><small lang="en">for crown</small><small lang="ja">かぶせる{前|まえ}</small></button>
-    <button type="button" data-stage="crown" aria-pressed="false"><span lang="en">Crown</span><span lang="ja">かぶせ{物|もの}</span><small lang="en">steel</small><small lang="ja">{金属|きんぞく}</small></button>
-  </div>
-  <div class="controls" role="group" aria-label="Model views">
-    <button type="button" data-orbit="-30deg 68deg 46mm" aria-pressed="true"><span lang="en">Cheek side</span><span lang="ja">ほお{側|がわ}</span></button>
-    <button type="button" data-orbit="0deg 10deg 40mm" aria-pressed="false"><span lang="en">Biting surface</span><span lang="ja">かむ{面|めん}</span></button>
-    <button type="button" data-orbit="90deg 70deg 46mm" aria-pressed="false"><span lang="en">Front side</span><span lang="ja">{前|まえ}{側|がわ}</span></button>
-    <button type="button" id="xray" aria-pressed="false"><span lang="en">See-through</span><span lang="ja">{透|す}かして{見|み}る</span></button>
-  </div>
-  <ul class="legend" id="legend"></ul>
+    <div class="ssc-viewer-grid" id="viewer-grid">
+      <div class="ssc-viewer-main">
+        <model-viewer id="mv"
+          src="models/healthy.glb"
+          alt="3D model of a child's lower left back jaw quadrant showing primary molars 74 and 75, first permanent molar 36, and developing premolars 34 and 35 below."
+          camera-controls camera-orbit="-18deg 68deg 68mm" camera-target="0mm -2mm 0mm" min-camera-orbit="auto auto 24mm" touch-action="pan-y" interaction-prompt="auto"
+          shadow-intensity="1" exposure="1.05" environment-image="neutral" loading="eager">
+          <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
+        </model-viewer>
+        <p class="small viewer-note"><span lang="en"><span class="status">Not yet clinically reviewed.</span> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></span><span lang="ja"><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a></span></p>
+      </div>
+    </div>
 
-  <section class="stage" id="stage" aria-live="polite"></section>
+    <div class="stages" role="group" aria-label="Choose a stage">
+      <button type="button" data-stage="healthy" aria-pressed="true"><span lang="en">Healthy</span><span lang="ja">{健康|けんこう}</span><small lang="en">normal</small><small lang="ja">ふつう</small></button>
+      <button type="button" data-stage="decay" aria-pressed="false"><span lang="en">Decay</span><span lang="ja">むし{歯|ば}</span><small lang="en">large holes</small><small lang="ja">{大|おお}きな{穴|あな}</small></button>
+      <button type="button" data-stage="filling" aria-pressed="false"><span lang="en">Filling</span><span lang="ja">{詰|つ}め{物|もの}</span><small lang="en">large</small><small lang="ja">{大|おお}きい</small></button>
+      <button type="button" data-stage="prepared" aria-pressed="false"><span lang="en">Shaped</span><span lang="ja">{形|かたち}を{整|ととの}える</span><small lang="en">for crown</small><small lang="ja">かぶせる{前|まえ}</small></button>
+      <button type="button" data-stage="hall" aria-pressed="false"><span lang="en">Hall spacers</span><span lang="ja">ホール{法|ほう}</span><small lang="en">no drill</small><small lang="ja">{削|けず}らない</small></button>
+      <button type="button" data-stage="crown" aria-pressed="false"><span lang="en">Crown</span><span lang="ja">かぶせ{物|もの}</span><small lang="en">steel</small><small lang="ja">{金属|きんぞく}</small></button>
+    </div>
+
+    <div class="controls" role="group" aria-label="Model views">
+      <button type="button" data-orbit="-18deg 68deg 68mm" aria-pressed="true"><span lang="en">Cheek side</span><span lang="ja">ほお{側|がわ}</span></button>
+      <button type="button" data-orbit="0deg 14deg 58mm" aria-pressed="false"><span lang="en">Biting surface</span><span lang="ja">かむ{面|めん}</span></button>
+      <button type="button" data-orbit="75deg 70deg 64mm" aria-pressed="false"><span lang="en">Between teeth</span><span lang="ja">{歯|は}の{間|あいだ}</span></button>
+      <button type="button" data-orbit="-14deg 78deg 68mm" aria-pressed="false"><span lang="en">Roots &amp; adult tooth</span><span lang="ja">{根|ね}と{永久歯|えいきゅうし}</span></button>
+      <button type="button" id="xray" aria-pressed="false"><span lang="en">See-through</span><span lang="ja">{透|す}かして{見|み}る</span></button>
+      <button type="button" id="btn-compare" aria-pressed="false"><span lang="en">Compare beside Healthy</span><span lang="ja">{健康|けんこう}な{歯|は}と{比|くら}べる</span></button>
+    </div>
+
+    <ul class="legend" id="legend"></ul>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </section>
+
+  <section class="ssc-theatre" id="theatre-anim" aria-label="Animated procedure and shedding">
+    <div class="theatre-head" data-justify-skip>
+      <h2><span lang="en">Watch the procedure and natural shedding</span><span lang="ja">{治療|ちりょう}と{生|は}えかわりのアニメーション</span></h2>
+      <p class="theatre-kicker"><span lang="en">3 calm 3D clips · zero needles or drills</span><span lang="ja">3つの{動画|どうが}・{針|はり}やドリルなし</span></p>
+    </div>
+
+    <div class="anim-clips" role="group" aria-label="Choose an animation clip">
+      <button type="button" data-clip="conventional" aria-pressed="true"><span lang="en">Conventional crown</span><span lang="ja">{通常|つうじょう}のかぶせ{物|もの}</span><small lang="en">sleepy gel → clean → cap (16 s)</small><small lang="ja">ぬり{薬|ぐすり} → きれいに → かぶせる（16{秒|びょう}）</small></button>
+      <button type="button" data-clip="hall" aria-pressed="false"><span lang="en">Hall Technique</span><span lang="ja">ホール・テクニック</span><small lang="en">rubber rings → bite on (14 s)</small><small lang="ja">ゴムのリング → かんで{入|い}れる（14{秒|びょう}）</small></button>
+      <button type="button" data-clip="shedding" aria-pressed="false"><span lang="en">Natural shedding</span><span lang="ja">{自然|しぜん}な{生|は}えかわり</span><small lang="en">baby tooth wiggles out (12 s)</small><small lang="ja">{乳歯|にゅうし}といっしょに{抜|ぬ}ける（12{秒|びょう}）</small></button>
+    </div>
+
+    <div id="anim-mount">
+      <div class="anim-placeholder" id="anim-placeholder">
+        <p data-justify-skip><span lang="en">Scroll down or tap below to load the interactive 3D animation.</span><span lang="ja">{下|した}にスクロールするか、ボタンを押すと3Dアニメーションを{読|よ}み{込|こ}みます。</span></p>
+        <button type="button" id="btn-load-anim"><span lang="en">Load 3D animation</span><span lang="ja">3Dアニメーションを{読|よ}み{込|こ}む</span></button>
+      </div>
+    </div>
+
+    <div class="anim-controls" id="anim-controls" hidden>
+      <button type="button" id="anim-play"><span lang="en">Play</span><span lang="ja">{再生|さいせい}</span></button>
+      <button type="button" id="anim-slow" aria-pressed="false"><span lang="en">0.5× Slow</span><span lang="ja">0.5{倍|ばい}ゆっくり</span></button>
+      <button type="button" id="anim-xray" aria-pressed="false"><span lang="en">See-through</span><span lang="ja">{透|す}かして{見|み}る</span></button>
+      <div class="anim-scrub-wrap">
+        <input type="range" id="anim-scrub" min="0" max="16" step="0.05" value="0" aria-label="Animation timeline">
+        <span class="anim-time" id="anim-time">0.0 / 16.0 s</span>
+      </div>
+    </div>
+    <div class="anim-caption" id="anim-caption" aria-live="polite"><p><span lang="en">Choose a clip above to watch each step in 3D.</span><span lang="ja">{上|うえ}から{選|えら}んで、3Dで{順番|じゅんばん}に{見|み}ましょう。</span></p></div>
+  </section>
+
+  <section class="vt-video" id="video" data-video="stainless-steel-crown"></section>
 
   <section>
     <div lang="en">
       <h2>What the model shows</h2>
-      <p>The model shows one baby back tooth from a child's lower jaw. It sits in a block of gum and bone. Under it, the adult tooth that will take its place is growing.</p>
-      <p>Choose one of the 5 stages to see each step, from a healthy tooth to a tooth with a crown. Tap <b>See-through</b> to look inside. You can see the nerve (red), the tooth under the crown and the adult tooth.</p>
+      <p>The model shows the left back section of a child's lower jaw. You see two baby teeth (74 and 75) and the first adult back tooth (36). Under the baby teeth, two adult premolar teeth (34 and 35) are growing inside the bone.</p>
+      <p>Choose one of the 6 stages above. Use <b>Compare beside Healthy</b> to view a stage next to the normal tooth. Tap <b>See-through</b> to look at the nerve (red) and the growing adult teeth.</p>
     </div>
     <div lang="ja">
       <h2>このモデルについて</h2>
-      <p>{子|こ}どもの{下|した}の{奥歯|おくば}（{乳歯|にゅうし}）1{本|ぽん}を、{歯|は}ぐきと{骨|ほね}のブロックに{入|い}れて{見|み}せています。{下|した}では、{生|は}えかわる{大人|おとな}の{歯|は}（{永久歯|えいきゅうし}）が{育|そだ}っています。</p>
-      <p>ボタンで5つの{段階|だんかい}を{見|み}られます。{健康|けんこう}な{歯|は}、むし{歯|ば}の{穴|あな}がある{歯|は}、{詰|つ}め{物|もの}をした{歯|は}、{形|かたち}を{整|ととの}えた{歯|は}、かぶせ{物|もの}をした{歯|は}です。「{透|す}かして{見|み}る」を{押|お}すと、{中|なか}の{神経|しんけい}（{赤|あか}）、かぶせ{物|もの}の{下|した}の{歯|は}、{大人|おとな}の{歯|は}が{見|み}えます。</p>
+      <p>{子|こ}どもの{左下|ひだりした}の{奥歯|おくば}の{部分|ぶぶん}を{見|み}せています。2{本|ほん}の{乳歯|にゅうし}（74と75）と、{最初|さいしょ}の{大人|おとな}の{奥歯|おくば}（36）があります。{乳歯|にゅうし}の{下|した}の{骨|ほね}の{中|なか}では、2{本|ほん}の{大人|おとな}の{歯|は}（34と35）が{育|そだ}っています。</p>
+      <p>6つの{段階|だんかい}を{選|えら}べます。「{健康|けんこう}な{歯|は}と{比|くら}べる」で{正常|せいじょう}な{歯|は}と{並|なら}べて{見|み}られます。「{透|す}かして{見|み}る」で{神経|しんけい}（{赤|あか}）と{育|そだ}つ{大人|おとな}の{歯|は}が{見|み}えます。</p>
     </div>
   </section>
 
@@ -112,52 +273,52 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
     </div>
     <div lang="ja">
       <h2>{金属|きんぞく}のかぶせ{物|もの}とは</h2>
-      <p>{乳歯|にゅうし}の{奥歯|おくば}{全体|ぜんたい}をおおう、{既製|きせい}の{金属|きんぞく}のキャップです（{既製|きせい}{金属|きんぞく}{冠|かん}、ステンレス{冠|かん}とも{呼|よ}びます）。{次|つぎ}のようなときに{使|つか}います。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
+      <p>{乳歯|にゅうし}の{奥歯|おくば}{全体|ぜんたい}をおおう、{既製|きせい}の{金属|きんぞく}のキャップです。{次|つぎ}のようなときに{使|つか}います。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
       <ul>
         <li>むし{歯|ば}の{穴|あな}が{歯|は}の2つ{以上|いじょう}の{面|めん}にある</li>
         <li>{歯|は}の{中|なか}の{神経|しんけい}の{治療|ちりょう}をした</li>
         <li>{歯|は}が{欠|か}けた、または{歯|は}がうまく{育|そだ}たなかった</li>
         <li>むし{歯|ば}がまたできやすい</li>
       </ul>
-      <p>ふつうは{麻酔|ますい}をして、むし{歯|ば}を{取|と}ります。かぶせ{物|もの}が{入|はい}るように{歯|は}を{少|すこ}し{削|けず}り、かぶせ{物|もの}をつけます。<sup class="cite"><a href="#ref-2">2</a></sup>{大人|おとな}の{歯|は}が{生|は}えてくると、かぶせ{物|もの}は{乳歯|にゅうし}といっしょに{抜|ぬ}けます。</p>
+      <p>ふつうは{麻酔|ますい}をして、むし{歯|ば}を{取|と}ります。{歯|は}を{少|すこ}し{削|けず}り、かぶせ{物|もの}をつけます。<sup class="cite"><a href="#ref-2">2</a></sup>{大人|おとな}の{歯|は}が{生|は}えると、{乳歯|にゅうし}といっしょに{抜|ぬ}けます。</p>
     </div>
   </section>
 
   <section>
     <div lang="en">
       <h2>Why a crown and not a large filling?</h2>
-      <p>A filling only replaces the part of the tooth that the decay took away. When the holes are large, the walls of tooth left around the filling are thin. A crown covers the whole tooth. It holds the tooth together, and it leaves no edges where new decay can start.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
-      <p>Studies that compared crowns with fillings in baby back teeth found:</p>
+      <p>A filling only replaces the lost part of the tooth. When holes are large, the walls left around the filling are thin. A crown covers the whole tooth. It leaves no edges where new decay can start.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
+      <p>Studies comparing crowns with fillings in baby back teeth found:</p>
       <ul>
-        <li>Crowns were less likely to fail badly, for example with an infection or the tooth needing to come out. They were also less likely to cause pain later.<sup class="cite"><a href="#ref-2">2</a></sup></li>
-        <li>After 2 years, about 93 in 100 crowns were still working well. For large fillings, it was 80 in 100.<sup class="cite"><a href="#ref-6">6</a></sup></li>
-        <li>In a 5-year study, 3 in 100 crowns failed badly. For fillings, it was about 17 in 100.<sup class="cite"><a href="#ref-3">3</a></sup></li>
+        <li>Crowns were less likely to fail badly or cause pain later.<sup class="cite"><a href="#ref-2">2</a></sup></li>
+        <li>After 2 years, 93 in 100 crowns worked well, versus 80 in 100 large fillings.<sup class="cite"><a href="#ref-6">6</a></sup></li>
+        <li>In a 5-year study, 3 in 100 crowns failed badly, versus about 17 in 100 fillings.<sup class="cite"><a href="#ref-3">3</a></sup></li>
       </ul>
-      <p>Dentists for children in the USA advise steel crowns for some children. These are children who are likely to get more decay and have large holes in their baby back teeth.<sup class="cite"><a href="#ref-1">1</a></sup> For a small hole, a filling can still be the right choice.<span><sup class="cite"><a href="#ref-1">1</a></sup></span> Ask your child's dentist which is best for your child.</p>
+      <p>For a small hole, a filling can still be the right choice.<sup class="cite"><a href="#ref-1">1</a></sup> Ask your child's dentist which option suits your child best.</p>
     </div>
     <div lang="ja">
       <h2>なぜ{大|おお}きな{詰|つ}め{物|もの}ではなく、かぶせ{物|もの}なのか</h2>
-      <p>{詰|つ}め{物|もの}は、なくなった{部分|ぶぶん}だけを{補|おぎな}います。{穴|あな}が{大|おお}きいと、{詰|つ}め{物|もの}のまわりに{残|のこ}る{歯|は}の{壁|かべ}がうすくなります。かぶせ{物|もの}は{歯|は}{全体|ぜんたい}をおおうので、{歯|は}を{支|ささ}え、むし{歯|ば}が{新|あたら}しくできやすいすき{間|ま}も{残|のこ}りません。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
-      <p>{乳歯|にゅうし}の{奥歯|おくば}で、かぶせ{物|もの}と{詰|つ}め{物|もの}を{比|くら}べた{研究|けんきゅう}では、{次|つぎ}のことがわかっています。</p>
+      <p>{詰|つ}め{物|もの}は、なくなった{部分|ぶぶん}だけを{補|おぎな}います。{穴|あな}が{大|おお}きいと、まわりの{歯|は}の{壁|かべ}がうすくなります。かぶせ{物|もの}は{歯|は}{全体|ぜんたい}をおおいます。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
+      <p>{乳歯|にゅうし}でかぶせ{物|もの}と{詰|つ}め{物|もの}を{比|くら}べた{研究|けんきゅう}の結果です。</p>
       <ul>
-        <li>かぶせ{物|もの}のほうが、{感染|かんせん}したり{歯|は}をぬいたりするような{大|おお}きな{失敗|しっぱい}が{少|すく}なかった。{後|あと}で{痛|いた}みが{出|で}ることも{少|すく}なかった。<sup class="cite"><a href="#ref-2">2</a></sup></li>
-        <li>2{年|ねん}{後|ご}にうまく{使|つか}えていたのは、かぶせ{物|もの}が100{本|ぽん}{中|ちゅう}{約|やく}93{本|ぼん}、{大|おお}きな{詰|つ}め{物|もの}が100{本|ぽん}{中|ちゅう}80{本|ぽん}だった。<sup class="cite"><a href="#ref-6">6</a></sup></li>
-        <li>5{年|ねん}{間|かん}の{研究|けんきゅう}で、{大|おお}きな{失敗|しっぱい}はかぶせ{物|もの}が100{本|ぽん}{中|ちゅう}3{本|ぼん}、{詰|つ}め{物|もの}が100{本|ぽん}{中|ちゅう}{約|やく}17{本|ほん}だった。<sup class="cite"><a href="#ref-3">3</a></sup></li>
+        <li>かぶせ{物|もの}は{大|おお}きな{失敗|しっぱい}や{後|あと}の{痛|いた}みが{少|すく}なかった。<sup class="cite"><a href="#ref-2">2</a></sup></li>
+        <li>2{年|ねん}{後|ご}に{良好|りょうこう}だったのは、かぶせ{物|もの}が100{本|ぽん}{中|ちゅう}93{本|ぼん}、{詰|つ}め{物|もの}は80{本|ぽん}だった。<sup class="cite"><a href="#ref-6">6</a></sup></li>
+        <li>5{年|ねん}{研究|けんきゅう}の{大|おお}きな{失敗|しっぱい}は、かぶせ{物|もの}が100{本|ぽん}{中|ちゅう}3{本|ぼん}、{詰|つ}め{物|もの}は{約|やく}17{本|ほん}だった。<sup class="cite"><a href="#ref-3">3</a></sup></li>
       </ul>
-      <p>アメリカの{小児|しょうに}{歯科|しか}の{学会|がっかい}は、{金属|きんぞく}のかぶせ{物|もの}をすすめています。むし{歯|ば}になりやすく、{奥歯|おくば}に{大|おお}きな{穴|あな}がある{子|こ}どもが{対象|たいしょう}です。<sup class="cite"><a href="#ref-1">1</a></sup>{小|ちい}さな{穴|あな}なら、{詰|つ}め{物|もの}がよいこともあります。<span><sup class="cite"><a href="#ref-1">1</a></sup></span>どれがよいかは、お{子|こ}さんの{歯科医師|しかいし}に{相談|そうだん}してください。</p>
+      <p>{小|ちい}さな{穴|あな}なら{詰|つ}め{物|もの}がよいこともあります。<sup class="cite"><a href="#ref-1">1</a></sup>{担当|たんとう}の{歯科医師|しかいし}に{相談|そうだん}してください。</p>
     </div>
   </section>
 
   <section>
     <div lang="en">
       <h2>The Hall Technique</h2>
-      <p>Some dentists use another way, called the Hall Technique. The dentist glues a steel crown over the tooth as it is. They do not numb the tooth, take out the decay or trim the tooth. The crown seals the decay in, which helps stop it.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup></p>
-      <p>The <b>Shaped</b> stage in the model shows the usual way. With the Hall Technique, the crown would go over the tooth as it is.</p>
+      <p>With the Hall Technique, the dentist glues a steel crown over the tooth without numbing or trimming. The crown seals the decay inside, which helps stop it.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup></p>
+      <p>Choose the <b>Hall spacers</b> stage above to see blue rubber rings placed between teeth 74, 75 and 36. These gently make room before the crown goes on. You can also watch the full Hall Technique animation above.</p>
     </div>
     <div lang="ja">
       <h2>ホール・テクニック</h2>
-      <p>ホール・テクニックという{別|べつ}の{方法|ほうほう}もあります。{麻酔|ますい}をせず、むし{歯|ば}も{取|と}らず、{歯|は}も{削|けず}らずに、{金属|きんぞく}のかぶせ{物|もの}をそのままつけます。むし{歯|ば}をかぶせ{物|もの}の{中|なか}に{閉|と}じこめて、{進|すす}みにくくします。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup></p>
-      <p>モデルの「{形|かたち}を{整|ととの}える」は、ふつうの{方法|ほうほう}です。ホール・テクニックでは、{削|けず}らない{歯|は}にそのままかぶせます。</p>
+      <p>ホール・テクニックでは、{麻酔|ますい}も{歯|は}を{削|けず}ることもしません。むし{歯|ば}をかぶせ{物|もの}の{中|なか}に{閉|と}じこめて、{進|すす}みにくくします。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup></p>
+      <p>「ホール{法|ほう}」の{段階|だんかい}で、74・75・36の{間|あいだ}に{青|あお}いゴムのリングが{入|はい}った{姿|すがた}を{見|み}られます。{上|うえ}のアニメーションでも{流|なが}れを{確認|かくにん}できます。</p>
     </div>
   </section>
 
@@ -165,7 +326,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
     <details class="clin">
       <summary><span lang="en">For clinicians: evidence and how the model was made</span><span lang="ja">{医療者向|いりょうしゃむ}け：{根拠|こんきょ}とモデルの{作|つく}り{方|かた}</span></summary>
       <div lang="en">
-        <p>Tooth: mandibular second primary molar (FDI 75), with the developing second premolar (35) in its crypt. Indications (AAPD): multisurface or large lesions, after pulpotomy or pulpectomy, developmental defects, fractured teeth, and high caries risk, especially under sedation or general anaesthesia.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup> AAPD notes that most evidence for preformed metal crowns is from non-randomised and retrospective studies.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+        <p>Quadrant: mandibular left posterior segment with primary molars (FDI 74, 75), first permanent molar (36), and developing premolar crowns (34, 35) in bony crypts. Indications (AAPD): multisurface or large lesions, after pulpotomy or pulpectomy, developmental defects, fractured teeth, and high caries risk, especially under sedation or general anaesthesia.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup> AAPD notes that most evidence for preformed metal crowns is from non-randomised and retrospective studies.<sup class="cite"><a href="#ref-1">1</a></sup></p>
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Source</th><th scope="col">Finding</th></tr></thead>
           <tbody>
@@ -175,42 +336,68 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
             <tr><td>Hall Technique RCT, 5 years<sup class="cite"><a href="#ref-3">3</a></sup></td><td>Major failures 3% (Hall) vs 16.5% (GDP restorations); minor failures 5% vs 42%.</td></tr>
           </tbody>
         </table></div>
-        <p>Model: Z-Anatomy permanent lower first molar and pulp scaled to primary second molar size (crown 9.9 mm MD, 8.7 mm BL, crown height 5.5 mm, root 9.8 mm),<sup class="cite"><a href="#ref-7">7</a></sup> roots straightened and flared. Illustrative preparation: 1.5 mm occlusal reduction following the cusps, 1.0 mm mesial and distal slices, no buccal or lingual reduction, margin 0.5 mm below the CEJ. Crown wall 0.35 mm (thicker than real, for printing). Gum and bone are a teaching block. Details: tools/ssc/README.md in the Vivatheca repository.</p>
+        <p>Model (v2.0, BodyParts3D 4.0, CC BY 4.0): permanent lower left molar 36 (FJ1254), developing premolar crown caps 34 (FJ1255) and 35 (FJ1257), and alveolar contour (FJ3289) posed strictly rigidly (det(R) = +1.0, uniform scale). Primary molars 75 (10.2 mm MD × 9.24 mm BL × 5.54 mm H, flared ribbon roots to −9.8 mm) and 74 with high-mesial-horn primary pulp are parametrically sculpted to Wheeler/Nelson (2020).<sup class="cite"><a href="#ref-7">7</a></sup> Clearances: 35 to 75 roots 0.38 mm; MOD decay to pulp horn 0.56 mm. Preparation: 1.5 mm cusp-following occlusal reduction, 1.0 mm mesial/distal slices, no buccal/lingual reduction, margin 0.5 mm below CEJ. Digital NiCr crown shell: smooth satin SDF shell (nominal 0.30 mm, luting cement intaglio). Separate Phase B 2× printable STL kit uses thicker walls and 0.25 mm slip-fit sockets. Details: tools/ssc/README.md.</p>
       </div>
       <div lang="ja">
-        <p>{歯|は}：{下顎|かがく}{第二|だいに}{乳臼歯|にゅうきゅうし}（FDI 75）と、{歯胚|しはい}の{中|なか}で{育|そだ}つ{第二|だいに}{小臼歯|しょうきゅうし}（35）。AAPDの{適応|てきおう}：{多面|ためん}・{大|おお}きなう{蝕|しょく}、{断髄|だんずい}・{抜髄|ばつずい}{後|ご}、{形成|けいせい}{不全|ふぜん}、{破折|はせつ}、う{蝕|しょく}{高|こう}リスク（{特|とく}に{鎮静|ちんせい}・{全身|ぜんしん}{麻酔|ますい}{下|か}）。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup>{既製|きせい}{金属|きんぞく}{冠|かん}の{根拠|こんきょ}の{多|おお}くは{非|ひ}ランダム{化|か}・{後|こう}ろ{向|む}き{研究|けんきゅう}です。<sup class="cite"><a href="#ref-1">1</a></sup></p>
+        <p>{部位|ぶい}：{左下|ひだりした}{乳臼歯|にゅうきゅうし}（FDI 74・75）、{第一|だいいち}{大臼歯|だいきゅうし}（36）、{歯槽骨|しそうこつ}{内|ない}で{発育中|はついくちゅう}の{小臼歯|しょうきゅうし}（34・35）。AAPDの{適応|てきおう}：{多面|ためん}・{大|おお}きなう{蝕|しょく}、{断髄|だんずい}・{抜髄|ばつずい}{後|ご}、{形成|けいせい}{不全|ふぜん}、{破折|はせつ}、う{蝕|しょく}{高|こう}リスク（{特|とく}に{鎮静|ちんせい}・{全身|ぜんしん}{麻酔|ますい}{下|か}）。<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup>{既製|きせい}{金属|きんぞく}{冠|かん}の{根拠|こんきょ}の{多|おお}くは{非|ひ}ランダム{化|か}・{後|こう}ろ{向|む}き{研究|けんきゅう}です。<sup class="cite"><a href="#ref-1">1</a></sup></p>
         <p>コクラン・レビュー（2015）：{長期|ちょうき}の{大|だい}{失敗|しっぱい} RR 0.18（95% CI 0.06〜0.56、3{試験|しけん}346{歯|し}）、{疼痛|とうつう} RR 0.15（0.04〜0.67、2{試験|しけん}312{歯|し}）。<sup class="cite"><a href="#ref-2">2</a></sup>{系統的|けいとうてき}レビュー（2000）：{失敗率|しっぱいりつ}は{既製|きせい}{金属|きんぞく}{冠|かん}1.9〜30.3%、アマルガム11.6〜88.7%。<sup class="cite"><a href="#ref-5">5</a></sup>{後|こう}ろ{向|む}き{研究|けんきゅう}（2021、988{歯|し}）：2{年|ねん}{生存率|せいぞんりつ}92.8%{対|たい}80.0%。<sup class="cite"><a href="#ref-6">6</a></sup>ホール・テクニックRCT（5{年|ねん}）：{大|だい}{失敗|しっぱい}3%{対|たい}16.5%、{小|しょう}{失敗|しっぱい}5%{対|たい}42%。<sup class="cite"><a href="#ref-3">3</a></sup></p>
-        <p>モデル：Z-Anatomyの{下顎|かがく}{第一|だいいち}{大臼歯|だいきゅうし}と{歯髄|しずい}を{第二|だいに}{乳臼歯|にゅうきゅうし}の{大|おお}きさに{縮小|しゅくしょう}（{歯冠|しかん}{近遠心|きんえんしん}9.9 mm、{頬舌|きょうぜつ}8.7 mm、{歯冠|しかん}{高|こう}5.5 mm、{歯根|しこん}9.8 mm）。<sup class="cite"><a href="#ref-7">7</a></sup>{形成|けいせい}は{説明用|せつめいよう}：{咬合面|こうごうめん}1.5 mm、{近遠心|きんえんしん}{各|かく}1.0 mm、{頬舌側|きょうぜつそく}は{削|けず}らず、マージンはCEJの0.5 mm{下|した}。{冠|かん}の{厚|あつ}さ0.35 mm（{印刷用|いんさつよう}に{実際|じっさい}より{厚|あつ}い）。</p>
+        <p>モデル（v2.0、BodyParts3D 4.0、CC BY 4.0）：{左下|ひだりした}36（FJ1254）、{発育中|はついくちゅう}の34（FJ1255）・35（FJ1257）、{下顎骨|かがくこつ}{輪郭|りんかく}（FJ3289）を{拡大縮小|かくだいしゅくしょう}せず{剛体|ごうたい}{配置|はいち}（det(R) = +1.0）。{乳臼歯|にゅうきゅうし}75（{近遠心|きんえんしん}10.2 mm、{頬舌|きょうぜつ}9.24 mm、{高|たか}さ5.54 mm、{歯根|しこん}−9.8 mm）と74・{歯髄|しずい}はWheeler（2020）に基づき{造形|ぞうけい}。<sup class="cite"><a href="#ref-7">7</a></sup>35と75{歯根|しこん}の間隔0.38 mm、う{蝕|しょく}と{髄角|ずいかく}の間隔0.56 mm。{印刷|いんさつ}{用|よう}2{倍|ばい}STLキットは{厚|あつ}みとすき{間|ま}を{分|わ}けて{設計|せっけい}。</p>
       </div>
     </details>
+  </section>
+
+  <section id="clinical-images">
+    <div lang="en">
+      <h2>Real steel crowns</h2>
+      <p class="clinical-note">These pictures are of real children's teeth. The parents agreed to their use. Image 1 is from one child. This tooth did not have decay. Its outer layer did not grow properly, so it broke down. Dentists use the same crown for both problems.<sup class="cite"><a href="#ref-1">1</a></sup> Images 2 and 3 are from a study of children with decay. Each picture keeps its own licence, given under it. The model licence does not cover them.</p>
+    </div>
+    <div lang="ja">
+      <h2>{実際|じっさい}のかぶせ{物|もの}</h2>
+      <p class="clinical-note">これらは{実際|じっさい}の{子|こ}どもの{歯|は}の{画像|がぞう}で、{保護者|ほごしゃ}が{使用|しよう}に{同意|どうい}しています。{画像|がぞう}1は1{人|り}の{子|こ}どもの{歯|は}で、{保護者|ほごしゃ}が{教育|きょういく}と{論文|ろんぶん}での{使用|しよう}に{同意|どうい}しています。この{歯|は}はむし{歯|ば}ではありません。{歯|は}の{表面|ひょうめん}がうまく{育|そだ}たず、くずれていました。どちらの{場合|ばあい}も、{同|おな}じかぶせ{物|もの}を{使|つか}います。<sup class="cite"><a href="#ref-1">1</a></sup>{画像|がぞう}2と3は、むし{歯|ば}のある{子|こ}どもの{研究|けんきゅう}からのものです。{各画像|かくがぞう}のライセンスは{下|した}に{示|しめ}すとおりで、モデルのライセンスとは{別|べつ}です。</p>
+    </div>
+    <figure class="clin-fig" id="img-1">
+      <img src="/images/clinical/stainless-steel-crown/ssc-75-before-after.jpg" width="902" height="300" loading="lazy" alt="Two close-up photos of one lower baby back tooth. Left: yellow-brown, rough and broken down. Right: covered by a shiny steel crown.">
+      <figcaption><span lang="en"><b>Image 1. The same baby tooth, before and after.</b> It is the same tooth as in the model, the lower left back baby tooth (75). Left: before treatment. The tooth is soft and broken down. Right: with a steel crown.</span><span lang="ja"><b>{画像|がぞう}1. {同|おな}じ{乳歯|にゅうし}の{前|まえ}と{後|あと}。</b>モデルと{同|おな}じ、{左下|ひだりした}の{一番|いちばん}{奥|おく}の{乳歯|にゅうし}（75）です。{左|ひだり}：{治療前|ちりょうまえ}。{歯|は}がやわらかく、くずれています。{右|みぎ}：{金属|きんぞく}のかぶせ{物|もの}をつけた{後|あと}。</span>
+        <span class="credit">Bandeira Lopes L, Machado V, Botelho J, Baghdadi ZD. A four-year follow-up case report of hypomineralized primary second molars rehabilitated with stainless steel crowns. Children (Basel). 2021;8(10):923, Figures 1C and 3C. <a href="https://doi.org/10.3390/children8100923">doi.org/10.3390/children8100923</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: panel C cut from Figures 1 and 3 (panel letters removed), placed side by side and resized. The article records the parents' consent to use the case records for teaching and scientific publication.</span></figcaption>
+    </figure>
+    <figure class="clin-fig" id="img-2">
+      <img src="/images/clinical/stainless-steel-crown/ssc-75-hall-photos.jpg" width="1600" height="513" loading="lazy" alt="Six close-up photos of the same lower baby back tooth seen from above, labelled a to f. In a, the tooth is white with dark brown spots in its grooves. In b to f, it is covered by a shiny steel crown that stays in place.">
+      <figcaption><span lang="en"><b>Image 2. A decayed baby tooth, then a steel crown, over one year.</b> It is the same tooth as in the model, the lower left back baby tooth (75), seen from above. (a) Before: there is decay in the grooves. (b) Just after the crown went on. (c to f) One, three, six and twelve months later. The crown is still in place. This dentist used the Hall Technique. The tooth was not trimmed and the decay was not taken out.</span><span lang="ja"><b>{画像|がぞう}2. むし{歯|ば}の{乳歯|にゅうし}に{金属|きんぞく}のかぶせ{物|もの}をつけてからの1{年|ねん}。</b>モデルと{同|おな}じ、{左下|ひだりした}の{一番|いちばん}{奥|おく}の{乳歯|にゅうし}（75）を{上|うえ}から{見|み}た{写真|しゃしん}です。（a）{治療前|ちりょうまえ}：{溝|みぞ}にむし{歯|ば}があります。（b）かぶせ{物|もの}をつけた{直後|ちょくご}。（c～f）1か{月|げつ}、3か{月|げつ}、6か{月|げつ}、12か{月|げつ}{後|ご}。かぶせ{物|もの}はそのままついています。この{歯科医師|しかいし}はホール・テクニックを{使|つか}いました。{歯|は}をけずらず、むし{歯|ば}も{取|と}っていません。</span>
+        <span class="credit">Ramadan Y, Baraka M, Dean JA, Wahba NA. Clinical and radiographic success of bioflex versus stainless steel crowns using the Hall technique in primary molars: a 12-month randomized controlled trial. Clin Oral Investig. 2026;30(11):544, Figure 2 (stainless steel crown on tooth 75, ICDAS 4). <a href="https://doi.org/10.1007/s00784-026-07156-4">doi.org/10.1007/s00784-026-07156-4</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted from WebP to JPEG; otherwise unchanged. Intraoral close-ups only, no face; the article states written informed consent was obtained from parents or guardians before enrolment.</span></figcaption>
+    </figure>
+    <figure class="clin-fig" id="img-3">
+      <img src="/images/clinical/stainless-steel-crown/ssc-75-hall-xrays.jpg" width="1598" height="279" loading="lazy" alt="Four X-rays of lower back baby teeth, labelled a to d. In a, the baby tooth has no crown and an adult tooth is growing in the bone below it. In b to d, the baby tooth has a bright white steel crown, and the bone and the growing adult tooth below look healthy.">
+      <figcaption><span lang="en"><b>Image 3. X-rays of a steel crown on the same kind of tooth.</b> The lower left back baby tooth (75), from the same study. (a) Before the crown. You can see the adult tooth growing in the bone below, as in the model. (b) Just after the crown went on. The crown shows up bright white. (c, d) Six and twelve months later. The roots and the bone look healthy.</span><span lang="ja"><b>{画像|がぞう}3. {同|おな}じ{種類|しゅるい}の{歯|は}につけた{金属|きんぞく}のかぶせ{物|もの}のX{線|せん}{写真|しゃしん}。</b>{同|おな}じ{研究|けんきゅう}の、{左下|ひだりした}の{一番|いちばん}{奥|おく}の{乳歯|にゅうし}（75）です。（a）かぶせ{物|もの}をつける{前|まえ}。モデルと{同|おな}じように、{下|した}の{骨|ほね}の{中|なか}で{大人|おとな}の{歯|は}が{育|そだ}っています。（b）かぶせ{物|もの}をつけた{直後|ちょくご}。かぶせ{物|もの}は{白|しろ}く{写|うつ}ります。（c、d）6か{月|げつ}{後|ご}と12か{月|げつ}{後|ご}。{根|ね}と{骨|ほね}は{健康|けんこう}に{見|み}えます。</span>
+        <span class="credit">Ramadan Y, Baraka M, Dean JA, Wahba NA. Clinical and radiographic success of bioflex versus stainless steel crowns using the Hall technique in primary molars: a 12-month randomized controlled trial. Clin Oral Investig. 2026;30(11):544, Figure 4 (periapical radiographs of a stainless steel crown on tooth 75). <a href="https://doi.org/10.1007/s00784-026-07156-4">doi.org/10.1007/s00784-026-07156-4</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted from WebP to JPEG; otherwise unchanged. Radiographs only. The article does not say whether Images 2 and 3 are the same child.</span></figcaption>
+    </figure>
   </section>
 
   <section>
     <div lang="en">
       <h2>3D printing</h2>
-      <p><a class="download" href="downloads/vivatheca-stainless-steel-crown-2x.zip">Download 3D print files (STL, 2 times life size)</a></p>
-      <p class="small">Separate STL parts so you can print them in different colours: bone and gum base, the adult tooth, one baby tooth for each stage (decay and filling are separate parts), the shaped tooth, the cement and the crown. Print the crown in silver. Size: 2 times life size, because this baby tooth is only about 10 mm across.</p>
+      <p data-justify-skip><a class="download" href="downloads/vivatheca-stainless-steel-crown-2x.zip">Download 3D print files (STL, 15 parts, 2 times life size)</a></p>
+      <p class="small">This separate printable kit keeps thicker walls and slip-fit sockets so it prints cleanly in multi-colour filaments. It includes bone, gum, neighbours 74 and 36, developing premolars 34 and 35, Hall spacers, decay, filling, shaped tooth, cement and a snap-on steel crown.</p>
     </div>
     <div lang="ja">
       <h2>3Dプリント</h2>
-      <p><a class="download" href="downloads/vivatheca-stainless-steel-crown-2x.zip">3Dプリント{用|よう}ファイル（STL、{実物|じつぶつ}の2{倍|ばい}）</a></p>
-      <p class="small">{色|いろ}を{変|か}えて{印刷|いんさつ}できるよう、{骨|ほね}と{歯|は}ぐきの{台|だい}、{大人|おとな}の{歯|は}、{段階|だんかい}ごとの{乳歯|にゅうし}（むし{歯|ば}と{詰|つ}め{物|もの}は{別|べつ}パーツ）、{形|かたち}を{整|ととの}えた{歯|は}、セメント、かぶせ{物|もの}を{別|べつ}のSTLにしています。かぶせ{物|もの}は{銀色|ぎんいろ}で{印刷|いんさつ}してください。この{乳歯|にゅうし}は{幅|はば}{約|やく}10 mmと{小|ちい}さいので、2{倍|ばい}の{大|おお}きさにしています。</p>
+      <p data-justify-skip><a class="download" href="downloads/vivatheca-stainless-steel-crown-2x.zip">3Dプリント{用|よう}ファイル（STL、15パーツ、{実物|じつぶつ}の2{倍|ばい}）</a></p>
+      <p class="small">{印刷|いんさつ}しやすいよう{厚|あつ}みとすき{間|ま}を{調整|ちょうせい}した{別|べつ}{設計|せっけい}のキットです。{骨|ほね}、{歯|は}ぐき、74・36、34・35、ホール{法|ほう}のゴム、むし{歯|ば}、{詰|つ}め{物|もの}、{削|けず}った{歯|は}、セメント、かぶせ{物|もの}を{別|べつ}パーツにしています。</p>
     </div>
-    <p class="small"><span class="status">Not yet clinically reviewed.</span><span lang="en"> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. Printed models are not sterile and must not be put in the mouth; small parts are a choking hazard. <a href="/disclaimer">Full disclaimer</a></span><span lang="ja"><br><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。{印刷|いんさつ}した{模型|もけい}は{清潔|せいけつ}ではないので{口|くち}に{入|い}れないでください。{小|ちい}さな{部品|ぶひん}は{誤飲|ごいん}の{危険|きけん}があります。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a></span></p>
+    <p class="small"><span lang="en"><span class="status">Not yet clinically reviewed.</span> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. Printed models are not sterile and must not be put in the mouth; small parts are a choking hazard. <a href="/disclaimer">Full disclaimer</a></span><span lang="ja"><br><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。{印刷|いんさつ}した{模型|もけい}は{清潔|せいけつ}ではないので{口|くち}に{入|い}れないでください。{小|ちい}さな{部品|ぶひん}は{誤飲|ごいん}の{危険|きけん}があります。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a></span></p>
   </section>
 
   <section class="disclaimer">
     <h2><span lang="en">About this model</span><span lang="ja">このモデルについての{注意|ちゅうい}</span></h2>
-    <p><span class="status">Not yet clinically reviewed.</span> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></p>
+    <p lang="en"><span class="status">Not yet clinically reviewed.</span> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></p>
     <p lang="ja" class="small"><strong>{臨床|りんしょう}レビュー{未実施|みじっし}。</strong>{教育用|きょういくよう}の{模型|もけい}です。{特定|とくてい}の{患者|かんじゃ}ではなく{一般的|いっぱんてき}な{解剖|かいぼう}や{疾患|しっかん}を{示|しめ}したもので、{簡略化|かんりゃくか}されており{誤|あやま}りを{含|ふく}む{可能性|かのうせい}があります。{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイド、{体内|たいない}・{体表|たいひょう}での{使用|しよう}には{用|もち}いないでください。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a>　この{日本語|にほんご}{訳|やく}は{参考|さんこう}{訳|やく}です。{英語|えいご}{版|ばん}と{内容|ないよう}が{異|こと}なる{場合|ばあい}は、{英語|えいご}{版|ばん}が{優先|ゆうせん}します。このページの{日本語|にほんご}はまだ{日本語|にほんご}を{母語|ぼご}とする{医療者|いりょうしゃ}の{確認|かくにん}を{受|う}けていません。</p>
-    <p class="small"><span lang="en">Prototype, version 0.2. The baby tooth is made by resizing an adult tooth shape and spreading its roots. Gum and bone are simple blocks, as on a teaching model, and the teeth next to it are left out. The size of the decay, the amount of trimming and the crown thickness are illustrations, not measurements. Colours: tooth and bone as the Vivatheca wisdom tooth model, purple for the filling, silver for the crown, red for the nerve.</span><span lang="ja">プロトタイプ（{版|はん}0.2）。{乳歯|にゅうし}は{大人|おとな}の{歯|は}の{形|かたち}を{縮|ちぢ}め、{根|ね}を{広|ひろ}げて{作|つく}りました。{歯|は}ぐきと{骨|ほね}は{教育用|きょういくよう}の{簡単|かんたん}なブロックで、{隣|となり}の{歯|は}は{省|はぶ}いています。むし{歯|ば}の{大|おお}きさ、{削|けず}る{量|りょう}、かぶせ{物|もの}の{厚|あつ}さは{説明用|せつめいよう}で、{実測|じっそく}ではありません。{歯|は}と{骨|ほね}の{色|いろ}は Vivatheca の{親知|おやし}らずモデルと{同|おな}じで、{詰|つ}め{物|もの}は{紫|むらさき}、かぶせ{物|もの}は{銀色|ぎんいろ}、{神経|しんけい}は{赤|あか}です。</span></p>
-    <p class="small credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: lower first molar, its pulp and the second premolar extracted, resized and reshaped; decay, filling, trimming, cement, crown, gum and bone added. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="small"><span lang="en">Version 2.0. The adult tooth (36), growing premolars (34 and 35) and jaw outline come from BodyParts3D 4.0. Primary molars (74 and 75) and the pulp are shaped to textbook sizes. Decay size, trimming and crown thickness are illustrations, not patient measurements.</span><span lang="ja">{版|はん}2.0。{大人|おとな}の{歯|は}（36）、{育|そだ}つ{小臼歯|しょうきゅうし}（34・35）、あごの{輪郭|りんかく}は BodyParts3D 4.0 を{使用|しよう}。{乳歯|にゅうし}（74・75）と{神経|しんけい}は{教科書|きょうかしょ}の{大|おお}きさに合わせて{造形|ぞうけい}しました。むし{歯|ば}や{削|けず}る{量|りょう}は{説明用|せつめいよう}です。</span></p>
+    <p class="small credit">3D model: made by Vivatheca from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D 4.0</a> (© The Database Center for Life Science, CC BY 4.0). Changed: left mandibular molar (FJ1254), developing premolar crowns (FJ1255, FJ1257) and alveolar ridge contour (FJ3289) posed rigidly; primary molars 74 and 75, primary pulp, MOD decay, filling, preparation, Hall Technique spacers, cement, satin steel crown, scalloped gingiva and three animations added. This model is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </section>
 
   <section class="refs">
   <details open>
     <summary><h2><span lang="en">Sources</span><span lang="ja">{出典|しゅってん}</span></h2></summary>
-    <p class="small"><span lang="en">Where this information comes from: when steel crowns are used and the advice come from the American Academy of Pediatric Dentistry guideline (1). Results come from a Cochrane systematic review (2), clinical studies (3, 6) and a systematic review (5). Tooth sizes come from a dental anatomy textbook (7). Each sentence above shows its source number.</span><span lang="ja">{情報|じょうほう}の{出典|しゅってん}：{使|つか}う{場面|ばめん}とすすめは{米国|べいこく}{小児|しょうに}{歯科|しか}{学会|がっかい}のガイドライン（1）、{結果|けっか}はコクランの{系統的|けいとうてき}レビュー（2）、{臨床|りんしょう}{研究|けんきゅう}（3、6）、{系統的|けいとうてき}レビュー（5）、{歯|は}の{大|おお}きさは{歯科|しか}{解剖学|かいぼうがく}の{教科書|きょうかしょ}（7）によります。{各|かく}{文|ぶん}に{出典|しゅってん}{番号|ばんごう}をつけています。</span></p>
+    <p class="small"><span lang="en">Advice comes from the American Academy of Pediatric Dentistry guideline (1). Results come from a Cochrane review (2), clinical studies (3, 6) and a systematic review (5). Tooth sizes come from a dental anatomy textbook (7).</span><span lang="ja">{助言|じょげん}は{米国|べいこく}{小児|しょうに}{歯科|しか}{学会|がっかい}のガイドライン（1）、{結果|けっか}はコクラン・レビュー（2）、{臨床|りんしょう}{研究|けんきゅう}（3、6）、{系統的|けいとうてき}レビュー（5）、{歯|は}の{大|おお}きさは{教科書|きょうかしょ}（7）によります。</span></p>
     <ol>
       <li id="ref-1">American Academy of Pediatric Dentistry. Pediatric restorative dentistry (Best Practices: Restorative Dentistry). The Reference Manual of Pediatric Dentistry. Chicago, IL: American Academy of Pediatric Dentistry; 2025:473-86. <a href="https://www.aapd.org/media/policies_guidelines/bp_restorativedent.pdf">aapd.org</a></li>
       <li id="ref-2">Innes NPT, Ricketts D, Chong LY, Keightley AJ, Lamont T, Santamaria RM. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512. <a href="https://doi.org/10.1002/14651858.CD005512.pub3">doi.org/10.1002/14651858.CD005512.pub3</a></li>
@@ -223,10 +410,9 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
   </details>
   </section>
 
-  <p class="small"><span lang="en">Version 0.2, 5 November 2026. Journal sources checked on PubMed. Patient text checked with the patient-education-toolkit rules.</span><span lang="ja">{版|はん}0.2、2026{年|ねん}11{月|がつ}5{日|か}。{論文|ろんぶん}の{出典|しゅってん}は PubMed で{確認|かくにん}。</span></p>
+  <p class="small"><span lang="en">Version 2.0, 1 January 2027. Journal sources checked on PubMed. Patient text checked with the patient-education-toolkit rules.</span><span lang="ja">{版|はん}2.0、2027{年|ねん}1{月|がつ}1{日|にち}。{論文|ろんぶん}の{出典|しゅってん}は PubMed で{確認|かくにん}。</span></p>
 </main>
-<!-- CONTACT: copy of app/contact.ts. When the Instagram/X handles are known, turn the
-     "Coming soon" items into links like the email one. -->
+<!-- CONTACT: copy of app/contact.ts (filled in by /contact.js). -->
 <footer class="contact" aria-labelledby="contact-h">
   <h2 id="contact-h"><span lang="en">Contact us</span><span lang="ja">お{問|と}い{合|あ}わせ</span></h2>
   <p><span lang="en">Questions, corrections or ideas for a model? Follow Vivatheca or get in touch.</span><span lang="ja">{模型|もけい}についてのご{質問|しつもん}、{誤|あやま}りのご{指摘|してき}、アイデアをお{待|ま}ちしています。Vivathecaをフォローするか、お{気軽|きがる}にご{連絡|れんらく}ください。</span></p>
@@ -237,7 +423,17 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
   </ul>
   <p class="small"><span lang="en">Vivatheca is for general education only. It is not medical advice and must not be used for diagnosis, treatment planning or surgical guidance. Talk to a qualified health professional about your own health. <a href="/disclaimer">Full disclaimer</a></span><span lang="ja">Vivathecaは{一般的|いっぱんてき}な{教育|きょういく}のみを{目的|もくてき}としています。{医療上|いりょうじょう}の{助言|じょげん}ではなく、{診断|しんだん}、{治療|ちりょう}{計画|けいかく}、{手術|しゅじゅつ}ガイドには{使用|しよう}できません。ご{自身|じしん}の{健康|けんこう}については、{資格|しかく}のある{医療|いりょう}{専門家|せんもんか}にご{相談|そうだん}ください。<a href="/disclaimer">{免責|めんせき}{事項|じこう}の{全文|ぜんぶん}</a></span></p>
 </footer>
+<script src="vi.js"></script>
+<script src="/inline-vi.js"></script>
 <script src="viewer.js"></script>
+<script src="/contact.js"></script>
 <script src="/model-page.js"></script>
+<script src="/fullscreen.js"></script>
+<script src="/model-ar.js"></script>
+<script src="/videos/videos.js"></script>
+<script src="/video-embed.js"></script>
+<script src="/model-parts.js"></script>
+<script src="/model-labels.js"></script>
+<script src="/share-tools.js"></script>
 </body>
 </html>

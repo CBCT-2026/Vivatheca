@@ -95,8 +95,8 @@ test('a static model page (periodontitis) and an app page (bone graft) both add 
   await expect(sheet.getByRole('heading', { name: 'A bone graft for the cleft in the upper jaw' })).toBeVisible();
   await expect(sheet.locator('.vp-model:visible')).toHaveCount(2);
   await expect(sheet.locator('.vp-qr-code svg')).toHaveCount(2);
-  // Each section carries its own licence line (periodontitis is CC BY-SA, like the site) and source links stay unique.
-  await expect(sheet.locator('[data-vp-model="periodontitis"]')).toContainText('CC BY-SA 4.0');
+  // Each section carries its own licence line (periodontitis v2.0 is CC BY 4.0 from BodyParts3D) and source links stay unique.
+  await expect(sheet.locator('[data-vp-model="periodontitis"]')).toContainText('CC BY 4.0');
   await expect(sheet.locator('[data-vp-model="alveolar-bone-graft"] .vp-sources li').first()).toHaveAttribute('id', 'src-alveolar-bone-graft-1');
   await expect(sheet.locator('[data-vp-model="periodontitis"]').getByRole('link', { name: 'Source 1' }).first()).toHaveAttribute('href', '#src-periodontitis-1');
   await expect(sheet.locator('.vp-model:visible .vp-url')).toHaveText(['vivatheca.com/periodontitis/', 'vivatheca.com/models/alveolar-bone-graft']);

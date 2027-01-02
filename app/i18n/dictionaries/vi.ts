@@ -530,9 +530,9 @@ const vi = withFallback(en, {
     ],
     "simplifyHeading": "Những gì mô hình đơn giản hóa",
     "simplify": [
-      "Răng là răng hàm lớn thứ nhất hàm dưới vĩnh viễn và tủy của Z-Anatomy, thu nhỏ theo kích thước điển hình của răng hàm sữa thứ hai (thân răng 9,9 mm gần - xa, 8,7 mm ngoài - trong, chiều cao thân 5,5 mm, chân 9,8 mm), với chân răng được làm thẳng và loe ra.[7]",
-      "Cách mài chỉ mang tính minh họa: mài mặt nhai 1,5 mm theo các múi, mài mặt gần và mặt xa 1,0 mm, không mài mặt ngoài và mặt trong, bờ nằm dưới đường nối men - xê măng 0,5 mm. Đây là giá trị giảng dạy, không lấy từ một nguồn nào.",
-      "Thành mão dày 0,35 mm, dày hơn mão thật để in được. Lợi và xương là khối giảng dạy. Kỹ thuật Hall được mô tả nhưng không làm thành một giai đoạn riêng."
+      "Phiên bản 2.0 dựa trên BodyParts3D 4.0 (CC BY 4.0): răng cối lớn thứ nhất hàm dưới bên trái (36), mầm răng cối nhỏ (34, 35) và đường viền xương hàm dưới được đặt cứng không thay đổi tỷ lệ, cùng các răng cối sữa (74, 75) dựng theo kích thước sách Wheeler (thân răng 75: 10,2 mm gần - xa, 9,24 mm ngoài - trong, cao 5,54 mm, chóp chân răng −9,8 mm).[7]",
+      "Cách mài chỉ mang tính minh họa: mài mặt nhai 1,5 mm theo các múi, mài mặt gần và mặt xa 1,0 mm, không mài mặt ngoài và mặt trong, bờ nằm dưới đường nối men - xê măng 0,5 mm. Đây là giá trị giảng dạy, không phải số đo bệnh nhân.",
+      "Sáu giai đoạn gồm thêm bước đặt vòng thun tách kẽ màu xanh của kỹ thuật Hall, cùng ba hoạt ảnh (đặt mão thông thường, kỹ thuật Hall và thay răng tự nhiên). Bộ STL in 3D gấp 2 lần được làm riêng với thành dày hơn và khớp lắp lỏng để không ảnh hưởng mô hình số."
     ],
     "questionsHeading": "Tự kiểm tra",
     "questions": [
@@ -1583,8 +1583,8 @@ const vi = withFallback(en, {
       "periodontitis": {
         "title": "Viêm nha chu giai đoạn I đến IV (phân loại AAP/EFP 2017)",
         "specialty": "Nha chu",
-        "summary": "Tiêu xương quanh các răng hàm dưới ở từng giai đoạn viêm nha chu, bên cạnh xương hàm khỏe mạnh. Trong ảnh: khỏe mạnh (trái) và giai đoạn III (phải).",
-        "pairing": "Các giai đoạn bệnh + bản bình thường khỏe mạnh"
+        "summary": "Sáu trạng thái trên cả hàm trên và hàm dưới (khỏe mạnh, viêm lợi có thể hồi phục, và giai đoạn I đến IV) với lớp lợi trong suốt, vôi răng, tổn thương chẽ chân răng, di lệch răng, mặt cắt túi lợi và cây đo UNC-15, cùng lớp vết ố thuốc lá và miếng trám dư bờ. Trong ảnh: khỏe mạnh (trái) và giai đoạn IV (phải).",
+        "pairing": "Sáu trạng thái + bản khỏe mạnh + mặt cắt túi + yếu tố nguy cơ"
       },
       "oroantral": {
         "title": "Thông thương miệng – xoang hàm và rò miệng – xoang hàm sau nhổ răng cối lớn hàm trên",
@@ -1643,8 +1643,8 @@ const vi = withFallback(en, {
       "stainless-steel-crown": {
         "title": "Mão kim loại làm sẵn (mão thép không gỉ) trên răng cối sữa thứ hai hàm dưới",
         "specialty": "Răng trẻ em",
-        "summary": "Năm giai đoạn từ răng hàm sữa khỏe mạnh, qua sâu răng và mài răng, đến khi gắn mão thép không gỉ. Trong ảnh: sâu răng (trái) và mão răng (phải).",
-        "pairing": "Bản bình thường khỏe mạnh + các giai đoạn điều trị"
+        "summary": "Sáu giai đoạn trên vùng hàm dưới trái của trẻ (răng 74, 75, 36 và mầm răng 34, 35 bên dưới), gồm vòng tách kẽ kỹ thuật Hall, cùng ba hoạt ảnh. Trong ảnh: sâu răng (trái) và mão răng (phải).",
+        "pairing": "Bản bình thường khỏe mạnh + các giai đoạn điều trị + hoạt ảnh"
       },
       "head-neck": {
         "title": "Đầu và cổ",
@@ -1813,7 +1813,8 @@ const vi = withFallback(en, {
       "canine": "Răng nanh",
       "graft": "Xương mới (xương ghép)",
       "nerve red": "Dây thần kinh",
-      "wisdom tooth": "Răng khôn"
+      "wisdom tooth": "Răng khôn",
+      "calculus": "Vôi răng"
     }
   },
   "compare": {
@@ -2508,6 +2509,7 @@ const vi = withFallback(en, {
     "views": {
       "normal": "Bình thường",
       "healthy": "Khỏe mạnh",
+      "gingivitis": "Viêm lợi",
       "impacted": "Răng khôn mọc ngầm",
       "stage1": "Giai đoạn I",
       "stage2": "Giai đoạn II",
@@ -2529,6 +2531,7 @@ const vi = withFallback(en, {
       "abscessCut": "Áp xe, cắt ngang",
       "decay": "Sâu răng",
       "shaped": "Đã mài",
+      "hallSpacers": "Vòng tách kẽ Hall",
       "steelCrown": "Mão thép",
       "abgBefore": "Trước",
       "abgGraft": "Sau ghép xương",

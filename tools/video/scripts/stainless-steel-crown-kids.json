@@ -1,0 +1,241 @@
+{
+ "slug": "stainless-steel-crown-kids",
+ "style": {
+  "^steel$": {
+   "metalness": 0.84,
+   "roughness": 0.3,
+   "color": "#cfd3d9"
+  },
+  "^follicle$": {
+   "opacity": 0.2,
+   "color": "#d6c794"
+  },
+  "^sleepy_gel$": {
+   "opacity": 0.72,
+   "color": "#1fb8d6"
+  }
+ },
+ "models": {
+  "healthy": "/stainless-steel-crown/kids/models/healthy.glb",
+  "decay": "/stainless-steel-crown/kids/models/decay.glb",
+  "hall": "/stainless-steel-crown/kids/models/hall.glb",
+  "animation": "/stainless-steel-crown/kids/models/animation.glb"
+ },
+ "anchors": {
+  "baby": {
+   "model": "healthy",
+   "node": "^teeth$",
+   "at": [0.5, 0.9, 0.5]
+  },
+  "adult": {
+   "model": "healthy",
+   "node": "^premolar$"
+  },
+  "decay": {
+   "model": "decay",
+   "node": "^decay$",
+   "at": [0.5, 0.85, 0.5]
+  },
+  "rings": {
+   "model": "hall",
+   "node": "^separator$",
+   "at": [0.2, 0.65, 0.8]
+  }
+ },
+ "scenes": {
+  "healthy": {
+   "model": "healthy",
+   "from": [-20, 18, 4.1],
+   "to": [-12, 16, 3.8],
+   "chip": "healthy",
+   "xray": {
+    "^gum$": 0.16,
+    "^bone$": 0.16,
+    "^teeth$": 0.45,
+    "^baby_molar_1$": 0.55,
+    "^adult_molar$": 0.62
+   },
+   "labels": [
+    ["baby", "r", 195],
+    ["adult", "l", 565]
+   ]
+  },
+  "decay": {
+   "model": "decay",
+   "from": [-22, 34, 3.9],
+   "to": [-14, 40, 3.7],
+   "chip": "decay",
+   "labels": [
+    ["decay", "r", 230]
+   ]
+  },
+  "hall": {
+   "model": "hall",
+   "from": [-22, 24, 3.9],
+   "to": [-12, 22, 3.8],
+   "chip": "hall",
+   "labels": [
+    ["rings", "l", 240]
+   ]
+  },
+  "crown": {
+   "model": "animation",
+   "anim": "conventional",
+   "animFrom": 9.3,
+   "animTo": 14.5,
+   "from": [-22, 20, 4.3],
+   "to": [-10, 18, 4.0],
+   "chip": "crown"
+  },
+  "shedding": {
+   "model": "animation",
+   "anim": "shedding",
+   "animFrom": 2.5,
+   "animTo": 11.4,
+   "from": [-18, 18, 4.4],
+   "to": [-12, 16, 4.2],
+   "chip": "shedding",
+   "xray": {
+    "^gum$": 0.18,
+    "^bone$": 0.18,
+    "^teeth$": 0.45,
+    "^baby_molar_1$": 0.55,
+    "^adult_molar$": 0.62
+   }
+  }
+ },
+ "sources": [
+  "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/media/policies_guidelines/bp_restorativedent.pdf",
+  "Innes NPT, Ricketts D, Chong LY, et al. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512. https://doi.org/10.1002/14651858.CD005512.pub3",
+  "American Academy of Pediatric Dentistry. Use of local anesthesia for pediatric dental patients. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:407-14. https://www.aapd.org/globalassets/media/policies_guidelines/bp_localanesthesia.pdf",
+  "Pitts NB, Zero DT, Marsh PD, et al. Dental caries. Nat Rev Dis Primers. 2017;3:17030. https://doi.org/10.1038/nrdp.2017.30",
+  "Nelson SJ. Wheeler's Dental Anatomy, Physiology and Occlusion. 11th ed. St Louis: Elsevier; 2020."
+ ],
+ "en": {
+  "title": "A shiny crown for a baby tooth",
+  "chips": {
+   "healthy": "Healthy tooth",
+   "decay": "Sugar holes",
+   "hall": "Bouncy rings",
+   "crown": "Shiny crown",
+   "shedding": "Later on!"
+  },
+  "labels": {
+   "baby": ["Baby tooth", "blue"],
+   "adult": ["Adult tooth", "yellow"],
+   "decay": ["Holes", "decay"],
+   "rings": ["Bouncy rings", "make space"]
+  },
+  "paragraphs": [
+   {
+    "scene": "healthy",
+    "sentences": [
+     {
+      "text": "This blue baby tooth helps you chew. Under it, a yellow adult tooth is growing.",
+      "cite": [5]
+     }
+    ]
+   },
+   {
+    "scene": "decay",
+    "sentences": [
+     {
+      "text": "Germs eat sugar and make tiny holes in the tooth.",
+      "cite": [4]
+     }
+    ]
+   },
+   {
+    "scene": "hall",
+    "sentences": [
+     {
+      "text": "Sometimes bouncy blue rings gently make space between your teeth.",
+      "cite": [1]
+     }
+    ]
+   },
+   {
+    "scene": "crown",
+    "sentences": [
+     {
+      "text": "Special glue holds a shiny silver hat over the whole tooth, like armour.",
+      "cite": [1, 2]
+     }
+    ]
+   },
+   {
+    "scene": "shedding",
+    "sentences": [
+     {
+      "text": "Years later, the adult tooth pushes up. The baby tooth and crown wiggle out together.",
+      "cite": [5]
+     }
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "title": "{乳歯|にゅうし}に、ぴかぴかのかぶせ{物|もの}",
+  "chips": {
+   "healthy": "{元気|げんき}な{歯|は}",
+   "decay": "むし{歯|ば}の{穴|あな}",
+   "hall": "ゴムのリング",
+   "crown": "ぴかぴかのかん",
+   "shedding": "そのあと"
+  },
+  "labels": {
+   "baby": ["{乳歯|にゅうし}", "{青|あお}"],
+   "adult": ["{大人|おとな}の{歯|は}", "{黄色|きいろ}"],
+   "decay": ["むし{歯|ば}", "{穴|あな}"],
+   "rings": ["ゴムのリング", "すき{間|ま}づくり"]
+  },
+  "paragraphs": [
+   {
+    "scene": "healthy",
+    "sentences": [
+     {
+      "text": "{青|あお}い{乳歯|にゅうし}の{下|した}で、{黄色|きいろ}い{大人|おとな}の{歯|は}が{育|そだ}っています。",
+      "cite": [5]
+     }
+    ]
+   },
+   {
+    "scene": "decay",
+    "sentences": [
+     {
+      "text": "ばいきんは{砂糖|さとう}を{食|た}べて、{歯|は}に{穴|あな}をあけます。",
+      "cite": [4]
+     }
+    ]
+   },
+   {
+    "scene": "hall",
+    "sentences": [
+     {
+      "text": "{小|ちい}さなゴムのリングで、{歯|は}の{間|あいだ}にすき{間|ま}をつくることもあります。",
+      "cite": [1]
+     }
+    ]
+   },
+   {
+    "scene": "crown",
+    "sentences": [
+     {
+      "text": "とくべつなのりで、{銀色|ぎんいろ}のよろいのようなかぶせ{物|もの}をつけます。",
+      "cite": [1, 2],
+      "tts": "とくべつなのりで、ぎんいろのよろいのようなかぶせものをつけます。"
+     }
+    ]
+   },
+   {
+    "scene": "shedding",
+    "sentences": [
+     {
+      "text": "{何年|なんねん}かすると、{大人|おとな}の{歯|は}が{乳歯|にゅうし}とかぶせ{物|もの}をいっしょに{押|お}し{出|だ}します。",
+      "cite": [5]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -85,7 +85,7 @@ html[lang="ja"] .vt-video .vt-video-review span[lang="en"] { display: none; }
   box.innerHTML =
     `<h2 id="vt-video-h"><span class="vt-video-badge">${lang === 'ja' ? ruby('{動画|どうが}') : 'Video'}</span>${ruby(t.heading)}</h2>` +
     `<p class="vt-video-meta">${ruby(L.title)} · ${ruby(t.meta.replace('{s}', L.seconds))}</p>` +
-    `<video controls playsinline preload="none" poster="${f.poster}" aria-label="${esc(plain(t.label + L.title))}">` +
+    `<video controls playsinline loading="lazy" width="360" height="640" preload="none" poster="${f.poster}" aria-label="${esc(plain(t.label + L.title))}">` +
       `<source src="${f.mp4}" type="video/mp4">` +
       `<track kind="captions" srclang="${lang}" label="${lang === 'ja' ? '日本語' : 'English'}" src="${f.vtt}">` +
       `<p>${ruby(t.noVideo)} <a href="${f.mp4}">MP4</a></p>` +

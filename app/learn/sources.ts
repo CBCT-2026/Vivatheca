@@ -54,6 +54,11 @@ export const perioSources: Source[] = [
   { id: 5, text: 'Hausmann E, Allen K, Clerehugh V. What alveolar crest level on a bite-wing radiograph represents bone loss? J Periodontol. 1991;62(9):570-572.', href: 'https://doi.org/10.1902/jop.1991.62.9.570' },
   { id: 6, text: 'Nelson SJ. Wheeler’s Dental Anatomy, Physiology and Occlusion. 11th ed. St Louis: Elsevier; 2020. (Crown and root lengths and the cervical line of the mandibular teeth.)' },
   { id: 7, text: 'American Academy of Periodontology. Staging and grading periodontitis (chart of Tables 2 and 3 from source 1).', href: 'https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf' },
+  { id: 8, text: 'Chapple ILC, Mealey BL, Van Dyke TE, et al. Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: Consensus report of workgroup 1 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Clin Periodontol. 2018;45 Suppl 20:S68-S77.', href: 'https://doi.org/10.1111/jcpe.12940' },
+  { id: 9, text: 'Jepsen S, Caton JG, Albandar JM, et al. Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S237-S248.', href: 'https://doi.org/10.1002/JPER.17-0733' },
+  { id: 10, text: 'Lang NP, Kiel RA, Anderhalden K. Clinical and microbiological effects of subgingival restorations with overhanging or clinically perfect margins. J Clin Periodontol. 1983;10(6):563-578.', href: 'https://doi.org/10.1111/j.1600-051x.1983.tb01295.x' },
+  { id: 11, text: 'Leite FRM, Nascimento GG, Scheutz F, López R. Effect of smoking on periodontitis: a systematic review and meta-regression. Am J Prev Med. 2018;54(6):831-841.', href: 'https://doi.org/10.1016/j.amepre.2018.02.014' },
+  { id: 12, text: 'Herrera D, Sanz M, Kebschull M, et al. Treatment of stage IV periodontitis: the EFP S3 level clinical practice guideline. J Clin Periodontol. 2022;49 Suppl 24:4-71.', href: 'https://doi.org/10.1111/jcpe.13639' },
 ];
 
 // Sources for the student guide to orthognathic surgery (/learn/orthognathic).

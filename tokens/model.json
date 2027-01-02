@@ -31,6 +31,15 @@
     "muscle":       { "$value": "#B5534A", "$description": "Muscle (masseter, temporalis, levator veli palatini sling): muscle red" },
     "muscleDeep":   { "$value": "#C47A6E", "$description": "Deep muscle (pterygoids): lighter muscle red so it reads apart from masseter and temporalis" },
     "disc":         { "$value": "#7FB3D5", "$description": "Joint disc and cartilage (TMJ disc): light blue" },
+    "gumInflamed":  { "$value": "#D55748", "$description": "Inflamed, erythematous gingival margin in gingivitis and periodontitis" },
+    "gumSmoker":    { "$value": "#C9A3A0", "$description": "Fibrotic, vasoconstricted (blanched) gingival margin in smokers" },
+    "calculus":     { "$value": "#4C3E30", "$description": "Mineralised subgingival dental calculus (tartar)" },
+    "biofilm":      { "$value": "#E5DEC6", "$description": "Supragingival dental plaque biofilm rim" },
+    "tobaccoStain": { "$value": "#3D2616", "$description": "Extrinsic tobacco and tar staining on cervical enamel and root surfaces" },
+    "amalgam":      { "$value": "#7D848D", "$description": "Aged dental amalgam restoration (e.g. overhanging Class II plaque trap)" },
+    "pdl":          { "$value": "#E8DFC8", "$description": "Periodontal ligament collagen fibre bundle zone in cross-section" },
+    "lostBone":     { "$value": "#D55748", "$description": "Ghost volume of lost alveolar bone compared with health" },
+    "separator":    { "$value": "#1E78D6", "$description": "Elastomeric orthodontic separator rings (Hall Technique)" },
     "printBase":    { "$value": "#00244D", "$description": "Printed base plate (brand navy)" },
     "printLabel":   { "$value": "#FFFFFF", "$description": "Raised label on the base plate" }
   }

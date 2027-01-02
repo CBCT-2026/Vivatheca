@@ -2,9 +2,17 @@
  "slug": "stainless-steel-crown",
  "style": {
   "^steel$": {
-   "metalness": 0.35,
+   "metalness": 0.84,
    "roughness": 0.3,
-   "color": "#c9ccd1"
+   "color": "#cfd3d9"
+  },
+  "^follicle$": {
+   "opacity": 0.2,
+   "color": "#d6c794"
+  },
+  "^sleepy_gel$": {
+   "opacity": 0.72,
+   "color": "#1fb8d6"
   }
  },
  "models": {
@@ -12,17 +20,15 @@
   "decay": "/stainless-steel-crown/models/decay.glb",
   "filling": "/stainless-steel-crown/models/filling.glb",
   "prepared": "/stainless-steel-crown/models/prepared.glb",
-  "crown": "/stainless-steel-crown/models/crown.glb"
+  "hall": "/stainless-steel-crown/models/hall.glb",
+  "crown": "/stainless-steel-crown/models/crown.glb",
+  "animation": "/stainless-steel-crown/models/animation.glb"
  },
  "anchors": {
   "tooth": {
    "model": "healthy",
    "node": "^teeth$",
-   "at": [
-    0.5,
-    0.9,
-    0.5
-   ]
+   "at": [0.5, 0.9, 0.5]
   },
   "adult": {
    "model": "healthy",
@@ -30,145 +36,88 @@
   },
   "decay": {
    "model": "decay",
-   "node": "^decay$"
+   "node": "^decay$",
+   "at": [0.5, 0.85, 0.5]
   },
   "filling": {
    "model": "filling",
    "node": "^filling$",
-   "at": [
-    0.5,
-    0.9,
-    0.5
-   ]
+   "at": [0.5, 0.85, 0.5]
+  },
+  "separator": {
+   "model": "hall",
+   "node": "^separator$",
+   "at": [0.2, 0.65, 0.8]
   },
   "steel": {
    "model": "crown",
    "node": "^steel$",
-   "at": [
-    0.5,
-    0.9,
-    0.5
-   ]
+   "at": [0.5, 0.88, 0.5]
   }
  },
  "scenes": {
   "healthy": {
    "model": "healthy",
-   "from": [
-    -40,
-    22,
-    4.2
-   ],
-   "to": [
-    -30,
-    22,
-    4.2
-   ],
+   "from": [-22, 20, 4.1],
+   "to": [-14, 16, 3.8],
    "chip": "healthy",
    "xray": {
-    "^gum$": 0.18,
-    "^bone$": 0.18,
-    "^steel$": 0.3,
-    "^cement$": 0.45,
-    "^teeth$": 0.4,
-    "^decay$": 0.6,
-    "^filling$": 0.55
+    "^gum$": 0.16,
+    "^bone$": 0.16,
+    "^teeth$": 0.45,
+    "^baby_molar_1$": 0.55,
+    "^adult_molar$": 0.62
    },
    "labels": [
-    [
-     "tooth",
-     "r",
-     200
-    ],
-    [
-     "adult",
-     "l",
-     560
-    ]
+    ["tooth", "r", 195],
+    ["adult", "l", 565]
    ]
   },
   "decay": {
    "model": "decay",
-   "from": [
-    -30,
-    30,
-    4.2
-   ],
-   "to": [
-    -20,
-    40,
-    4.2
-   ],
+   "from": [-24, 34, 3.9],
+   "to": [-16, 42, 3.7],
    "chip": "decay",
    "labels": [
-    [
-     "decay",
-     "r",
-     270
-    ]
+    ["decay", "r", 230]
    ]
   },
   "filling": {
    "model": "filling",
-   "from": [
-    -20,
-    40,
-    4.2
-   ],
-   "to": [
-    -30,
-    30,
-    4.2
-   ],
+   "from": [-18, 42, 3.8],
+   "to": [-26, 30, 3.9],
    "chip": "filling",
    "labels": [
-    [
-     "filling",
-     "r",
-     250
-    ]
+    ["filling", "r", 235]
    ]
   },
-  "prepared": {
-   "model": "prepared",
-   "from": [
-    -30,
-    30,
-    4.2
-   ],
-   "to": [
-    -40,
-    25,
-    4.2
-   ],
-   "chip": "prepared"
+  "hall": {
+   "model": "hall",
+   "from": [-22, 26, 3.9],
+   "to": [-12, 24, 3.8],
+   "chip": "hall",
+   "labels": [
+    ["separator", "l", 240]
+   ]
   },
   "crown": {
-   "model": "crown",
-   "from": [
-    -40,
-    25,
-    4.2
-   ],
-   "to": [
-    -20,
-    25,
-    4.2
-   ],
+   "model": "animation",
+   "anim": "conventional",
+   "animFrom": 9.3,
+   "animTo": 14.2,
+   "from": [-22, 22, 4.2],
+   "to": [-12, 18, 3.9],
    "chip": "crown",
    "labels": [
-    [
-     "steel",
-     "r",
-     250
-    ]
+    ["steel", "r", 220]
    ]
   }
  },
  "sources": [
-  "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/research/oral-health-policies--recommendations/pediatric-restorative-dentistry/",
+  "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/media/policies_guidelines/bp_restorativedent.pdf",
   "Seale NS. The use of stainless steel crowns. Pediatr Dent. 2002;24(5):501-505. https://pubmed.ncbi.nlm.nih.gov/12412965/",
   "Innes NPT, Ricketts D, Chong LY, et al. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512. https://doi.org/10.1002/14651858.CD005512.pub3",
+  "Innes NPT, Evans DJP, Stirrups DR. Sealing caries in primary molars: randomized control trial, 5-year results. J Dent Res. 2011;90(12):1405-1410. https://doi.org/10.1177/0022034511422064",
   "Wu E, Yang YJ, Munz SM, Hsiao CC, Boynton JR. Restorations versus stainless steel crowns in primary molars: a retrospective split-mouth study. Pediatr Dent. 2021;43(4):290-295. https://pubmed.ncbi.nlm.nih.gov/34467846/"
  ],
  "en": {
@@ -176,38 +125,24 @@
   "chips": {
    "healthy": "Healthy",
    "decay": "Decay",
-   "filling": "Filling",
-   "prepared": "Shaped",
-   "crown": "Crown"
+   "filling": "Large filling",
+   "hall": "Hall spacers",
+   "crown": "Crown on"
   },
   "labels": {
-   "tooth": [
-    "Baby back tooth",
-    "primary molar"
-   ],
-   "adult": [
-    "Adult tooth growing",
-    ""
-   ],
-   "decay": [
-    "Decay",
-    ""
-   ],
-   "filling": [
-    "Large filling",
-    ""
-   ],
-   "steel": [
-    "Steel crown",
-    ""
-   ]
+   "tooth": ["Baby back tooth", "primary molar 75"],
+   "adult": ["Adult tooth growing", "premolar 35"],
+   "decay": ["Decay", "multi-surface"],
+   "filling": ["Large filling", "thin walls left"],
+   "separator": ["Rubber spacers", "Hall Technique"],
+   "steel": ["Steel crown", "preformed cap"]
   },
   "paragraphs": [
    {
     "scene": "healthy",
     "sentences": [
      {
-      "text": "This is a baby back tooth in a child's lower jaw. Under it, the adult tooth is growing.",
+      "text": "This baby back tooth sits beside its neighbours. Under it, the adult tooth is growing.",
       "cite": []
      }
     ]
@@ -216,11 +151,8 @@
     "scene": "decay",
     "sentences": [
      {
-      "text": "Here, decay has made holes on more than one side of the tooth.",
-      "cite": [
-       1,
-       2
-      ]
+      "text": "Decay has made large holes on the top and both sides of the tooth.",
+      "cite": [1, 2]
      }
     ]
    },
@@ -228,22 +160,17 @@
     "scene": "filling",
     "sentences": [
      {
-      "text": "A large filling leaves only thin walls of tooth around it.",
-      "cite": [
-       1,
-       2
-      ]
+      "text": "A large filling leaves only thin tooth walls around it.",
+      "cite": [1, 2]
      }
     ]
    },
    {
-    "scene": "prepared",
+    "scene": "hall",
     "sentences": [
      {
-      "text": "For a steel crown, the dentist most often numbs the tooth, takes out the decay and trims it a little.",
-      "cite": [
-       3
-      ]
+      "text": "With the Hall Technique, rubber rings make space without numbing or trimming.",
+      "cite": [3, 4]
      }
     ]
    },
@@ -251,17 +178,12 @@
     "scene": "crown",
     "sentences": [
      {
-      "text": "Then the dentist glues a ready-made metal cap over the whole tooth.",
-      "cite": [
-       3,
-       1
-      ]
+      "text": "A preformed steel crown seals the whole tooth.",
+      "cite": [1, 3]
      },
      {
-      "text": "After 2 years, about 93 in 100 crowns were still working well, compared with 80 in 100 large fillings.",
-      "cite": [
-       4
-      ]
+      "text": "After 2 years, 93 in 100 crowns still worked well, versus 80 in 100 large fillings.",
+      "cite": [5]
      }
     ]
    }
@@ -273,37 +195,23 @@
    "healthy": "{健康|けんこう}",
    "decay": "むし{歯|ば}",
    "filling": "{詰|つ}め{物|もの}",
-   "prepared": "{形|かたち}を{整|ととの}える",
+   "hall": "ホール{法|ほう}のゴム",
    "crown": "かぶせ{物|もの}"
   },
   "labels": {
-   "tooth": [
-    "{乳歯|にゅうし}の{奥歯|おくば}",
-    "{乳臼歯|にゅうきゅうし}"
-   ],
-   "adult": [
-    "{育|そだ}っている{永久歯|えいきゅうし}",
-    ""
-   ],
-   "decay": [
-    "むし{歯|ば}",
-    ""
-   ],
-   "filling": [
-    "{大|おお}きな{詰|つ}め{物|もの}",
-    ""
-   ],
-   "steel": [
-    "{金属|きんぞく}のかぶせ{物|もの}",
-    ""
-   ]
+   "tooth": ["{乳歯|にゅうし}の{奥歯|おくば}", "{第二乳臼歯|だいににゅうきゅうし} 75"],
+   "adult": ["{育|そだ}つ{永久歯|えいきゅうし}", "{第二小臼歯|だいにしょうきゅうし} 35"],
+   "decay": ["むし{歯|ば}", "{複数|ふくすう}の{面|めん}"],
+   "filling": ["{大|おお}きな{詰|つ}め{物|もの}", "うすい{歯|は}の{壁|かべ}"],
+   "separator": ["{小|ちい}さなゴム", "ホール・テクニック"],
+   "steel": ["{金属|きんぞく}のかぶせ{物|もの}", "{既製|きせい}のキャップ"]
   },
   "paragraphs": [
    {
     "scene": "healthy",
     "sentences": [
      {
-      "text": "これは{子|こ}どもの{下|した}あごの{乳歯|にゅうし}の{奥歯|おくば}です。{下|した}では{永久歯|えいきゅうし}が{育|そだ}っています。",
+      "text": "{子|こ}どもの{下|した}の{奥歯|おくば}です。{下|した}では{大人|おとな}の{歯|は}が{育|そだ}っています。",
       "cite": []
      }
     ]
@@ -312,11 +220,8 @@
     "scene": "decay",
     "sentences": [
      {
-      "text": "ここでは、むし{歯|ば}が{歯|は}の{二|ふた}つ{以上|いじょう}の{面|めん}に{穴|あな}をあけています。",
-      "cite": [
-       1,
-       2
-      ]
+      "text": "むし{歯|ば}が{歯|は}の{上|うえ}と{両側|りょうがわ}に{大|おお}きな{穴|あな}をあけています。",
+      "cite": [1, 2]
      }
     ]
    },
@@ -324,22 +229,17 @@
     "scene": "filling",
     "sentences": [
      {
-      "text": "{大|おお}きな{詰|つ}め{物|もの}だと、まわりの{歯|は}の{壁|かべ}がうすくなります。",
-      "cite": [
-       1,
-       2
-      ]
+      "text": "{大|おお}きな{詰|つ}め{物|もの}は、まわりの{歯|は}の{壁|かべ}がうすくなります。",
+      "cite": [1, 2]
      }
     ]
    },
    {
-    "scene": "prepared",
+    "scene": "hall",
     "sentences": [
      {
-      "text": "かぶせ{物|もの}では、ふつう{麻酔|ますい}をして、むし{歯|ば}を{取|と}り、{歯|は}を{少|すこ}し{削|けず}ります。",
-      "cite": [
-       3
-      ]
+      "text": "ホール{法|ほう}では、{麻酔|ますい}も{削|けず}ることもせずゴムですき{間|ま}を{作|つく}ります。",
+      "cite": [3, 4]
      }
     ]
    },
@@ -347,18 +247,13 @@
     "scene": "crown",
     "sentences": [
      {
-      "text": "そして、{既製|きせい}の{金属|きんぞく}のかぶせ{物|もの}を{歯|は}{全体|ぜんたい}につけます。",
-      "cite": [
-       3,
-       1
-      ]
+      "text": "{金属|きんぞく}のかぶせ{物|もの}が{歯|は}{全体|ぜんたい}をつつみこみます。",
+      "cite": [1, 3]
      },
      {
-      "text": "2{年|ねん}{後|ご}、かぶせ{物|もの}は100{本|ぽん}{中|ちゅう}{約|やく}93{本|ほん}、{大|おお}きな{詰|つ}め{物|もの}は80{本|ほん}がうまくいっていました。",
-      "cite": [
-       4
-      ],
-      "tts": "にねんごに、かぶせものは、ひゃっぽんちゅう、やくきゅうじゅうさんぼん、おおきなつめものは、はちじゅっぽんが、うまくいっていました。"
+      "text": "2{年|ねん}{後|ご}、かぶせ{物|もの}は100{本|ぽん}{中|ちゅう}93{本|ぼん}、{詰|つ}め{物|もの}は80{本|ぽん}が{良好|りょうこう}でした。",
+      "cite": [5],
+      "tts": "にねんご、かぶせものはひゃっぽんちゅうきゅうじゅうさんぼん、つめものははちじゅっぽんが、りょうこうでした。"
      }
     ]
    }

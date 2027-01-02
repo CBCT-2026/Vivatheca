@@ -37,10 +37,26 @@ export const showSpecs: Record<string, ShowSpec> = {
     ],
   },
   'dental-development': { stage: 'dark', orbit: '-82deg 82deg auto', views: ['6.5', '7.5', '8.5', '9.5', '10.5', '11.5', '12.5'].map((age) => ({ id: `age-${age}`, glb: `${d}age-${age.replace('.', '-')}.glb`, label: '', age, hide: ['bone_overlay'] })) },
-  periodontitis: { orbit: '-35deg 75deg auto', views: [
-    { id: 'healthy', glb: '/periodontitis/models/healthy.glb', label: 'healthy' },
-    ...[1, 2, 3, 4].map((n) => ({ id: `stage-${n}`, glb: `/periodontitis/models/stage-${n}.glb`, label: `stage${n}`, hide: ['lost-bone'] })),
-  ] },
+  periodontitis: {
+    stage: 'dark',
+    orbit: '-28deg 82deg 0.145m',
+    target: '0m -0.002m 0.004m',
+    fov: '28deg',
+    views: [
+      { id: 'healthy', glb: '/periodontitis/models/healthy.glb', label: 'healthy', hide: ['overhang_lower', 'overhang_upper', 'overhang_trap_lower', 'overhang_trap_upper', 'smoking_stain_lower', 'smoking_stain_upper'] },
+      { id: 'gingivitis', glb: '/periodontitis/models/gingivitis.glb', label: 'gingivitis', hide: ['overhang_lower', 'overhang_upper', 'overhang_trap_lower', 'overhang_trap_upper', 'smoking_stain_lower', 'smoking_stain_upper'] },
+      ...[1, 2, 3, 4].map((n) => ({ id: `stage-${n}`, glb: `/periodontitis/models/stage-${n}.glb`, label: `stage${n}`, hide: ['lost-bone', 'lost_bone_upper', 'overhang_lower', 'overhang_upper', 'overhang_trap_lower', 'overhang_trap_upper', 'smoking_stain_lower', 'smoking_stain_upper'] })),
+    ],
+    layers: [
+      { key: 'gum', materials: ['gum_lower', 'gum_upper', 'gum_inflamed_lower', 'gum_inflamed_upper'] },
+      { key: 'calculus', materials: ['calculus_lower', 'calculus_upper'] },
+    ],
+    presets: [
+      { id: 'front', labelKey: 'viewSide', orbit: '0deg 86deg 0.145m', target: '0m -0.002m 0.004m', fov: '28deg' },
+      { id: 'right', labelKey: 'viewCloseup', orbit: '-68deg 82deg 0.105m', target: '-0.020m -0.002m 0.002m', fov: '28deg' },
+      { id: 'lingual', labelKey: 'viewLingual', orbit: '180deg 58deg 0.125m', target: '0m -0.006m 0.008m', fov: '28deg' },
+    ],
+  },
   oroantral: { orbit: '0deg 85deg auto', views: [
     ['normal', 'normal'], ['risk', 'risk'], ['oac', 'oac'], ['oaf', 'oaf'], ['clot', 'clot'], ['flap', 'buccalFlap'], ['bfp', 'fatPad'], ['palatal', 'palatalFlap'],
   ].map(([id, label]) => ({ id, glb: `/oroantral/models/${id}.glb`, label })) },
@@ -53,8 +69,8 @@ export const showSpecs: Record<string, ShowSpec> = {
     { id: 'sound-cut', glb: '/endodontic/models/sound-cut.glb', label: 'soundCut' },
     { id: 'abscess-cut', glb: '/endodontic/models/abscess-cut.glb', label: 'abscessCut' },
   ] },
-  'stainless-steel-crown': { orbit: '-30deg 68deg 46mm', target: '0mm -1mm 0mm', views: [
-    ['healthy', 'healthy'], ['decay', 'decay'], ['filling', 'filling'], ['prepared', 'shaped'], ['crown', 'steelCrown'],
+  'stainless-steel-crown': { orbit: '-18deg 68deg 68mm', target: '0mm -2mm 0mm', views: [
+    ['healthy', 'healthy'], ['decay', 'decay'], ['filling', 'filling'], ['prepared', 'shaped'], ['hall', 'hallSpacers'], ['crown', 'steelCrown'],
   ].map(([id, label]) => ({ id, glb: `/stainless-steel-crown/models/${id}.glb`, label })) },
   prosthodontic: { orbit: '20deg 65deg auto', views: [
     ['dentate', 'withTeeth'], ['edentulous', 'noTeeth'], ['denture', 'denture'], ['overdenture', 'implantDenture'],

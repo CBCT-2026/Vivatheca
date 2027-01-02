@@ -53,7 +53,7 @@ test('periodontitis student guide cites its sources and is linked from the model
   await page.goto('/learn/periodontitis');
   await expect(page.getByRole('heading', { name: 'Periodontitis: staging and grading', level: 1 })).toBeVisible();
   const cited = await page.locator('main .cite a').evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href')))]);
-  expect(cited.length).toBe(7);
+  expect(cited.length).toBe(12);
   for (const href of cited) await expect(page.locator(href!)).toHaveCount(1);
   await expect(page.locator('.learn-model-box a.button')).toHaveAttribute('href', '/periodontitis/');
   await page.goto('/learn');

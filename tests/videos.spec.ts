@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { catalogue } from '../app/models/catalogue';
-import { videos } from '../app/videos';
+import { deferredVideos, videos } from '../app/videos';
+
+const activeModels = catalogue.filter((m) => !deferredVideos.includes(m.slug));
 
 // Every model in the collection has a narrated video of at most 45 seconds (tools/video),
 // shown on its page with the review status, the model disclaimer and the video's sources.
-test('every model in the collection has a video of 45 seconds or less', () => {
-  for (const model of catalogue) {
+// Rebuilt models marked deferred in tools/video/scripts/<slug>.json hide stale videos until batch re-render.
+test('every active model in the collection has a video of 45 seconds or less', () => {
+  for (const model of activeModels) {
     const v = videos[model.slug];
     expect(v, model.slug).toBeTruthy();
     for (const lang of ['en', 'ja'] as const) {
@@ -16,15 +19,15 @@ test('every model in the collection has a video of 45 seconds or less', () => {
   }
 });
 
-test('the collection marks each model with a video and links to it', async ({ page }) => {
+test('the collection marks each active model with a video and links to it', async ({ page }) => {
   await page.goto('/models');
-  await expect(page.locator('.library-video-badge')).toHaveCount(catalogue.length);
+  await expect(page.locator('.library-video-badge')).toHaveCount(activeModels.length);
   const links = page.locator('.library-video-link');
-  await expect(links).toHaveCount(catalogue.length);
+  await expect(links).toHaveCount(activeModels.length);
   await expect(links.first()).toHaveAttribute('href', /#video$/);
 });
 
-for (const model of catalogue) {
+for (const model of activeModels) {
   test(`${model.slug} page shows its video with disclaimer and sources`, async ({ page }) => {
     // Local `vinext start` does not serve a folder's index.html; Cloudflare does.
     await page.goto(`${model.href.endsWith('/') ? model.href + 'index.html' : model.href}#video`);

@@ -1,5 +1,6 @@
 {
  "slug": "periodontitis",
+ "deferred": true,
  "models": {
   "healthy": "/periodontitis/models/healthy.glb",
   "s1": "/periodontitis/models/stage-1.glb",

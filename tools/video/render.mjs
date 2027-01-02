@@ -18,6 +18,7 @@ const [slug, lang] = process.argv.slice(2);
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };
 const fps = Number(arg('--fps', 24));
 const still = arg('--still');
+const resume = process.argv.includes('--resume');
 const build = path.join(HERE, 'build', slug, lang);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary',
   '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
@@ -52,12 +53,16 @@ const server = http.createServer((req, res) => {
   }
 
   const frames = path.join(build, 'frames');
-  fs.rmSync(frames, { recursive: true, force: true });
+  if (!resume) fs.rmSync(frames, { recursive: true, force: true });
   fs.mkdirSync(frames, { recursive: true });
+  const cdp = await page.context().newCDPSession(page);
   const n = Math.ceil(duration * fps);
   for (let f = 0; f < n; f++) {
-    await page.evaluate(t => window.setFrame(t), f / fps);
-    await page.screenshot({ path: path.join(frames, `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
+    const jpg = path.join(frames, `${String(f).padStart(5, '0')}.jpg`);
+    if (resume && fs.existsSync(jpg) && fs.statSync(jpg).size > 0) continue;
+    await page.evaluate(t => new Promise(r => Promise.resolve(window.setFrame(t)).then(() => requestAnimationFrame(() => r()))), f / fps);
+    const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90, optimizeForSpeed: true });
+    fs.writeFileSync(jpg, Buffer.from(data, 'base64'));
     if (f % 240 === 0) console.log(`${slug} ${lang}: frame ${f}/${n}`);
   }
   await browser.close(); server.close();

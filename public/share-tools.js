@@ -142,8 +142,8 @@
 
   // ---- what the page shows right now (stage, toggles, parts, camera) ----
   // Choice buttons in the order they must be pressed to rebuild a view.
-  const CHOICE = ['data-case', 'data-class', 'data-phase', 'data-stage', 'data-state', 'data-age', 'data-bone-mode', 'data-stage-index'];
-  const TOGGLES = ['xray', 'lost', 'labels', 'bite', 'cut', 'seethrough', 'ghost', 'moved', 'btn-margin', 'btn-xray', 'btn-recon', 'btn-section', 'above', 'btn-ghost', 'btn-scm', 'btn-recon-bar', 'btn-paddle'];
+  const CHOICE = ['data-case', 'data-class', 'data-phase', 'data-stage', 'data-state', 'data-age', 'data-bone-mode', 'data-gum-mode', 'data-jaw-mode', 'data-stage-index'];
+  const TOGGLES = ['xray', 'lost', 'labels', 'bite', 'cut', 'seethrough', 'ghost', 'moved', 'btn-margin', 'btn-xray', 'btn-recon', 'btn-section', 'above', 'btn-ghost', 'btn-scm', 'btn-recon-bar', 'btn-paddle', 'btn-calculus', 'btn-overhang', 'btn-smoking', 'btn-compare', 'btn-probe'];
   const outside = (el) => !el.closest('.vt-share, .vt-parts, .vt-tourbar, header, nav, footer');
   const choiceButtons = (scope, attr) => [...(scope || doc).querySelectorAll('button[' + attr + ']')].filter((b) => outside(b) && !b.hidden && !b.disabled && b.offsetParent !== null);
 

@@ -160,8 +160,23 @@
    "zip": "/periodontitis/downloads/vivatheca-periodontitis-healthy-1.0x.zip",
    "scale": 1,
    "files": [
-    "healthy-bone.stl",
-    "healthy-teeth.stl"
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
+   ]
+  },
+  {
+   "id": "gingivitis",
+   "label": {
+    "en": "Gingivitis",
+    "ja": "{歯肉炎|しにくえん}"
+   },
+   "zip": "/periodontitis/downloads/vivatheca-periodontitis-gingivitis-1.0x.zip",
+   "scale": 1,
+   "files": [
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
    ]
   },
   {
@@ -173,8 +188,9 @@
    "zip": "/periodontitis/downloads/vivatheca-periodontitis-stage-1-1.0x.zip",
    "scale": 1,
    "files": [
-    "stage-1-bone.stl",
-    "stage-1-teeth.stl"
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
    ]
   },
   {
@@ -186,8 +202,9 @@
    "zip": "/periodontitis/downloads/vivatheca-periodontitis-stage-2-1.0x.zip",
    "scale": 1,
    "files": [
-    "stage-2-bone.stl",
-    "stage-2-teeth.stl"
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
    ]
   },
   {
@@ -199,8 +216,9 @@
    "zip": "/periodontitis/downloads/vivatheca-periodontitis-stage-3-1.0x.zip",
    "scale": 1,
    "files": [
-    "stage-3-bone.stl",
-    "stage-3-teeth.stl"
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
    ]
   },
   {
@@ -212,8 +230,23 @@
    "zip": "/periodontitis/downloads/vivatheca-periodontitis-stage-4-1.0x.zip",
    "scale": 1,
    "files": [
-    "stage-4-bone.stl",
-    "stage-4-teeth.stl"
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
+   ]
+  },
+  {
+   "id": "pocket-cutaway",
+   "label": {
+    "en": "Pocket and probe cutaway",
+    "ja": "ポケットとプローブ{断面|だんめん}"
+   },
+   "zip": "/periodontitis/downloads/vivatheca-periodontitis-pocket-cutaway-2.5x.zip",
+   "scale": 2.5,
+   "files": [
+    "bone.stl",
+    "teeth.stl",
+    "gum.stl"
    ]
   }
  ],
@@ -561,16 +594,19 @@
    "files": [
     "base-bone.stl",
     "base-gum.stl",
-    "crown-cement.stl",
-    "crown-steel.stl",
-    "premolar-crown.stl",
-    "tooth-decay-decay-part.stl",
+    "neighbour-baby-molar-74.stl",
+    "neighbour-adult-molar-36.stl",
+    "premolar-35-crown.stl",
+    "premolar-34-crown.stl",
+    "tooth-healthy-75.stl",
     "tooth-decay-sound-part.stl",
-    "tooth-filling-filling-part.stl",
+    "tooth-decay-caries-part.stl",
     "tooth-filling-tooth-part.stl",
-    "tooth-healthy.stl",
+    "tooth-filling-restoration-part.stl",
+    "tooth-prepared-75.stl",
     "tooth-prepared-base.stl",
-    "tooth-prepared.stl"
+    "hall-separators.stl",
+    "crown-steel.stl"
    ]
   }
  ],

@@ -15,8 +15,13 @@ const prev = (() => {
   try { const t = readFileSync(join(root, 'public/videos/videos.js'), 'utf8'); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return {}; }
 })();
 const data = {};
+const deferred = [];
 for (const file of readdirSync(join(here, 'scripts')).filter((f) => f.endsWith('.json')).sort()) {
   const spec = JSON.parse(readFileSync(join(here, 'scripts', file), 'utf8'));
+  if (spec.deferred) {
+    deferred.push(spec.slug);
+    continue;
+  }
   const entry = { sources: spec.sources };
   for (const lang of ['en', 'ja']) {
     const tl = join(here, 'build', spec.slug, lang, 'timeline.json');
@@ -44,6 +49,7 @@ writeFileSync(join(root, 'app/videos.ts'),
   `export type VideoLang = { title: string; seconds: number; lines: VideoLine[] };\n` +
   `export type ModelVideo = { sources: string[]; en: VideoLang; ja: VideoLang };\n\n` +
   `export const videos: Record<string, ModelVideo> = ${json};\n\n` +
+  `export const deferredVideos: readonly string[] = ${JSON.stringify(deferred)};\n\n` +
   `export const videoFiles = (slug: string, lang: 'en' | 'ja') => ({\n` +
   `  mp4: \`/videos/\${slug}/\${slug}-\${lang}.mp4\`,\n  vtt: \`/videos/\${slug}/\${slug}-\${lang}.vtt\`,\n  poster: \`/videos/\${slug}/poster-\${lang}.jpg\`,\n});\n`);
-console.log(`wrote ${Object.keys(data).length} videos`);
+console.log(`wrote ${Object.keys(data).length} videos (${deferred.length} deferred)`);

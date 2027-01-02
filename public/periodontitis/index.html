@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-<meta name="description" content="Interactive 3D models of a healthy lower jaw and periodontitis Stages I to IV, with the 2017 World Workshop stage and grade criteria and their sources. Free to view and 3D print.">
+<meta name="description" content="Interactive 3D bimaxillary models of healthy gums, reversible gingivitis, and periodontitis Stages I to IV, plus a molar pocket and UNC-15 probe cross-section, overhanging filling plaque trap, and smoking risk factors. CC BY 4.0.">
 <meta name="robots" content="noindex">
 <script>
 try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -18,14 +18,227 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
 <link rel="stylesheet" href="../development/style.css">
 <style>
   details.clin summary { cursor: pointer; font-weight: 600; color: var(--heading); }
-  .stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
-  .stages button { min-height: 44px; padding: 6px 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
-    color: var(--text); font: 600 15px/1.1 system-ui, -apple-system, sans-serif; cursor: pointer; }
-  .stages button small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
-  .stages button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--bg); }
-  .stage { background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0 0; border: 0; }
+  /* Flagship Deep Studio Obsidian theatre framed in Vivatheca navy chrome */
+  .perio-theatre {
+    background: #001a37;
+    --bg: #0f172a;
+    --card: #090b0f;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #5eead4;
+    --line: rgba(148, 163, 184, 0.35);
+    color: #e2e8f0;
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 22px 52px rgba(0, 26, 55, 0.2);
+    margin: 12px 0 0;
+  }
+  .perio-theatre a { color: #67e8f9; }
+  .perio-theatre a:hover { color: #a5f3fc; }
+  .perio-theatre .vt-label-sources summary { color: #e2e8f0; }
+  .perio-theatre-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 2px 4px 10px;
+    color: #e2e8f0;
+    font-size: 13px;
+  }
+  .perio-theatre-title { font-weight: 700; color: #f8fafc; letter-spacing: 0.01em; }
+  .perio-theatre-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(9, 11, 15, 0.8);
+    border: 1px solid rgba(20, 201, 215, 0.45);
+    color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .perio-viewer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .perio-viewer-grid.is-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 720px) {
+    .perio-viewer-grid.is-compare { grid-template-columns: minmax(0, 1fr); }
+  }
+  .perio-slot { position: relative; min-width: 0; }
+  .perio-slot-label {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(9, 11, 15, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .perio-theatre model-viewer {
+    width: 100%;
+    height: min(62vh, 490px);
+    min-height: 320px;
+    border-radius: 12px;
+    background: #090b0f;
+    --poster-color: #090b0f;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .perio-theatre-grid-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .perio-pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    background: rgba(9, 11, 15, 0.55);
+    padding: 4px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .perio-pill-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #93c5fd;
+    padding: 0 4px 0 6px;
+  }
+  .perio-theatre button {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(9, 11, 15, 0.72);
+    color: #e2e8f0;
+    font: 600 13px/1.15 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .perio-theatre button:hover { border-color: #14c9d7; color: #ffffff; }
+  .perio-theatre button[aria-pressed="true"],
+  .perio-theatre button.vt-part[aria-pressed="true"],
+  .perio-theatre .vt-parts button[aria-pressed="true"] {
+    background: #006670;
+    border-color: #14c9d7;
+    color: #ffffff;
+  }
+  .perio-theatre button.risk-btn[aria-pressed="true"] {
+    background: #8f2d24;
+    border-color: #f87171;
+    color: #ffffff;
+  }
+  .stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+  @media (max-width: 720px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .stages button { min-height: 50px; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font: 600 14px/1.15 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; cursor: pointer; }
+  .stages button small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .stages button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--bg); box-shadow: 0 0 0 1px var(--accent); }
+  .risk-callout {
+    margin: 10px 0 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 14px;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .risk-callout strong { color: var(--heading); }
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 0;
+  }
+  @media (max-width: 720px) { .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .metric-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .metric-box span { display: block; font-size: 11.5px; color: var(--muted); }
+  .metric-box strong { display: block; font-size: 15px; color: var(--heading); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stage { background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0 0; border: 1px solid var(--line); }
   .stage p { margin: 0 0 6px; } .stage p:last-child { margin: 0; }
-  .dot.teeth { background: #f3eee4; } .dot.bone { background: #d7cbbb; } .dot.lost { background: #e5918a; }
+  .pocket-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    border-radius: 12px;
+    background: #090b0f;
+    border: 1px dashed rgba(148, 163, 184, 0.35);
+    color: #e2e8f0;
+    padding: 20px;
+    text-align: center;
+  }
+  .pocket-placeholder p { margin: 0; max-width: 46ch; color: #cbd5e1; text-align: center; }
+  .grade-calc {
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 8px 0 12px;
+  }
+  @media (max-width: 680px) { .grade-grid { grid-template-columns: minmax(0, 1fr); } }
+  .grade-calc label { display: block; font-size: 13px; font-weight: 600; color: var(--heading); }
+  .grade-calc input, .grade-calc select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+  }
+  .grade-result {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    font-size: 14px;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .dot.teeth { background: #f3eee4; } .dot.cementum { background: #d2b484; }
+  .dot.gum { background: #e89a9a; } .dot.gumInf { background: #d55748; }
+  .dot.bone { background: #e3d3b5; } .dot.lost { background: #d55748; opacity: 0.55; }
+  .dot.calc { background: #4c3e30; } .dot.amalgam { background: #7d848d; }
+  .dot.stain { background: #3d2616; } .dot.pdl { background: #e8dfc8; }
   .review { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
   .review b { color: var(--text); }
   .table-wrap { overflow-x: auto; margin: 8px 0; }
@@ -34,12 +247,29 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
   thead th { background: var(--card); color: var(--heading); }
   tbody th { font-weight: 600; color: var(--heading); }
   caption { caption-side: bottom; text-align: justify; hyphens: auto; -webkit-hyphens: auto; font-size: 13px; color: var(--muted); padding-top: 6px; }
-  .download { display: inline-block; margin-top: 4px; }
+  .download { display: inline-block; margin-top: 4px; margin-right: 12px; }
+  .print-split { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .risk-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  @media (max-width: 720px) { .risk-cards { grid-template-columns: minmax(0, 1fr); } }
+  .risk-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .risk-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--heading); }
+  .risk-card p { margin: 0 0 8px; }
+  .risk-card p:last-child { margin: 0; }
 </style>
 <script type="module" src="../development/vendor/model-viewer/model-viewer.min.js"></script>
 <link rel="stylesheet" href="/site-header.css">
 <!-- vt:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/periodontitis/#model","name":"Periodontitis, Stages I to IV (2017 AAP/EFP classification)","description":"Bone loss around the lower teeth at each stage of periodontitis, beside a healthy jaw. Pictured: healthy (left) and Stage III (right).","url":"https://vivatheca.com/periodontitis/","image":"https://vivatheca.com/assets/renders/periodontitis.webp","version":"0.1","dateModified":"2026-11-05","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Periodontitis","termCode":"D010518","url":"https://meshb.nlm.nih.gov/record/ui?ui=D010518","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"periodontium","identifier":"UBERON:0001758","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001758"},{"@type":"AnatomicalStructure","name":"gingiva","identifier":"UBERON:0001828","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001828"},{"@type":"AnatomicalStructure","name":"periodontal ligament","identifier":"UBERON:0008266","sameAs":"http://purl.obolibrary.org/obo/UBERON_0008266"},{"@type":"AnatomicalStructure","name":"cementum","identifier":"UBERON:0001753","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001753"}],"citation":[{"@type":"CreativeWork","name":"Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182.","url":"https://doi.org/10.1002/JPER.17-0721"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Periodontics, Periodontitis"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/periodontitis/#model","name":"Periodontitis, Stages I to IV (2017 AAP/EFP classification)","description":"Six states across upper and lower jaws (healthy, reversible gingivitis, and Stages I to IV) with peel-back gums, calculus, furcations, tooth migration, a molar pocket and UNC-15 probe cutaway, plus smoking staining and overhanging filling plaque-trap overlays. Pictured: healthy (left) and Stage IV with X-ray gums (right).","url":"https://vivatheca.com/periodontitis/","image":"https://vivatheca.com/assets/renders/periodontitis.webp","version":"2.0","dateModified":"2026-12-22","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Periodontitis","termCode":"D010518","url":"https://meshb.nlm.nih.gov/record/ui?ui=D010518","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"periodontium","identifier":"UBERON:0001758","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001758"},{"@type":"AnatomicalStructure","name":"gingiva","identifier":"UBERON:0001828","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001828"},{"@type":"AnatomicalStructure","name":"periodontal ligament","identifier":"UBERON:0008266","sameAs":"http://purl.obolibrary.org/obo/UBERON_0008266"},{"@type":"AnatomicalStructure","name":"cementum","identifier":"UBERON:0001753","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001753"}],"citation":[{"@type":"CreativeWork","name":"Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182.","url":"https://doi.org/10.1002/JPER.17-0721"},{"@type":"CreativeWork","name":"Chapple ILC, Mealey BL, Van Dyke TE, et al. Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: Consensus report of workgroup 1 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Clin Periodontol. 2018;45 Suppl 20:S68-S77.","url":"https://doi.org/10.1111/jcpe.12940"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Periodontics, Periodontitis"}</script>
 <!-- /vt:jsonld -->
 </head>
 <body>
@@ -56,143 +286,242 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
 
 <main>
   <h1 data-i18n="h1"><span class="pitk-skip">Periodontitis, Stages I to IV (2017 AAP/EFP classification)</span></h1>
-  <p class="small term-sources"><span data-i18n="termsLabel">Name and classification:</span> <a href="https://doi.org/10.1002/JPER.17-0721">Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182.</a></p>
-
-  <model-viewer id="mv"
-    src="models/healthy.glb"
-    alt="3D model of a healthy lower jaw with 14 teeth."
-    camera-controls camera-orbit="-35deg 75deg auto" touch-action="pan-y" interaction-prompt="auto"
-    min-camera-orbit="auto auto 40mm" shadow-intensity="1" exposure="1" loading="eager">
-    <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
-  </model-viewer>
+  <p class="small term-sources"><span data-i18n="termsLabel">Name and classification:</span> <a href="https://doi.org/10.1002/JPER.17-0721">Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182.</a> <a href="https://doi.org/10.1111/jcpe.12940">Chapple ILC, et al. Periodontal health and gingival diseases and conditions. J Clin Periodontol. 2018;45 Suppl 20:S68-S77.</a></p>
 
   <div class="stages" role="group" aria-label="Choose a stage" data-i18n-aria="chooseStage">
     <button type="button" data-stage="healthy" aria-pressed="true" data-i18n="bHealthy">Healthy<small>no disease</small></button>
+    <button type="button" data-stage="gingivitis" aria-pressed="false" data-i18n="bGing">Gingivitis<small>reversible</small></button>
     <button type="button" data-stage="stage-1" aria-pressed="false" data-i18n="b1">Stage I<small>initial</small></button>
     <button type="button" data-stage="stage-2" aria-pressed="false" data-i18n="b2">Stage II<small>moderate</small></button>
     <button type="button" data-stage="stage-3" aria-pressed="false" data-i18n="b3">Stage III<small>severe</small></button>
     <button type="button" data-stage="stage-4" aria-pressed="false" data-i18n="b4">Stage IV<small>advanced</small></button>
   </div>
-  <div class="controls" role="group" aria-label="Model controls" data-i18n-aria="controls">
-    <button type="button" data-orbit="-35deg 75deg auto" aria-pressed="true" data-i18n="vWhole">Whole jaw</button>
-    <button type="button" data-orbit="-90deg 80deg 95mm" data-target="-24mm -22mm 12mm" aria-pressed="false" data-i18n="vRight">Right back teeth</button>
-    <button type="button" data-orbit="0deg 80deg 90mm" data-target="0mm -24mm 30mm" aria-pressed="false" data-i18n="vFront">Front teeth</button>
-    <button type="button" data-orbit="0deg 10deg 120mm" data-target="0mm -20mm 15mm" aria-pressed="false" data-i18n="vAbove">From above</button>
-    <button type="button" id="lost" aria-pressed="true" data-i18n="lostBtn">Show lost bone</button>
-  </div>
-  <ul class="legend">
-    <li><span class="dot teeth"></span><span data-i18n="lTeeth">Teeth</span></li>
-    <li><span class="dot bone"></span><span data-i18n="lBone">Bone</span></li>
-    <li><span class="dot lost"></span><span data-i18n="lLost">Bone lost (compared with the healthy model)</span></li>
+
+  <!-- Theatre 1: Whole-Dentition Bimaxillary Arch (single <model-viewer> on initial load) -->
+  <section class="perio-theatre" id="theatre-arch" aria-label="Whole-dentition 3D viewer">
+    <div class="perio-theatre-bar">
+      <span class="perio-theatre-title" data-justify-skip data-i18n="t1Title">Theatre 1 · Upper and lower jaws and gums (28 teeth)</span>
+      <span class="perio-theatre-badge" data-justify-skip id="arch-teeth-badge" data-i18n="badge28">28 teeth</span>
+    </div>
+
+    <div class="perio-viewer-grid" id="arch-grid">
+      <div class="perio-slot" id="slot-active">
+        <span class="perio-slot-label" id="slot-active-label" data-i18n="slotHealthy">Healthy</span>
+        <model-viewer id="mv"
+          src="models/healthy.glb"
+          alt="3D model of healthy upper and lower jaws with 28 teeth and pink gums."
+          camera-controls camera-orbit="-28deg 82deg 0.145m" camera-target="0m -0.002m 0.004m"
+          min-camera-orbit="auto auto 0.04m" max-camera-orbit="auto auto 0.45m"
+          touch-action="pan-y" interaction-prompt="auto" field-of-view="28deg"
+          shadow-intensity="0.7" exposure="1.08" environment-image="neutral" loading="eager">
+          <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
+        </model-viewer>
+      </div>
+    </div>
+
+    <div class="perio-theatre-grid-controls">
+      <div class="perio-pill-group" role="group" aria-label="Gum view" data-i18n-aria="gumGroup">
+        <span class="perio-pill-label" data-i18n="lblGums">Gums</span>
+        <button type="button" data-gum-mode="solid" aria-pressed="true" data-i18n="gumSolid">Solid</button>
+        <button type="button" data-gum-mode="xray" aria-pressed="false" data-i18n="gumXray">X-ray</button>
+        <button type="button" data-gum-mode="off" aria-pressed="false" data-i18n="gumOff">Off</button>
+      </div>
+      <div class="perio-pill-group" role="group" aria-label="Jaw view" data-i18n-aria="jawGroup">
+        <span class="perio-pill-label" data-i18n="lblJaws">Jaws</span>
+        <button type="button" data-jaw-mode="both" aria-pressed="true" data-i18n="jawBoth">Both</button>
+        <button type="button" data-jaw-mode="lower" aria-pressed="false" data-i18n="jawLower">Lower</button>
+        <button type="button" data-jaw-mode="upper" aria-pressed="false" data-i18n="jawUpper">Upper</button>
+      </div>
+      <button type="button" id="btn-compare" aria-pressed="false" data-i18n="cmpBtn">Compare beside Healthy</button>
+      <button type="button" id="btn-calculus" aria-pressed="true" data-i18n="calcBtn">Tartar &amp; plaque</button>
+      <button type="button" id="lost" aria-pressed="false" data-i18n="lostBtn">Show lost bone</button>
+    </div>
+
+    <div class="perio-theatre-grid-controls" role="group" aria-label="Risk factor overlays" data-i18n-aria="riskGroup">
+      <span class="perio-pill-label" data-i18n="lblRisks">Risk factors</span>
+      <button type="button" class="risk-btn" id="btn-overhang" aria-pressed="false" data-i18n="overhangBtn">Plaque trap: overhanging filling</button>
+      <button type="button" class="risk-btn" id="btn-smoking" aria-pressed="false" data-i18n="smokingBtn">Smoker effect: stain &amp; masked gums</button>
+    </div>
+
+    <div class="perio-theatre-grid-controls controls" role="group" aria-label="Model views" data-i18n-aria="controls">
+      <span class="perio-pill-label" data-i18n="lblViews">View</span>
+      <button type="button" data-orbit="0deg 86deg 0.145m" data-target="0m -0.002m 0.004m" aria-pressed="false" data-i18n="vSmile">Smile</button>
+      <button type="button" data-orbit="-28deg 82deg 0.145m" data-target="0m -0.002m 0.004m" aria-pressed="true" data-i18n="vWhole">3/4 view</button>
+      <button type="button" data-orbit="-72deg 82deg 0.095m" data-target="-0.022m -0.002m 0.004m" aria-pressed="false" data-i18n="vRight">Right bite &amp; filling</button>
+      <button type="button" data-orbit="-84deg 84deg 0.105m" data-target="-0.024m -0.004m -0.004m" aria-pressed="false" data-i18n="vFurc">Furcations</button>
+      <button type="button" data-orbit="180deg 68deg 0.142m" data-target="0m -0.004m 0.006m" aria-pressed="false" data-i18n="vLingual">Inside (lingual stain)</button>
+      <button type="button" data-orbit="0deg 12deg 0.140m" data-target="0m 0m 0.006m" aria-pressed="false" data-i18n="vAbove">From above</button>
+    </div>
+  </section>
+
+  <div id="overhang-note" class="risk-callout" hidden data-i18n="overhangNote"><strong>Plaque trap turned on.</strong> An old metal filling on teeth 45 and 15 sticks out under the gum. Plaque builds up there where floss cannot reach. That speeds up bone loss beside tooth 46.<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup></div>
+  <div id="smoking-note" class="risk-callout" hidden data-i18n="smokingNote"><strong>Smoker effect turned on.</strong> Dark tar stain collects behind the lower front teeth and along the gums. Smoking narrows small gum vessels. Gums bleed less even when disease gets worse faster.<sup class="cite"><a href="#ref-12">12</a></sup><sup class="cite"><a href="#ref-13">13</a></sup></div>
+
+  <ul class="legend" id="legend">
+    <li><span class="dot teeth"></span><span data-i18n="lTeeth">Enamel (crown)</span></li>
+    <li><span class="dot cementum"></span><span data-i18n="lCem">Root surface (cementum)</span></li>
+    <li><span class="dot gum"></span><span data-i18n="lGum">Healthy gum</span></li>
+    <li><span class="dot gumInf"></span><span data-i18n="lGumInf">Swollen margin</span></li>
+    <li><span class="dot bone"></span><span data-i18n="lBone">Jaw bone</span></li>
+    <li><span class="dot lost"></span><span data-i18n="lLost">Bone lost</span></li>
+    <li><span class="dot calc"></span><span data-i18n="lCalc">Tartar / plaque</span></li>
+    <li><span class="dot amalgam"></span><span data-i18n="lOver">Overhanging filling</span></li>
+    <li><span class="dot stain"></span><span data-i18n="lStain">Tobacco stain</span></li>
   </ul>
+
+  <div class="metrics-strip" aria-live="polite">
+    <div class="metric-box"><span data-i18n="mPpdL">Pocket (PPD)</span><strong id="m-ppd">2.0 mm</strong></div>
+    <div class="metric-box"><span data-i18n="mRecL">Gum loss</span><strong id="m-rec">0 mm</strong></div>
+    <div class="metric-box"><span data-i18n="mCalL">CAL (loss)</span><strong id="m-cal">0 mm</strong></div>
+    <div class="metric-box"><span data-i18n="mBoneL">Bone loss</span><strong id="m-bone">0%</strong></div>
+    <div class="metric-box"><span data-i18n="mFurcL">Root gap</span><strong id="m-furc">None</strong></div>
+    <div class="metric-box"><span data-i18n="mLostL">Teeth lost</span><strong id="m-lost">0</strong></div>
+  </div>
+
   <p class="review" data-i18n="review"><b>Not yet clinically reviewed.</b> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. <a href="/disclaimer">Full disclaimer</a></p>
 
   <section class="stage" id="stage" aria-live="polite"></section>
 
-  <section class="vt-video" id="video" data-video="periodontitis"></section>
+  <!-- Theatre 2: Macro Molar 46 & Premolar 45 Pocket + UNC-15 Probe Cutaway (lazy-mounted on scroll or click) -->
+  <section class="perio-theatre" id="theatre-pocket" aria-label="Close-up pocket and probe cutaway">
+    <div class="perio-theatre-bar">
+      <span class="perio-theatre-title" data-justify-skip data-i18n="t2Title">Theatre 2 · Close-up pocket &amp; UNC-15 probe (teeth 45 and 46)</span>
+      <span class="perio-theatre-badge" data-justify-skip id="pocket-badge" data-i18n="badgeProbe">PPD 2.0 mm</span>
+    </div>
+    <div id="pocket-mount">
+      <div class="pocket-placeholder" id="pocket-placeholder">
+        <p data-i18n="pocketLazy">Scroll closer or tap below to open the zoomed-in tooth cutaway with a millimetre ruler probe.</p>
+        <button type="button" id="btn-load-pocket" data-i18n="pocketLoadBtn">Open pocket &amp; probe 3D view</button>
+      </div>
+    </div>
+    <div class="perio-theatre-grid-controls">
+      <button type="button" id="btn-probe" aria-pressed="true" data-i18n="probeBtn">UNC-15 probe</button>
+      <button type="button" data-pocket-orbit="0deg 88deg 0.078m" data-pocket-target="0m 0.0015m 0m" data-i18n="pvSection">Two-tooth section</button>
+      <button type="button" data-pocket-orbit="0deg 88deg 0.036m" data-pocket-target="-0.003m 0.001m 0m" data-i18n="pvPocket">Pocket &amp; filling edge</button>
+      <button type="button" data-pocket-orbit="0deg 88deg 0.038m" data-pocket-target="0.003m -0.001m 0m" data-i18n="pvFurc">Root fork</button>
+    </div>
+  </section>
+
+  <section id="risk-factors">
+    <h2 data-i18n="rfH">Why gum disease gets worse faster</h2>
+    <p data-i18n="rfLead">Plaque starts gum disease. Local traps and general health risks make it harder to clean and faster to harm bone.</p>
+    <div class="risk-cards">
+      <div class="risk-card">
+        <h3 data-i18n="rf1H">Overhanging filling (local trap)</h3>
+        <p data-i18n="rf1P1">An old filling can stick out under the gum edge. This ledge traps food and soft plaque out of reach.<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup></p>
+        <p data-i18n="rf1P2">Bacteria grow deep beside that tooth. Fixing the filling edge lets your brush and floss reach the spot.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-11">11</a></sup></p>
+      </div>
+      <div class="risk-card">
+        <h3 data-i18n="rf2H">Smoking (stain &amp; masked bleeding)</h3>
+        <p data-i18n="rf2P1">Smoke leaves dark brown stain on teeth and roots. It also narrows tiny blood vessels in the gums.<sup class="cite"><a href="#ref-13">13</a></sup></p>
+        <p data-i18n="rf2P2">Gums may bleed less, hiding the warning sign. Yet smokers face much higher bone loss risk.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-12">12</a></sup></p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h2 data-i18n="whatH">What gum disease is</h2>
-    <p data-i18n="what1">Gum disease starts with red, swollen gums that bleed when you brush (called gingivitis). You can reverse gingivitis. If it goes on, it can turn into a deeper gum disease (called periodontitis). The gum and the bone that hold the teeth in place slowly wear away. Teeth can then become loose, move, or need to come out.<sup class="cite"><a href="#ref-7">7</a></sup><sup class="cite"><a href="#ref-8">8</a></sup></p>
-    <p data-i18n="what2">There is no cure for this deeper gum disease, but you and your dentist can control it.<sup class="cite"><a href="#ref-7">7</a></sup> Treatment aims to stop more loss. Lost bone mostly does not grow back. Surgery can partly rebuild some deep, narrow dips in the bone.<sup class="cite"><a href="#ref-4">4</a></sup> Smoking, and diabetes that is not well controlled, make gum disease more likely and worse.<sup class="cite"><a href="#ref-8">8</a></sup><sup class="cite"><a href="#ref-1">1</a></sup></p>
-    <p data-i18n="what3">Signs include bleeding, red or swollen gums, and gums that shrink back. Others are bad breath, a bad taste, sore teeth when you bite, and loose or moving teeth.<sup class="cite"><a href="#ref-8">8</a></sup> See a dentist if your gums keep bleeding.</p>
+    <p data-i18n="what1">Gum disease starts with red, swollen gums that bleed when you brush (gingivitis). You can reverse gingivitis with good cleaning.<sup class="cite"><a href="#ref-7">7</a></sup><sup class="cite"><a href="#ref-14">14</a></sup></p>
+    <p data-i18n="what2">If plaque stays, deeper disease (periodontitis) can start. The gum, fibres and bone slowly wear away. Teeth can get loose or move.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-7">7</a></sup></p>
+    <p data-i18n="what3">Lost bone mostly does not grow back. You and your dentist can control the disease and stop more loss.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-7">7</a></sup></p>
   </section>
 
   <section>
     <h2 data-i18n="sgH">Stages I to IV and grades A to C</h2>
-    <p data-i18n="sg1">Dentists use a system from 2017 to describe gum disease.<sup class="cite"><a href="#ref-3">3</a></sup><sup class="cite"><a href="#ref-2">2</a></sup> The <b>stage</b> (I to IV) shows how bad it is and how hard it is to treat. Stage I is the mildest. The <b>grade</b> (A to C) shows how fast it is getting worse.<sup class="cite"><a href="#ref-1">1</a></sup> Your dentist works these out from a gum check, X-rays, your age and your health. For example, smoking and diabetes can mean a faster grade.<sup class="cite"><a href="#ref-1">1</a></sup></p>
-    <p data-i18n="sg2">The models show the bone only. You cannot see a grade in a model, so there are no grade models.</p>
+    <p data-i18n="sg1">Dentists use a 2017 system to describe gum disease.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-3">3</a></sup> The <b>stage</b> (I to IV) shows how bad it is. Stage I is the mildest.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+    <p data-i18n="sg2">The <b>grade</b> (A to C) shows how fast it moves. Your dentist checks age, smoking and blood sugar to set the grade.<sup class="cite"><a href="#ref-1">1</a></sup></p>
   </section>
 
   <section>
     <details class="clin">
-      <summary data-i18n="clinSum">For clinicians: 2017 staging and grading tables</summary>
-    <h3 data-i18n="stH">How dentists stage periodontitis</h3>
-    <p data-i18n="st1">The current classification comes from the 2017 World Workshop of the American Academy of Periodontology (AAP) and the European Federation of Periodontology (EFP).<sup class="cite"><a href="#ref-3">3</a></sup><sup class="cite"><a href="#ref-2">2</a></sup> The <b>stage</b> (I to IV) describes how severe the disease is and how complex it is to manage. The <b>grade</b> (A to C) describes how fast it is getting worse.<sup class="cite"><a href="#ref-1">1</a></sup> The EFP treatment guideline for Stages I to III is built on this system.<sup class="cite"><a href="#ref-4">4</a></sup></p>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col"></th><th scope="col" data-i18n="t1_1">Stage I</th><th scope="col" data-i18n="t1_2">Stage II</th><th scope="col" data-i18n="t1_3">Stage III</th><th scope="col" data-i18n="t1_4">Stage IV</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-i18n="t1_5">Attachment loss between teeth (worst site)</th><td data-i18n="t1_6">1–2 mm</td><td data-i18n="t1_7">3–4 mm</td><td data-i18n="t1_8">≥5 mm</td><td data-i18n="t1_9">≥5 mm</td></tr>
-        <tr><th scope="row" data-i18n="t1_10">Bone loss on X-ray</th><td data-i18n="t1_11">Coronal third (&lt;15%)</td><td data-i18n="t1_12">Coronal third (15–33%)</td><td data-i18n="t1_13">Extending to middle third of root and beyond</td><td data-i18n="t1_14">Extending to middle third of root and beyond</td></tr>
-        <tr><th scope="row" data-i18n="t1_15">Teeth lost because of periodontitis</th><td colspan="2" data-i18n="t1_16">No tooth loss</td><td data-i18n="t1_17">≤4 teeth</td><td data-i18n="t1_18">≥5 teeth</td></tr>
-        <tr><th scope="row" data-i18n="t1_19">Complexity</th><td data-i18n="t1_20">Max. pocket depth ≤4 mm; mostly horizontal bone loss</td><td data-i18n="t1_21">Max. pocket depth ≤5 mm; mostly horizontal bone loss</td><td data-i18n="t1_22">In addition to Stage II: pocket depth ≥6 mm; vertical bone loss ≥3 mm; furcation involvement class II or III; moderate ridge defect</td><td data-i18n="t1_23">In addition to Stage III: need for complex rehabilitation due to chewing dysfunction, secondary occlusal trauma (tooth mobility degree ≥2), severe ridge defect, bite collapse, drifting, flaring; &lt;20 remaining teeth (10 opposing pairs)</td></tr>
-        <tr><th scope="row" data-i18n="t1_24">Extent</th><td colspan="4" data-i18n="t1_25">Added to each stage: localised (&lt;30% of teeth), generalised, or molar/incisor pattern</td></tr>
-      </tbody>
-      <caption data-i18n="t1_26">Source: Tonetti, Greenwell and Kornman 2018, Table 2,<sup class="cite"><a href="#ref-1">1</a></sup> as reproduced in the AAP staging and grading chart.<sup class="cite"><a href="#ref-9">9</a></sup> Wording shortened. The stage is set first by attachment loss, or by bone loss on X-ray if attachment loss is not available. Tooth loss and one or more complexity factors can move the stage higher.</caption>
-    </table>
-    </div>
-    <p class="small" data-i18n="st2">The models show bone only, so they show the <b>bone loss</b> row. Attachment loss and pocket depth are measured on the gum with a probe, and the gum is not modelled.</p>
+      <summary data-i18n="clinSum">For clinicians: 2017 staging tables and Grade A/B/C calculator</summary>
 
-    <h3 data-i18n="grH">Grades A to C: how fast it is progressing</h3>
-    <p data-i18n="gr1">Two people can have the same stage, but one may have got there over 40 years and the other over 10. The grade describes this rate, and the risk that the disease will keep getting worse or respond less well to treatment.<sup class="cite"><a href="#ref-1">1</a></sup> A grade cannot be seen in a single model, because it depends on age, history and risk factors, so there are no separate grade models.</p>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col"></th><th scope="col" data-i18n="t2_1">Grade A: slow</th><th scope="col" data-i18n="t2_2">Grade B: moderate</th><th scope="col" data-i18n="t2_3">Grade C: rapid</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-i18n="t2_4">Direct evidence: bone or attachment loss over 5 years</th><td data-i18n="t2_5">No loss</td><td data-i18n="t2_6">&lt;2 mm</td><td data-i18n="t2_7">≥2 mm</td></tr>
-        <tr><th scope="row" data-i18n="t2_8">Indirect evidence: % bone loss ÷ age</th><td data-i18n="t2_9">&lt;0.25</td><td data-i18n="t2_10">0.25 to 1.0</td><td data-i18n="t2_11">&gt;1.0</td></tr>
-        <tr><th scope="row" data-i18n="t2_12">Case phenotype</th><td data-i18n="t2_13">Heavy biofilm (plaque) with low levels of destruction</td><td data-i18n="t2_14">Destruction in line with the biofilm deposits</td><td data-i18n="t2_15">Destruction exceeds what the biofilm would explain; patterns suggesting rapid progression or early onset</td></tr>
-        <tr><th scope="row" data-i18n="t2_16">Grade modifier: smoking</th><td data-i18n="t2_17">Non-smoker</td><td data-i18n="t2_18">&lt;10 cigarettes a day</td><td data-i18n="t2_19">≥10 cigarettes a day</td></tr>
-        <tr><th scope="row" data-i18n="t2_20">Grade modifier: diabetes</th><td data-i18n="t2_21">Normal blood sugar, no diabetes</td><td data-i18n="t2_22">HbA1c &lt;7.0% with diabetes</td><td data-i18n="t2_23">HbA1c ≥7.0% with diabetes</td></tr>
-      </tbody>
-      <caption data-i18n="t2_24">Source: Tonetti, Greenwell and Kornman 2018, Table 3,<sup class="cite"><a href="#ref-1">1</a></sup> as reproduced in the AAP chart.<sup class="cite"><a href="#ref-9">9</a></sup> Wording shortened. Direct evidence is used when it is available. Clinicians start by assuming Grade B and look for evidence to move to A or C.</caption>
-    </table>
-    </div>
-    <h4 data-i18n="exH">Worked examples (bone loss ÷ age)</h4>
-    <p data-i18n="ex0">The ratio uses the bone loss at the worst-affected tooth, as a percentage of root length, divided by age in years.<sup class="cite"><a href="#ref-1">1</a></sup> Using the bone loss built into these models:</p>
-    <ul>
-      <li data-i18n="ex1">The <b>Stage III</b> model (40% bone loss) in a 30-year-old: 40 ÷ 30 = 1.33, more than 1.0, so <b>Grade C</b>.</li>
-      <li data-i18n="ex2">The same Stage III model in a 60-year-old: 40 ÷ 60 = 0.67, so <b>Grade B</b>.</li>
-      <li data-i18n="ex3">The <b>Stage I</b> model (10% bone loss) in a 50-year-old: 10 ÷ 50 = 0.2, less than 0.25, so <b>Grade A</b>.</li>
-    </ul>
-    <p class="small" data-i18n="ex4">These examples only show how the ratio works. A real grade also uses direct evidence, the case phenotype and the risk factors above.</p>
+      <div class="grade-calc" id="grade-calc">
+        <h3 data-i18n="gcH">Interactive Grade A / B / C calculator (Tonetti 2018 Table 3)</h3>
+        <p class="small" data-i18n="gcNote">Uses the active 3D stage's worst bone loss percentage divided by patient age, plus smoking and diabetes modifiers. For education only — never clinical diagnosis.</p>
+        <div class="grade-grid">
+          <label><span data-i18n="gcAge">Patient age (years)</span>
+            <input type="number" id="gc-age" min="18" max="90" value="45">
+          </label>
+          <label><span data-i18n="gcSmoke">Smoking</span>
+            <select id="gc-smoke">
+              <option value="none" data-i18n="gcSmoke0">Non-smoker</option>
+              <option value="light" data-i18n="gcSmoke1">&lt;10 cigarettes / day (Grade B modifier)</option>
+              <option value="heavy" data-i18n="gcSmoke2">≥10 cigarettes / day (Grade C modifier)</option>
+            </select>
+          </label>
+          <label><span data-i18n="gcDiab">Diabetes (HbA1c)</span>
+            <select id="gc-diab">
+              <option value="none" data-i18n="gcDiab0">Normal / no diabetes</option>
+              <option value="mod" data-i18n="gcDiab1">HbA1c &lt;7.0% (Grade B modifier)</option>
+              <option value="high" data-i18n="gcDiab2">HbA1c ≥7.0% (Grade C modifier)</option>
+            </select>
+          </label>
+        </div>
+        <div class="grade-result" id="gc-result" aria-live="polite">Grade A / B / C result loads dynamically.</div>
+      </div>
 
+      <h3 data-i18n="stH">2017 AAP/EFP staging criteria</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" data-i18n="t1_1">Stage I</th><th scope="col" data-i18n="t1_2">Stage II</th><th scope="col" data-i18n="t1_3">Stage III</th><th scope="col" data-i18n="t1_4">Stage IV</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="t1_5">Attachment loss between teeth (worst site)</th><td data-i18n="t1_6">1–2 mm</td><td data-i18n="t1_7">3–4 mm</td><td data-i18n="t1_8">≥5 mm</td><td data-i18n="t1_9">≥5 mm</td></tr>
+          <tr><th scope="row" data-i18n="t1_10">Bone loss on X-ray</th><td data-i18n="t1_11">Coronal third (&lt;15%)</td><td data-i18n="t1_12">Coronal third (15–33%)</td><td data-i18n="t1_13">Extending to middle third of root and beyond</td><td data-i18n="t1_14">Extending to middle third of root and beyond</td></tr>
+          <tr><th scope="row" data-i18n="t1_15">Teeth lost because of periodontitis</th><td colspan="2" data-i18n="t1_16">No tooth loss</td><td data-i18n="t1_17">≤4 teeth</td><td data-i18n="t1_18">≥5 teeth</td></tr>
+          <tr><th scope="row" data-i18n="t1_19">Complexity</th><td data-i18n="t1_20">Max. pocket depth ≤4 mm; mostly horizontal bone loss</td><td data-i18n="t1_21">Max. pocket depth ≤5 mm; mostly horizontal bone loss</td><td data-i18n="t1_22">In addition to Stage II: pocket depth ≥6 mm; vertical bone loss ≥3 mm; furcation involvement class II or III; moderate ridge defect</td><td data-i18n="t1_23">In addition to Stage III: complex rehabilitation needed, chewing dysfunction, secondary occlusal trauma (mobility ≥2), bite collapse, drifting, flaring; &lt;20 remaining teeth (10 opposing pairs)</td></tr>
+          <tr><th scope="row" data-i18n="t1_24">Extent</th><td colspan="4" data-i18n="t1_25">Added to each stage: localised (&lt;30% of teeth), generalised, or molar/incisor pattern</td></tr>
+        </tbody>
+        <caption data-i18n="t1_26">Source: Tonetti, Greenwell and Kornman 2018, Table 2,<sup class="cite"><a href="#ref-1">1</a></sup> as reproduced in the AAP staging and grading chart.<sup class="cite"><a href="#ref-9">9</a></sup></caption>
+      </table>
+      </div>
     </details>
   </section>
 
   <section id="clinical-images">
     <h2 data-i18n="imgH">Real X-rays and photos</h2>
-    <p class="clinical-note" data-i18n="imgNote">These images are from real people. The authors chose to share them, with the person's consent where shown. Each image has its own licence, shown under it. The models show one usual pattern of bone loss. Real cases vary.</p>
+    <p class="clinical-note" data-i18n="imgNote">These images are from real people. Each image keeps its own licence, shown under it. Real cases vary.</p>
     <figure class="clin-fig" id="img-1">
       <img data-i18n-alt="img1Alt" src="/images/clinical/development/opg-age-19-healthy.jpg" width="1200" height="621" loading="lazy" alt="Panoramic X-ray of a full set of healthy adult teeth. The bone reaches up close to the necks of all the teeth.">
-      <figcaption><span data-i18n="img1Cap"><b>Image 1. Healthy teeth, to compare.</b> An X-ray of all the teeth of a 19-year-old. The author says the teeth are in very good shape. The bone sits close to the necks of the teeth, like the healthy model. (The thin bright lines behind the front teeth are wires that hold the teeth after braces.)</span>
+      <figcaption><span data-i18n="img1Cap"><b>Image 1. Healthy teeth, to compare.</b> An X-ray of a 19-year-old. The bone sits close to the necks of the teeth.</span>
         <span class="credit">Roquex, own work. <a href="https://commons.wikimedia.org/wiki/File:Idealpano.png">Wikimedia Commons: Idealpano.png</a>. Licence: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> (public domain). Changes: resized.</span></figcaption>
     </figure>
     <figure class="clin-fig" id="img-2">
       <img data-i18n-alt="img2Alt" src="/images/clinical/periodontitis/periapicals-stage3-gradeC-adult.jpg" width="750" height="249" loading="lazy" alt="Fourteen small dental X-rays covering all the teeth of an adult with periodontitis. The bone around many teeth is much lower than normal.">
-      <figcaption><span data-i18n="img2Cap"><b>Image 2. Stage III, Grade C gum disease in an adult.</b> A full set of small X-rays at the first visit. The authors used gum checks as well as these X-rays to set the stage. Around many teeth the bone is lower than normal. Grade C means it got worse fast (see "Grades A to C" above). <a href="/images/clinical/periodontitis/periapicals-stage3-gradeC-adult.jpg">Open larger image</a></span>
-        <span class="credit">Hisanaga-Mokudai R, Yoshikawa K, Saito A. Treatment of Stage III Grade C periodontitis with smoking cessation care and periodontal surgery including regenerative therapy: a case report with a two-year follow-up. Cureus. 2025;17(6):e85449, Figure 3. <a href="https://doi.org/10.7759/cureus.85449">doi.org/10.7759/cureus.85449</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none.</span></figcaption>
+      <figcaption><span data-i18n="img2Cap"><b>Image 2. Stage III, Grade C gum disease in an adult.</b> Bone is lower around many teeth. Grade C means faster loss. <a href="/images/clinical/periodontitis/periapicals-stage3-gradeC-adult.jpg">Open larger image</a></span>
+        <span class="credit">Hisanaga-Mokudai R, Yoshikawa K, Saito A. Cureus. 2025;17(6):e85449, Figure 3. <a href="https://doi.org/10.7759/cureus.85449">doi.org/10.7759/cureus.85449</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none.</span></figcaption>
     </figure>
     <figure class="clin-fig" id="img-3">
       <img data-i18n-alt="img3Alt" src="/images/clinical/periodontitis/opg-stage3-gradeC-teen.jpg" width="780" height="362" loading="lazy" alt="Panoramic X-ray of a teenager with periodontitis, showing bone loss around the front teeth and first molars.">
-      <figcaption><span data-i18n="img3Cap"><b>Image 3. Stage III, Grade C gum disease in a teenager.</b> An X-ray of all the teeth before care began. The authors say this is a fast, severe form in a young person, so it is not the usual case.</span>
-        <span class="credit">Păunica S, Giurgiu MC, Ciongaru DN, et al. Clinical aspects and therapeutic management of an aggressive manifestation of Stage III Grade C periodontitis in a female teenager. Diagnostics. 2023;13(6):1077, Figure 3. <a href="https://doi.org/10.3390/diagnostics13061077">doi.org/10.3390/diagnostics13061077</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. The article records the patient's written consent.</span></figcaption>
+      <figcaption><span data-i18n="img3Cap"><b>Image 3. Stage III, Grade C gum disease in a teenager.</b> This is a fast, severe form in a young person.</span>
+        <span class="credit">Păunica S, Giurgiu MC, Ciongaru DN, et al. Diagnostics. 2023;13(6):1077, Figure 3. <a href="https://doi.org/10.3390/diagnostics13061077">doi.org/10.3390/diagnostics13061077</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. The article records the patient's written consent.</span></figcaption>
     </figure>
     <figure class="clin-fig" id="img-4">
-      <img data-i18n-alt="img4Alt" src="/images/clinical/periodontitis/photos-stage3-gradeC-teen.jpg" width="716" height="335" loading="lazy" alt="Five photos inside the mouth of the same teenager: the gums are red and swollen, with round swellings (abscesses) above the upper front teeth.">
-      <figcaption><span data-i18n="img4Cap"><b>Image 4. The same patient's gums.</b> Red, swollen gums around the top teeth, with round, pus-filled bumps (gum abscesses) above the front teeth, before care began.</span>
+      <img data-i18n-alt="img4Alt" src="/images/clinical/periodontitis/photos-stage3-gradeC-teen.jpg" width="716" height="335" loading="lazy" alt="Five photos inside the mouth of the same teenager: red swollen gums and small swellings above the upper front teeth.">
+      <figcaption><span data-i18n="img4Cap"><b>Image 4. The same patient's gums.</b> Red, swollen gums with round swellings above the top front teeth.</span>
         <span class="credit">Same article as Image 3, Figure 1. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: none. Patient's written consent recorded in the article.</span></figcaption>
     </figure>
   </section>
 
   <section>
-    <h2 data-i18n="madeH">For clinicians: how the models were made</h2>
-    <p data-i18n="made1">All five models start from the same adult lower jaw and 14 teeth (no wisdom teeth) from Z-Anatomy. For each tooth, the CEJ was placed using typical crown and root lengths for lower teeth.<sup class="cite"><a href="#ref-6">6</a></sup> In the healthy model the bone crest sits 1.5 mm below the CEJ,<sup class="cite"><a href="#ref-5">5</a></sup> higher between the teeth where the CEJ curves up.<sup class="cite"><a href="#ref-6">6</a></sup> For each stage, the bone was lowered by a set percentage of root length (Stage I 10%, II 25%, III 40%, IV 60%), chosen to sit inside each stage's bone loss band.<sup class="cite"><a href="#ref-1">1</a></sup> Stages III and IV add the complexity features listed under each stage.</p>
-    <p class="small" data-i18n="made2">Simplifications: bone loss is mostly even around the whole jaw (generalised); real periodontitis is often uneven. The gum, root surfaces and tooth movement other than one tipped molar are not modelled. Percentages are measured along the vertical, not the tooth's own long axis.</p>
+    <h2 data-i18n="madeH">For clinicians: how the digital and print models were made</h2>
+    <p data-i18n="made1">Version 2.0 separates the high-detail digital WebGL models (built first with zero 3D-printing compromises) from the simplified printable STL sets. Both use BodyParts3D 4.0 (CC BY 4.0): 28 individual permanent teeth, maxillae, palatines and mandible. Every tooth is posed rigidly with uniform scale and split cleanly along Wheeler's curved CEJ.<sup class="cite"><a href="#ref-6">6</a></sup></p>
+    <p class="small" data-i18n="made2">Healthy crest sits 1.5 mm below the CEJ.<sup class="cite"><a href="#ref-5">5</a></sup> Theatre 1 uses 0.34 mm SDF dentoalveolar geometry with knife-edge free gingival margins, papilla retraction, calculus bands, vertical craters, Class II/III furcations, missing teeth (2 in Stage III; 6 in Stage IV), rigid Stage IV flaring/tipping, 0.85 mm overhanging Class II DO amalgam ledges on 45 and 15,<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup> and conformal smoking tar stains.<sup class="cite"><a href="#ref-12">12</a></sup><sup class="cite"><a href="#ref-13">13</a></sup> Theatre 2 adds a 0.16 mm sagittal cutaway (45 and 46) with PDL zone, trabecular bone pores, and a calibrated UNC-15 probe. Simplifications: pulp anatomy, overhang size (0.85 mm), cementum thickness and trabecular pattern are drawn for clarity.</p>
   </section>
 
   <section>
-    <h2 data-i18n="printH">3D printing</h2>
-    <p><a class="download" id="download" href="downloads/vivatheca-periodontitis-healthy-1.0x.zip">Download 3D print files</a></p>
-    <p class="small" data-i18n="print1">Each download has the bone and the teeth as separate STL parts, so you can print them in different colours. Life size (about 104 mm wide). The parts overlap where the roots sit in the bone; load them as one object in your slicer. Each download includes the disclaimer below.</p>
+    <h2 data-i18n="printH">3D printing (simpler print files)</h2>
+    <div class="print-split">
+      <a class="download" data-justify-skip id="download" href="downloads/vivatheca-periodontitis-healthy-1.0x.zip">Download 3D print files: Healthy (STL, life size)</a>
+      <a class="download" data-justify-skip href="downloads/vivatheca-periodontitis-pocket-cutaway-2.5x.zip" data-i18n="downloadPocket">Download pocket cutaway (STL, 2.5× enlarged)</a>
+    </div>
+    <p class="small" data-i18n="print1">These print files are a simpler set with thicker gums (1.4 mm or more). Tiny fibres and stains are left out so they print well. Each zip has bone, teeth and gum files. Not yet test-printed.</p>
   </section>
 
   <section class="disclaimer">
     <h2 data-i18n="aboutH">About this model</h2>
     <p data-i18n="about1"><strong>Not yet clinically reviewed.</strong> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. It does not replace advice from your dentist. <a href="/disclaimer">Full disclaimer</a></p>
-    <p class="small" data-i18n="about2">Prototype. Stage and grade criteria are from the 2017 World Workshop papers.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup> Patient information is from government health services.<sup class="cite"><a href="#ref-7">7</a></sup><sup class="cite"><a href="#ref-8">8</a></sup></p>
-    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: bone and teeth extracted, bone lowered around the teeth for each stage, some teeth removed or tilted. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Changed: cropped dentoalveolar jaws, rigid tooth migration, CEJ enamel/cementum split, soft tissue, calculus, PDL, UNC-15 probe, overhanging restoration and tobacco stain overlays added. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </section>
 
   <section class="refs">
@@ -202,17 +531,25 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('../development/vendor
       <li id="ref-1">Tonetti MS, Greenwell H, Kornman KS. Staging and grading of periodontitis: framework and proposal of a new classification and case definition. J Periodontol. 2018;89 Suppl 1:S159-S172. <a href="https://doi.org/10.1002/JPER.18-0006">doi.org/10.1002/JPER.18-0006</a> Corrigendum: J Periodontol. 2018;89(12):1475. <a href="https://doi.org/10.1002/jper.10239">doi.org/10.1002/jper.10239</a></li>
       <li id="ref-2">Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. J Periodontol. 2018;89 Suppl 1:S173-S182. <a href="https://doi.org/10.1002/JPER.17-0721">doi.org/10.1002/JPER.17-0721</a></li>
       <li id="ref-3">Caton JG, Armitage G, Berglundh T, et al. A new classification scheme for periodontal and peri-implant diseases and conditions: introduction and key changes from the 1999 classification. J Clin Periodontol. 2018;45 Suppl 20:S1-S8. <a href="https://doi.org/10.1111/jcpe.12935">doi.org/10.1111/jcpe.12935</a></li>
-      <li id="ref-4">Sanz M, Herrera D, Kebschull M, et al. Treatment of stage I–III periodontitis: the EFP S3 level clinical practice guideline. J Clin Periodontol. 2020;47 Suppl 22:4-60. <a href="https://doi.org/10.1111/jcpe.13290">doi.org/10.1111/jcpe.13290</a> Corrigendum (author name; Tables 7 and 8 restated to match the 2018 staging and grading tables): J Clin Periodontol. 2021;48(1):163. <a href="https://doi.org/10.1111/jcpe.13403">doi.org/10.1111/jcpe.13403</a></li>
+      <li id="ref-4">Sanz M, Herrera D, Kebschull M, et al. Treatment of stage I–III periodontitis: the EFP S3 level clinical practice guideline. J Clin Periodontol. 2020;47 Suppl 22:4-60. <a href="https://doi.org/10.1111/jcpe.13290">doi.org/10.1111/jcpe.13290</a></li>
       <li id="ref-5">Hausmann E, Allen K, Clerehugh V. What alveolar crest level on a bite-wing radiograph represents bone loss? J Periodontol. 1991;62(9):570-572. <a href="https://doi.org/10.1902/jop.1991.62.9.570">doi.org/10.1902/jop.1991.62.9.570</a></li>
-      <li id="ref-6">Nelson SJ. Wheeler's Dental Anatomy, Physiology and Occlusion. 11th ed. St Louis: Elsevier; 2020. Measurements of the mandibular teeth (crown and root lengths, curvature of the cervical line).</li>
+      <li id="ref-6">Nelson SJ. Wheeler's Dental Anatomy, Physiology and Occlusion. 11th ed. St Louis: Elsevier; 2020. Measurements of maxillary and mandibular teeth (crown/root lengths, cervical line curvature).</li>
       <li id="ref-7">Healthdirect Australia (Australian Government). Gum disease. Last reviewed February 2025. <a href="https://www.healthdirect.gov.au/gum-disease">healthdirect.gov.au/gum-disease</a></li>
       <li id="ref-8">Better Health Channel, Department of Health, Victoria. Gum disease. Reviewed 1 August 2025. <a href="https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/gum-disease">betterhealth.vic.gov.au</a></li>
       <li id="ref-9">American Academy of Periodontology. Staging and grading periodontitis (chart of Tables 2 and 3 from source 1). <a href="https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf">perio.org</a></li>
+      <li id="ref-10">Jepsen S, Caton JG, Albandar JM, et al. Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3 of the 2017 World Workshop. J Periodontol. 2018;89 Suppl 1:S237-S248. <a href="https://doi.org/10.1002/JPER.17-0733">doi.org/10.1002/JPER.17-0733</a></li>
+      <li id="ref-11">Lang NP, Kiel RA, Anderhalden K. Clinical and microbiological effects of subgingival restorations with overhanging or clinically perfect margins. J Clin Periodontol. 1983;10(6):563-578. <a href="https://doi.org/10.1111/j.1600-051x.1983.tb01295.x">doi.org/10.1111/j.1600-051x.1983.tb01295.x</a></li>
+      <li id="ref-12">Leite FRM, Nascimento GG, Scheutz F, López R. Effect of smoking on periodontitis: a systematic review and meta-regression. Am J Prev Med. 2018;54(6):831-841. <a href="https://doi.org/10.1016/j.amepre.2018.02.014">doi.org/10.1016/j.amepre.2018.02.014</a></li>
+      <li id="ref-13">Müller HP, Stadermann S, Heinecke A. Longitudinal association between plaque and gingival bleeding in smokers and non-smokers. J Clin Periodontol. 2002;29(4):287-294. <a href="https://doi.org/10.1034/j.1600-051x.2002.290403.x">doi.org/10.1034/j.1600-051x.2002.290403.x</a></li>
+      <li id="ref-14">Chapple ILC, Mealey BL, Van Dyke TE, et al. Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: Consensus report of workgroup 1 of the 2017 World Workshop. J Clin Periodontol. 2018;45 Suppl 20:S68-S77. <a href="https://doi.org/10.1111/jcpe.12940">doi.org/10.1111/jcpe.12940</a></li>
+      <li id="ref-15">Herrera D, Sanz M, Kebschull M, et al. Treatment of stage IV periodontitis: the EFP S3 level clinical practice guideline. J Clin Periodontol. 2022;49 Suppl 24:4-71. <a href="https://doi.org/10.1111/jcpe.13639">doi.org/10.1111/jcpe.13639</a></li>
+      <li id="ref-16">Gargiulo AW, Wentz FM, Orban B. Dimensions and relations of the dentogingival junction in humans. J Periodontol. 1961;32(3):261-267. <a href="https://doi.org/10.1902/jop.1961.32.3.261">doi.org/10.1902/jop.1961.32.3.261</a></li>
+      <li id="ref-17">Brunsvold MA, Lane JJ. The prevalence of overhanging dental restorations and their relationship to periodontal disease. J Clin Periodontol. 1990;17(2):67-72. <a href="https://doi.org/10.1111/j.1600-051x.1990.tb01064.x">doi.org/10.1111/j.1600-051x.1990.tb01064.x</a></li>
     </ol>
   </details>
   </section>
 
-  <p class="small" data-i18n="version">Version 0.1, 5 November 2026.</p>
+  <p class="small" data-i18n="version">Version 2.0, 22 December 2026.</p>
 </main>
 <script src="ja.js"></script>
 <script src="vi.js"></script>

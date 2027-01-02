@@ -12,11 +12,11 @@ test('model pages offer a link to the view, a picture, a tour, the credit and an
     await expect(panel.getByRole('button', { name })).toBeVisible();
   }
   await panel.getByRole('button', { name: 'Credit and citation' }).click();
-  await expect(panel.locator('textarea')).toHaveValue(/CC BY-SA 4\.0.*Not for diagnosis/);
+  await expect(panel.locator('textarea')).toHaveValue(/CC BY 4\.0.*Not for diagnosis/);
   await panel.getByRole('button', { name: 'Cite: Vancouver' }).click();
-  await expect(panel.locator('.vt-credit textarea')).toHaveValue(/^Vivatheca\. .+ \[3D model on the Internet\]\. Version 0\.\d+\. .*Available from: https:\/\/vivatheca\.com\/periodontitis\/$/);
+  await expect(panel.locator('.vt-credit textarea')).toHaveValue(/^Vivatheca\. .+ \[3D model on the Internet\]\. Version 2\.\d+\. .*Available from: https:\/\/vivatheca\.com\/periodontitis\/$/);
   await panel.getByRole('button', { name: 'RIS (EndNote, Zotero)' }).click();
-  await expect(panel.locator('.vt-credit textarea')).toHaveValue(/^TY {2}- DATA[\s\S]*ET {2}- 0\.\d+[\s\S]*ER {2}- $/);
+  await expect(panel.locator('.vt-credit textarea')).toHaveValue(/^TY {2}- DATA[\s\S]*ET {2}- 2\.\d+[\s\S]*ER {2}- $/);
   await panel.getByRole('button', { name: 'Embed on a website' }).click();
   await expect(panel.locator('.vt-embedbox textarea')).toHaveValue(/<iframe src="[^"]*embed=1/);
   await expect(panel.getByRole('link', { name: /3D print/ })).toHaveAttribute('href', '/print?model=periodontitis');
@@ -44,7 +44,7 @@ test('embedded view keeps the viewer, disclaimer and credit, and hides the site'
   const bar = page.locator('.vt-embedbar');
   await expect(bar).toContainText('Not yet clinically reviewed', { timeout: 30_000 });
   await expect(bar).toContainText('Not for diagnosis');
-  await expect(bar.getByRole('link', { name: 'CC BY-SA 4.0' })).toBeVisible();
+  await expect(bar.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible();
   await expect(page.locator('model-viewer')).toBeVisible();
   await expect(page.locator('footer').first()).toBeHidden();
   await expect(page.locator('.vt-share')).toHaveCount(0);

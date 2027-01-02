@@ -132,10 +132,14 @@ window.init = async (scriptUrl, timelineUrl) => {
     const gltf = await loadGlb(url);
     const g = gltf.scene;
     const parts = prepare(g, S.style);
-    const bb = new THREE.Box3().setFromObject(g);
+    const bb = new THREE.Box3();
+    parts.forEach(o => { if (Math.max(o.scale.x, o.scale.y, o.scale.z) >= 0.01) bb.expandByObject(o); });
+    if (bb.isEmpty()) bb.setFromObject(g);
     g.position.sub(bb.getCenter(new THREE.Vector3()));
     g.updateMatrixWorld(true);
-    const size = new THREE.Box3().setFromObject(g).getBoundingSphere(new THREE.Sphere()).radius;
+    const b2 = new THREE.Box3();
+    parts.forEach(o => { if (Math.max(o.scale.x, o.scale.y, o.scale.z) >= 0.01) b2.expandByObject(o); });
+    const size = (b2.isEmpty() ? new THREE.Box3().setFromObject(g) : b2).getBoundingSphere(new THREE.Sphere()).radius;
     g.visible = false; scene.add(g);
     // Skinned parts move with their bones, so do not cull them by their rest-pose bounds.
     parts.forEach(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
@@ -231,7 +235,9 @@ window.setFrame = async (t) => {
     const tn = tints.find(([re]) => re.test(n));
     o.material.color.copy(tn ? tn[1] : o.userData.c0);
     o.material.depthWrite = !o.material.transparent;
-    o.position.y = o.userData.y0 + (lift && lift.test(n) ? c.lift.dy * lk : 0);
+    if (!c.anim || (lift && lift.test(n))) {
+      o.position.y = o.userData.y0 + (lift && lift.test(n) ? c.lift.dy * lk : 0);
+    }
   }
 
   const [az, el, dist] = cam.orbit;

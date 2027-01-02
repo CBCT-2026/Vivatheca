@@ -1689,133 +1689,6 @@ export const videos: Record<string, ModelVideo> = {
    ]
   }
  },
- "periodontitis": {
-  "sources": [
-   "Hausmann E, Allen K, Clerehugh V. What alveolar crest level on a bite-wing radiograph represents bone loss? J Periodontol. 1991;62(9):570-572. https://doi.org/10.1902/jop.1991.62.9.570",
-   "Healthdirect Australia (Australian Government). Gum disease. Last reviewed February 2025. https://www.healthdirect.gov.au/gum-disease",
-   "Better Health Channel, Department of Health, Victoria. Gum disease. Reviewed 1 August 2025. https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/gum-disease",
-   "Tonetti MS, Greenwell H, Kornman KS. Staging and grading of periodontitis: framework and proposal of a new classification and case definition. J Periodontol. 2018;89 Suppl 1:S159-S172. https://doi.org/10.1002/JPER.18-0006",
-   "Sanz M, Herrera D, Kebschull M, et al. Treatment of stage I–III periodontitis: the EFP S3 level clinical practice guideline. J Clin Periodontol. 2020;47 Suppl 22:4-60. https://doi.org/10.1111/jcpe.13290"
-  ],
-  "en": {
-   "title": "Gum disease: losing the bone around your teeth",
-   "seconds": 33,
-   "lines": [
-    {
-     "text": "This is a healthy lower jaw.",
-     "cite": []
-    },
-    {
-     "text": "The bone comes up close to the necks of the teeth.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "text": "Gum disease (periodontitis) slowly wears away the gum and bone that hold your teeth.",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "text": "Red shows the bone that has gone.",
-     "cite": []
-    },
-    {
-     "text": "Dentists use stages one to four. Stage one is the mildest.",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "text": "By stage four, much of the bone has gone.",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "text": "Teeth can become loose, move or need to come out.",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "text": "Lost bone mostly does not grow back, but you and your dentist can control the disease.",
-     "cite": [
-      5,
-      2
-     ]
-    },
-    {
-     "text": "See a dentist if your gums keep bleeding.",
-     "cite": [
-      3
-     ]
-    }
-   ]
-  },
-  "ja": {
-   "title": "{歯周病|ししゅうびょう}：{歯|は}のまわりの{骨|ほね}が{失|うしな}われるしくみ",
-   "seconds": 41,
-   "lines": [
-    {
-     "text": "これは{健康|けんこう}な{下|した}のあごです。",
-     "cite": []
-    },
-    {
-     "text": "{骨|ほね}は{歯|は}の{根元|ねもと}の{近|ちか}くまであります。",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "text": "{歯周病|ししゅうびょう}では、{歯|は}を{支|ささ}える{歯|は}ぐきと{骨|ほね}が、ゆっくり{失|うしな}われます。",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "text": "{赤|あか}いところが、{失|うしな}われた{骨|ほね}です。",
-     "cite": []
-    },
-    {
-     "text": "{歯科|しか}{医師|いし}は、ステージ{一|いち}から{四|よん}で{表|あらわ}します。{一|いち}がいちばん{軽|かる}いです。",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "text": "ステージ{四|よん}では、{多|おお}くの{骨|ほね}がなくなっています。",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "text": "{歯|は}がぐらぐらしたり、{動|うご}いたり、{抜|ぬ}くことになったりします。",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "text": "{失|うしな}われた{骨|ほね}はほとんど{戻|もど}りません。でも、{歯科|しか}{医師|いし}と{一緒|いっしょ}に{進行|しんこう}を{抑|おさ}えられます。",
-     "cite": [
-      5,
-      2
-     ]
-    },
-    {
-     "text": "{歯|は}ぐきから{血|ち}が{出|で}つづけるときは、{歯科|しか}を{受診|じゅしん}してください。",
-     "cite": [
-      3
-     ]
-    }
-   ]
-  }
- },
  "prosthodontic": {
   "sources": [
    "The Glossary of Prosthodontic Terms 2023: Tenth Edition. J Prosthet Dent. 2023;130(4 Suppl 1):e7-e126. https://doi.org/10.1016/j.prosdent.2023.03.002",
@@ -1900,95 +1773,181 @@ export const videos: Record<string, ModelVideo> = {
    ]
   }
  },
- "stainless-steel-crown": {
+ "stainless-steel-crown-kids": {
   "sources": [
-   "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/research/oral-health-policies--recommendations/pediatric-restorative-dentistry/",
-   "Seale NS. The use of stainless steel crowns. Pediatr Dent. 2002;24(5):501-505. https://pubmed.ncbi.nlm.nih.gov/12412965/",
+   "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/media/policies_guidelines/bp_restorativedent.pdf",
    "Innes NPT, Ricketts D, Chong LY, et al. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512. https://doi.org/10.1002/14651858.CD005512.pub3",
-   "Wu E, Yang YJ, Munz SM, Hsiao CC, Boynton JR. Restorations versus stainless steel crowns in primary molars: a retrospective split-mouth study. Pediatr Dent. 2021;43(4):290-295. https://pubmed.ncbi.nlm.nih.gov/34467846/"
+   "American Academy of Pediatric Dentistry. Use of local anesthesia for pediatric dental patients. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:407-14. https://www.aapd.org/globalassets/media/policies_guidelines/bp_localanesthesia.pdf",
+   "Pitts NB, Zero DT, Marsh PD, et al. Dental caries. Nat Rev Dis Primers. 2017;3:17030. https://doi.org/10.1038/nrdp.2017.30",
+   "Nelson SJ. Wheeler's Dental Anatomy, Physiology and Occlusion. 11th ed. St Louis: Elsevier; 2020."
   ],
   "en": {
-   "title": "A steel crown for a baby back tooth",
-   "seconds": 32,
+   "title": "A shiny crown for a baby tooth",
+   "seconds": 25,
    "lines": [
     {
-     "text": "This is a baby back tooth in a child's lower jaw. Under it, the adult tooth is growing.",
-     "cite": []
-    },
-    {
-     "text": "Here, decay has made holes on more than one side of the tooth.",
+     "text": "This blue baby tooth helps you chew. Under it, a yellow adult tooth is growing.",
      "cite": [
-      1,
-      2
+      5
      ]
     },
     {
-     "text": "A large filling leaves only thin walls of tooth around it.",
+     "text": "Germs eat sugar and make tiny holes in the tooth.",
      "cite": [
-      1,
-      2
+      4
      ]
     },
     {
-     "text": "For a steel crown, the dentist most often numbs the tooth, takes out the decay and trims it a little.",
+     "text": "Sometimes bouncy blue rings gently make space between your teeth.",
      "cite": [
-      3
-     ]
-    },
-    {
-     "text": "Then the dentist glues a ready-made metal cap over the whole tooth.",
-     "cite": [
-      3,
       1
      ]
     },
     {
-     "text": "After 2 years, about 93 in 100 crowns were still working well, compared with 80 in 100 large fillings.",
+     "text": "Special glue holds a shiny silver hat over the whole tooth, like armour.",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Years later, the adult tooth pushes up. The baby tooth and crown wiggle out together.",
+     "cite": [
+      5
+     ]
+    }
+   ]
+  },
+  "ja": {
+   "title": "{乳歯|にゅうし}に、ぴかぴかのかぶせ{物|もの}",
+   "seconds": 26,
+   "lines": [
+    {
+     "text": "{青|あお}い{乳歯|にゅうし}の{下|した}で、{黄色|きいろ}い{大人|おとな}の{歯|は}が{育|そだ}っています。",
+     "cite": [
+      5
+     ]
+    },
+    {
+     "text": "ばいきんは{砂糖|さとう}を{食|た}べて、{歯|は}に{穴|あな}をあけます。",
      "cite": [
       4
+     ]
+    },
+    {
+     "text": "{小|ちい}さなゴムのリングで、{歯|は}の{間|あいだ}にすき{間|ま}をつくることもあります。",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "text": "とくべつなのりで、{銀色|ぎんいろ}のよろいのようなかぶせ{物|もの}をつけます。",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "{何年|なんねん}かすると、{大人|おとな}の{歯|は}が{乳歯|にゅうし}とかぶせ{物|もの}をいっしょに{押|お}し{出|だ}します。",
+     "cite": [
+      5
+     ]
+    }
+   ]
+  }
+ },
+ "stainless-steel-crown": {
+  "sources": [
+   "American Academy of Pediatric Dentistry. Pediatric restorative dentistry. The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:473-86. https://www.aapd.org/media/policies_guidelines/bp_restorativedent.pdf",
+   "Seale NS. The use of stainless steel crowns. Pediatr Dent. 2002;24(5):501-505. https://pubmed.ncbi.nlm.nih.gov/12412965/",
+   "Innes NPT, Ricketts D, Chong LY, et al. Preformed crowns for decayed primary molar teeth. Cochrane Database Syst Rev. 2015;(12):CD005512. https://doi.org/10.1002/14651858.CD005512.pub3",
+   "Innes NPT, Evans DJP, Stirrups DR. Sealing caries in primary molars: randomized control trial, 5-year results. J Dent Res. 2011;90(12):1405-1410. https://doi.org/10.1177/0022034511422064",
+   "Wu E, Yang YJ, Munz SM, Hsiao CC, Boynton JR. Restorations versus stainless steel crowns in primary molars: a retrospective split-mouth study. Pediatr Dent. 2021;43(4):290-295. https://pubmed.ncbi.nlm.nih.gov/34467846/"
+  ],
+  "en": {
+   "title": "A steel crown for a baby back tooth",
+   "seconds": 29,
+   "lines": [
+    {
+     "text": "This baby back tooth sits beside its neighbours. Under it, the adult tooth is growing.",
+     "cite": []
+    },
+    {
+     "text": "Decay has made large holes on the top and both sides of the tooth.",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "A large filling leaves only thin tooth walls around it.",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "With the Hall Technique, rubber rings make space without numbing or trimming.",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "A preformed steel crown seals the whole tooth.",
+     "cite": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "After 2 years, 93 in 100 crowns still worked well, versus 80 in 100 large fillings.",
+     "cite": [
+      5
      ]
     }
    ]
   },
   "ja": {
    "title": "{乳歯|にゅうし}の{奥歯|おくば}の{金属|きんぞく}のかぶせ{物|もの}",
-   "seconds": 36,
+   "seconds": 32,
    "lines": [
     {
-     "text": "これは{子|こ}どもの{下|した}あごの{乳歯|にゅうし}の{奥歯|おくば}です。{下|した}では{永久歯|えいきゅうし}が{育|そだ}っています。",
+     "text": "{子|こ}どもの{下|した}の{奥歯|おくば}です。{下|した}では{大人|おとな}の{歯|は}が{育|そだ}っています。",
      "cite": []
     },
     {
-     "text": "ここでは、むし{歯|ば}が{歯|は}の{二|ふた}つ{以上|いじょう}の{面|めん}に{穴|あな}をあけています。",
+     "text": "むし{歯|ば}が{歯|は}の{上|うえ}と{両側|りょうがわ}に{大|おお}きな{穴|あな}をあけています。",
      "cite": [
       1,
       2
      ]
     },
     {
-     "text": "{大|おお}きな{詰|つ}め{物|もの}だと、まわりの{歯|は}の{壁|かべ}がうすくなります。",
+     "text": "{大|おお}きな{詰|つ}め{物|もの}は、まわりの{歯|は}の{壁|かべ}がうすくなります。",
      "cite": [
       1,
       2
      ]
     },
     {
-     "text": "かぶせ{物|もの}では、ふつう{麻酔|ますい}をして、むし{歯|ば}を{取|と}り、{歯|は}を{少|すこ}し{削|けず}ります。",
+     "text": "ホール{法|ほう}では、{麻酔|ますい}も{削|けず}ることもせずゴムですき{間|ま}を{作|つく}ります。",
      "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "{金属|きんぞく}のかぶせ{物|もの}が{歯|は}{全体|ぜんたい}をつつみこみます。",
+     "cite": [
+      1,
       3
      ]
     },
     {
-     "text": "そして、{既製|きせい}の{金属|きんぞく}のかぶせ{物|もの}を{歯|は}{全体|ぜんたい}につけます。",
+     "text": "2{年|ねん}{後|ご}、かぶせ{物|もの}は100{本|ぽん}{中|ちゅう}93{本|ぼん}、{詰|つ}め{物|もの}は80{本|ぽん}が{良好|りょうこう}でした。",
      "cite": [
-      3,
-      1
-     ]
-    },
-    {
-     "text": "2{年|ねん}{後|ご}、かぶせ{物|もの}は100{本|ぽん}{中|ちゅう}{約|やく}93{本|ほん}、{大|おお}きな{詰|つ}め{物|もの}は80{本|ほん}がうまくいっていました。",
-     "cite": [
-      4
+      5
      ]
     }
    ]
@@ -2212,6 +2171,8 @@ export const videos: Record<string, ModelVideo> = {
   }
  }
 };
+
+export const deferredVideos: readonly string[] = ["periodontitis"];
 
 export const videoFiles = (slug: string, lang: 'en' | 'ja') => ({
   mp4: `/videos/${slug}/${slug}-${lang}.mp4`,

@@ -28,14 +28,23 @@
     liningOn: ['Put the lining back', '{粘膜|ねんまく}を{戻|もど}す', 'Hiện lại niêm mạc'],
   };
   // Soft tissue: one button takes all of it off. Order decides the button's words.
-  const SOFT = [[/^gum$/, 'gum'], [/^(mucosa|mucosa_kept)$/, 'lining'], [/^soft$/, 'soft']];
+  const SOFT = [[/^(gum|gum_lower|gum_upper|gum_inflamed_lower|gum_inflamed_upper|gum_inflamed)$/, 'gum'], [/^(mucosa|mucosa_kept)$/, 'lining'], [/^soft$/, 'soft']];
   // Removable parts: [name pattern, English, Japanese, Vietnamese]. Names not listed here get no button.
   const PARTS = [
     [/^braces$/, 'Braces', '{矯正|きょうせい}{装置|そうち}', 'Mắc cài'],
     [/^steel$/, 'Steel crown', '{金属|きんぞく}のかぶせ{物|もの}', 'Mão thép'],
     [/^cement$/, 'Cement (glue)', 'セメント（{接着材|せっちゃくざい}）', 'Xi măng (keo dán)'],
+    [/^separator$/, 'Rubber spacers', 'ゴムのリング（すき{間|ま}づくり）', 'Vòng cao su tách kẽ'],
+    [/^sleepy_gel$/, 'Sleepy gum gel', 'ぬり{薬|ぐすり}', 'Gel làm tê nướu'],
+    [/^cotton_roll$/, 'Cotton bite roll', 'わたのロール', 'Cuộn bông cắn'],
     [/^crown$/, 'Crown', 'かぶせ{物|もの}', 'Mão răng'],
     [/^filling$/, 'Filling', '{詰|つ}め{物|もの}', 'Miếng trám'],
+    [/^(overhang|overhang_lower|overhang_upper)$/, 'Overhanging filling', '{段差|だんさ}のある{詰|つ}め{物|もの}', 'Miếng trám dư bờ'],
+    [/^(overhang_trap|overhang_trap_lower|overhang_trap_upper)$/, 'Trapped plaque under filling', '{詰|つ}め{物|もの}の{下|した}のプラーク', 'Mảng bám kẹt dưới bờ trám'],
+    [/^(calculus|calculus_lower|calculus_upper)$/, 'Tartar and plaque', '{歯石|しせき}とプラーク', 'Vôi răng và mảng bám'],
+    [/^(smoking_stain|smoking_stain_lower|smoking_stain_upper)$/, 'Tobacco stain', 'たばこの{着色|ちゃくしょく}', 'Vết ố thuốc lá'],
+    [/^pdl$/, 'Tooth ligament (PDL)', '{歯根膜|しこんまく}', 'Dây chằng nha chu'],
+    [/^(probe|probe_bands)$/, 'Periodontal probe (UNC-15)', '{歯周|ししゅう}プローブ', 'Cây đo túi nha chu'],
     [/^(plate|titanium)$/, 'Titanium plate and screws', 'チタンのプレートとネジ', 'Nẹp và vít titan'],
     [/^screw$/, 'Screws', 'ネジ', 'Vít'],
     [/^fibula$/, 'Fibula (leg bone graft)', 'ひ{骨|こつ}（すねの{骨|ほね}の{移植|いしょく}）', 'Xương mác (mảnh ghép xương cẳng chân)'],
@@ -50,8 +59,10 @@
     [/^canine$/, 'Adult canine', '{大人|おとな}の{犬歯|けんし}', 'Răng nanh vĩnh viễn'],
     [/^baby-canine$/, 'Baby canine', '{乳歯|にゅうし}の{犬歯|けんし}', 'Răng nanh sữa'],
     [/^baby-teeth$/, 'Baby teeth', '{乳歯|にゅうし}', 'Răng sữa'],
+    [/^baby_molar_1$/, 'Neighbouring baby tooth', '{隣|となり}の{乳歯|にゅうし}', 'Răng sữa bên cạnh'],
+    [/^adult_molar$/, 'Adult back tooth', '{大人|おとな}の{奥歯|おくば}', 'Răng hàm người lớn'],
     [/^premolar$/, 'Adult tooth growing below', '{下|した}で{育|そだ}つ{大人|おとな}の{歯|は}', 'Răng vĩnh viễn đang mọc bên dưới'],
-    [/^teeth$/, 'Teeth', '{歯|は}', 'Răng'],
+    [/^(teeth|teeth_upper|cementum|cementum_lower|cementum_upper|enamel_cut|dentine_cut|cementum_cut)$/, 'Teeth', '{歯|は}', 'Răng'],
     [/^pulp$/, 'Nerve (pulp)', '{歯|は}の{神経|しんけい}', 'Tủy răng (dây thần kinh)'],
     [/^sinus$/, 'Sinus', '{上顎洞|じょうがくどう}', 'Xoang'],
     [/^denture$/, 'Denture', '{入|い}れ{歯|ば}', 'Hàm giả'],
@@ -78,7 +89,7 @@
     [/^nerve$/, 'Nerves', '{神経|しんけい}', 'Dây thần kinh'],
     [/^wisdom tooth$/, 'Wisdom tooth', '{親知|おやし}らず', 'Răng khôn'],
     [/^removed-bone$/, 'Bone the surgeon removes', '{削|けず}る{骨|ほね}', 'Phần xương bác sĩ bỏ đi'],
-    [/^bone$/, 'Bone', '{骨|ほね}', 'Xương'],
+    [/^(bone|bone_upper|bone_cut)$/, 'Bone', '{骨|ほね}', 'Xương'],
   ];
   const base = (n) => (n || '').replace(/[._]\d+$/, '');
   const softKind = (n) => { const s = SOFT.find(([re]) => re.test(n)); return s ? s[1] : null; };
