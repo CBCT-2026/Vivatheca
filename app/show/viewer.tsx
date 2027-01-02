@@ -28,10 +28,11 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
   const [canFull, setCanFull] = useState(false);
   const start = Math.max(0, spec.views.findIndex((v) => v.id === initialView));
   const [index, setIndex] = useState(start);
-  const [hiddenLayers, setHiddenLayers] = useState<string[]>([]);
-  const hiddenLayersRef = useRef<string[]>([]);
-  const view = spec.views[index];
   const layers = useMemo(() => spec.layers ?? [], [spec.layers]);
+  const defaultHidden = useMemo(() => layers.filter((l) => l.defaultHidden).map((l) => l.key), [layers]);
+  const [hiddenLayers, setHiddenLayers] = useState<string[]>(defaultHidden);
+  const hiddenLayersRef = useRef<string[]>(defaultHidden);
+  const view = spec.views[index];
   const presets = useMemo(() => spec.presets ?? [], [spec.presets]);
   const [activePreset, setActivePreset] = useState<string>(presets[0]?.id ?? '');
 
@@ -126,12 +127,10 @@ export function ShowViewer({ slug, spec, pageHref, initialView }: { slug: string
     el.cameraTarget = view.target ?? spec.target ?? 'auto auto auto';
     el.fieldOfView = view.fov ?? spec.fov ?? '30deg';
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.jumpCameraToGoal?.();
-    if (hiddenLayersRef.current.length) {
-      hiddenLayersRef.current = [];
-      setHiddenLayers([]);
-      layers.forEach((layer) => layer.materials.forEach((m) => showPart(el, m, true)));
-      (view.hide ?? []).forEach((name) => showPart(el, name, false));
-    }
+    hiddenLayersRef.current = defaultHidden;
+    setHiddenLayers(defaultHidden);
+    layers.forEach((layer) => layer.materials.forEach((m) => showPart(el, m, !defaultHidden.includes(layer.key))));
+    (view.hide ?? []).forEach((name) => showPart(el, name, false));
   };
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();

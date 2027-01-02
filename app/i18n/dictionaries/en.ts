@@ -1433,6 +1433,8 @@ const en = {
     names: {
       ghost_head: 'Outer head',
       gum: 'Gums',
+      bone_overlay: 'Bone overlay',
+      'baby-teeth': 'Baby teeth',
       bone: 'Bone',
       teeth: 'Teeth',
       canine: 'Eye tooth (canine)',

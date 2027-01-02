@@ -1,0 +1,56 @@
+{
+  "image": "/images/clinical/development/opg-age-8-healthy.jpg",
+  "width": 1200,
+  "height": 623,
+  "note": "Rectangles are image pixels. Every anatomical landmark is directly visible on this public-domain panoramic radiograph of a healthy child aged 8 years 7 months (Roquex, Wikimedia Commons Pano8.png, CC0 1.0) and matches the London Atlas and mixed-dentition eruption chronology.",
+  "labels": [
+    {
+      "id": "upper-canine-13",
+      "rect": [455, 200, 65, 95],
+      "en": "Upper right adult canine (FDI 13) forming high in the upper jaw bone, beside the side front tooth root.",
+      "ja": "{上|うえ}の{右|みぎ}の{永久|えいきゅう}{犬歯|けんし}（FDI 13）。{横|よこ}の{前歯|まえば}の{根|ね}のそばで、あごの{高|たか}い{位置|いち}に{育|そだ}っています。",
+      "vi": "Răng nanh vĩnh viễn hàm trên phải (FDI 13) đang hình thành cao trong xương hàm trên, cạnh chân răng cửa bên.",
+      "source": "Visible on radiograph; canine eruption path (Ericson & Kurol 1986; Cobourne et al. 2025)"
+    },
+    {
+      "id": "first-molars",
+      "rect": [300, 235, 90, 235],
+      "en": "Right upper and lower first adult molars (6-year molars, FDI 16 and 46) already in place behind the baby teeth.",
+      "ja": "{右|みぎ}の{上下|じょうげ}の{第一|だいいち}{大臼歯|だいきゅうし}（6{歳|さい}{臼歯|きゅうし}、FDI 16・46）。{乳歯|にゅうし}のうしろにすでに{生|は}えています。",
+      "vi": "Răng cối lớn thứ nhất hàm trên và hàm dưới bên phải (răng 6 tuổi, FDI 16 và 46) đã mọc phía sau các răng sữa.",
+      "source": "Visible on radiograph; eruption timing (AlQahtani et al. 2010)"
+    },
+    {
+      "id": "leeway-premolar-45",
+      "rect": [390, 385, 70, 150],
+      "en": "Lower right second premolar (FDI 45) growing between the wider roots of the second baby molar (FDI 85), which holds extra leeway space.",
+      "ja": "{下|した}の{右|みぎ}の{第二|だいに}{小臼歯|しょうきゅうし}（FDI 45）。より{幅|はば}の{広|ひろ}い{第二|だいに}{乳臼歯|にゅうきゅうし}（FDI 85）の{根|ね}の{間|あいだ}で{育|そだ}ち、リーウェイスペースを{保|たも}っています。",
+      "vi": "Răng cối nhỏ thứ hai hàm dưới phải (FDI 45) đang lớn giữa hai chân rộng của răng cối sữa thứ hai (FDI 85), giữ khoảng dự trữ (leeway space).",
+      "source": "Visible on radiograph; leeway space of Nance (Nance 1947; Gianelly 1995)"
+    },
+    {
+      "id": "lower-canine-43",
+      "rect": [490, 425, 65, 130],
+      "en": "Lower right adult canine (FDI 43) growing deep inside the lower jaw under the baby canine.",
+      "ja": "{下|した}の{右|みぎ}の{永久|えいきゅう}{犬歯|けんし}（FDI 43）。{乳犬歯|にゅうけんし}の{下|した}で{下|した}あごの{深|ふか}い{位置|いち}に{育|そだ}っています。",
+      "vi": "Răng nanh vĩnh viễn hàm dưới phải (FDI 43) đang phát triển sâu trong xương hàm dưới bên dưới răng nanh sữa.",
+      "source": "Visible on radiograph; root development (Moorrees et al. 1963)"
+    },
+    {
+      "id": "erupted-incisors",
+      "rect": [500, 220, 185, 260],
+      "en": "Eight adult front teeth (incisors) erupted in the centre, with open root tips still finishing their growth.",
+      "ja": "{中央|ちゅうおう}に{生|は}えた8{本|ほん}の{永久|えいきゅう}{前歯|まえば}（{切歯|せっし}）。{根|ね}の{先|さき}はまだ{開|ひら}いており、{成長|せいちょう}が{続|つづ}いています。",
+      "vi": "Tám răng cửa vĩnh viễn đã mọc ở phía trước, với chóp chân răng vẫn còn mở và tiếp tục hoàn thiện.",
+      "source": "Visible on radiograph; mixed dentition incisor transition (AlQahtani et al. 2010)"
+    },
+    {
+      "id": "wisdom-crypt-48",
+      "rect": [162, 360, 72, 75],
+      "en": "Round pocket of bone (crypt) at the very back where the lower right wisdom tooth (FDI 48) is starting to form behind the 12-year molar.",
+      "ja": "いちばん{奥|おく}の{丸|まる}い{骨|ほね}の{小|ちい}さな{部屋|へや}（クリプト）。12{歳|さい}{臼歯|きゅうし}のうしろで{下|した}の{右|みぎ}の{親知|おやし}らず（FDI 48）ができはじめています。",
+      "vi": "Hốc xương tròn ở tận cùng phía sau, nơi răng khôn hàm dưới phải (FDI 48) đang bắt đầu hình thành sau răng hàm 12 tuổi.",
+      "source": "Visible on radiograph (Roquex Commons description; AlQahtani et al. 2010)"
+    }
+  ]
+}

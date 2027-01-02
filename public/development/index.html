@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-<meta name="description" content="Interactive 3D models of a child's teeth growing from age 6.5 to 12.5: baby teeth, adult teeth forming in the jaw, smooth age slider, and cut-window or see-through bone views. Free to view and 3D print.">
+<meta name="description" content="Interactive 3D models of a child's teeth growing from age 6.5 to 12.5: baby teeth, adult teeth forming in the jaw, smooth age slider, translucent bone and gums, orthodontic milestones, and free 3D print files.">
 <meta name="robots" content="noindex">
 <script>
 try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -16,13 +16,26 @@ try { if (localStorage.getItem('vivatheca-theme') === 'dark') document.documentE
 self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', location.href).href };
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/clinical-zoom.css">
 <style>
   /* Deep Studio Obsidian 3D theatre framed in Vivatheca navy chrome (scoped to /development/ so shared style.css stays intact) */
   .dev-theatre {
+    --bg: #0f172a;
+    --surface: #0f172a;
+    --surface-alt: #1e293b;
+    --card: #0f172a;
+    --text: #e2e8f0;
+    --muted: #cbd5e1;
+    --heading: #f8fafc;
+    --line: rgba(148, 163, 184, 0.28);
+    --accent: #5eead4;
+    --ar: #007f8b;
+    --ar-text: #ffffff;
     background: #001a37;
+    color: #e2e8f0;
     border-radius: 16px;
     padding: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(148, 163, 184, 0.24);
     box-shadow: 0 18px 42px rgba(0, 26, 55, 0.16);
     margin: 12px 0 0;
   }
@@ -45,27 +58,31 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #93c5fd;
+    color: #bae6fd;
     margin-right: 4px;
   }
   .dev-bone-modes button {
     min-height: 38px;
     padding: 6px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.32);
-    background: rgba(9, 11, 15, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: #0f172a;
     color: #e2e8f0;
     font: 600 13.5px/1.15 system-ui, -apple-system, sans-serif;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .dev-bone-modes button:hover {
     border-color: #38bdf8;
     color: #ffffff;
   }
   .dev-bone-modes button[aria-pressed="true"] {
-    background: #007f8b;
+    background: #006670;
     border-color: #2dd4bf;
+    color: #ffffff;
+  }
+  .dev-bone-modes button#gum-toggle[aria-pressed="true"] {
+    background: #9f1239;
+    border-color: #fda4af;
     color: #ffffff;
   }
   .dev-age-pill {
@@ -74,8 +91,8 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     gap: 6px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(9, 11, 15, 0.8);
-    border: 1px solid rgba(45, 212, 191, 0.4);
+    background: #090b0f;
+    border: 1px solid rgba(45, 212, 191, 0.45);
     color: #f8fafc;
     font: 700 15px/1.1 system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
@@ -87,7 +104,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     border-radius: 12px;
     background: #090b0f;
     --poster-color: #090b0f;
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.2);
   }
   .dev-timeline {
     display: flex;
@@ -96,17 +113,17 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     margin-top: 12px;
     padding: 10px 12px;
     border-radius: 12px;
-    background: rgba(9, 11, 15, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #090b0f;
+    border: 1px solid rgba(148, 163, 184, 0.24);
   }
   .dev-play-btn {
     flex: 0 0 auto;
     min-height: 40px;
-    min-width: 104px;
+    min-width: 112px;
     padding: 0 14px;
     border-radius: 999px;
     border: 1px solid #2dd4bf;
-    background: #007f8b;
+    background: #006670;
     color: #ffffff;
     font: 700 13.5px/1 system-ui, -apple-system, sans-serif;
     cursor: pointer;
@@ -115,7 +132,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     justify-content: center;
     gap: 6px;
   }
-  .dev-play-btn:hover { background: #0d9488; }
+  .dev-play-btn:hover { background: #007f8b; }
   .dev-play-btn[aria-pressed="true"] {
     background: #0f172a;
     border-color: #38bdf8;
@@ -133,7 +150,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     justify-content: space-between;
     font-size: 11.5px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #cbd5e1;
     font-variant-numeric: tabular-nums;
   }
   #age-slider {
@@ -148,78 +165,456 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     min-height: 44px;
     padding: 6px 2px;
     border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.26);
-    background: rgba(9, 11, 15, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #0f172a;
     color: #e2e8f0;
     font: 600 15px/1.1 system-ui, -apple-system, sans-serif;
     cursor: pointer;
   }
   .ages button:hover { border-color: #38bdf8; color: #ffffff; }
-  .ages button small { display: block; font-weight: 500; font-size: 11px; color: #94a3b8; }
+  .ages button small { display: block; font-weight: 500; font-size: 11px; color: #cbd5e1; }
   .ages button[aria-pressed="true"] {
     border-color: #2dd4bf;
     color: #ffffff;
-    background: #007f8b;
+    background: #006670;
   }
-  .ages button[aria-pressed="true"] small { color: #ccfbf1; }
+  .ages button[aria-pressed="true"] small { color: #f0fdfa; }
+
+  /* Orthodontic milestone jump strip inside the theatre */
+  .dev-milestones {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .dev-milestones-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .dev-milestones-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #bae6fd;
+  }
+  .dev-milestones-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dev-milestones-row button {
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: #090b0f;
+    color: #e2e8f0;
+    font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dev-milestones-row button .ms-age {
+    font-variant-numeric: tabular-nums;
+    color: #5eead4;
+    font-weight: 700;
+  }
+  .dev-milestones-row button:hover { border-color: #38bdf8; color: #ffffff; }
+  .dev-milestones-row button[aria-pressed="true"] {
+    background: #006670;
+    border-color: #2dd4bf;
+    color: #ffffff;
+  }
+  .dev-milestones-row button[aria-pressed="true"] .ms-age { color: #ffffff; }
+  .dev-milestone-note {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .dev-milestone-note strong { color: #ffffff; }
+  .dev-milestone-note a { color: #5eead4; font-weight: 600; }
+
   .dev-theatre .controls {
     margin: 10px 0 0;
   }
   .dev-theatre .controls button {
-    background: rgba(9, 11, 15, 0.65);
-    border-color: rgba(148, 163, 184, 0.28);
+    background: #0f172a;
+    border-color: rgba(148, 163, 184, 0.3);
     color: #e2e8f0;
   }
   .dev-theatre .controls button:hover { border-color: #38bdf8; color: #ffffff; }
   .dev-theatre .controls button[aria-pressed="true"] {
-    background: #005b66;
+    background: #006670;
     border-color: #2dd4bf;
     color: #ffffff;
   }
   .dev-theatre .legend {
     margin: 10px 0 0;
     padding-top: 8px;
-    border-top: 1px solid rgba(148, 163, 184, 0.18);
-    color: #cbd5e1;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
   }
   .dev-theatre .vt-parts,
+  .dev-theatre .vt-share,
   .dev-theatre .vt-label-sources {
-    background: rgba(9, 11, 15, 0.76);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.26);
     color: #e2e8f0;
   }
   .dev-theatre .vt-parts h2,
   .dev-theatre .vt-parts h3,
+  .dev-theatre .vt-share h2,
+  .dev-theatre .vt-share h3,
   .dev-theatre .vt-label-sources summary {
     color: #f8fafc;
   }
   .dev-theatre .vt-parts p,
+  .dev-theatre .vt-share p,
   .dev-theatre .vt-label-sources p,
   .dev-theatre .vt-label-sources li {
     color: #cbd5e1;
   }
-  .dev-theatre .vt-label-sources a {
+  .dev-theatre .vt-parts button,
+  .dev-theatre .vt-share button,
+  .dev-theatre .vt-share a.vt-linkbtn {
+    background: #090b0f;
+    border-color: rgba(148, 163, 184, 0.34);
+    color: #e2e8f0;
+  }
+  .dev-theatre .vt-parts button[aria-pressed="true"],
+  .dev-theatre .vt-share button[aria-pressed="true"] {
+    background: #006670;
+    border-color: #2dd4bf;
+    color: #ffffff;
+  }
+  .dev-theatre .vt-parts button[aria-pressed="true"] ruby,
+  .dev-theatre .vt-parts button[aria-pressed="true"] rt,
+  .dev-theatre .vt-share button[aria-pressed="true"] ruby,
+  .dev-theatre .vt-share button[aria-pressed="true"] rt {
+    color: #ffffff;
+  }
+  .dev-theatre .vt-label-sources a,
+  .dev-theatre .vt-share a {
     color: #5eead4;
   }
-  .stage { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 12px 0 0; border: 1px solid var(--line); }
+  .dev-theatre .vt-label-toggle {
+    background: #0f172a;
+    border-color: rgba(148, 163, 184, 0.38);
+    color: #f8fafc;
+  }
+  .dev-theatre .vt-share details {
+    border-color: rgba(148, 163, 184, 0.28);
+  }
+  .dev-theatre .vt-share summary {
+    color: #f8fafc;
+  }
+  .dev-theatre .vt-share pre,
+  .dev-theatre .vt-share textarea,
+  .dev-theatre .vt-share input {
+    background: #090b0f;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.34);
+  }
+
+  /* Flagship clinician quick-action strip */
+  .dev-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 0;
+  }
+  .dev-action-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--heading);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .dev-action-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .dev-action-card.is-primary {
+    background: #00244d;
+    border-color: #005b66;
+    color: #ffffff;
+  }
+  .dev-action-card.is-primary .dev-action-sub { color: #cbd5e1; }
+  .dev-action-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+  .dev-action-sub {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .stage { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 14px 0 0; border: 1px solid var(--line); }
   .stage h2 { margin: 0 0 6px; font-size: 1.15rem; }
   .stage p { margin: 0; }
+
+  /* Interactive live-synced mixed-dentition tooth map */
+  .tooth-map-section {
+    margin: 22px 0 0;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .tooth-map-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tooth-map-head h2 { margin: 0; font-size: 1.18rem; }
+  .notation-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .notation-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .notation-bar button {
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: 600 13px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+  }
+  .notation-bar button[aria-pressed="true"] {
+    background: #006670;
+    border-color: #006670;
+    color: #ffffff;
+  }
+  .tooth-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin: 6px 0 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .tm-key { display: inline-flex; align-items: center; gap: 6px; }
+  .tm-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .tm-swatch.in-mouth { background: #1d4ed8; }
+  .tm-swatch.resorbing { background: #0284c7; border: 1px dashed #38bdf8; }
+  .tm-swatch.perm-in { background: #b45309; }
+  .tm-swatch.erupting { background: #0f766e; }
+  .tm-swatch.crypt { background: #64748b; }
+  .tooth-arch-group { margin: 10px 0 0; }
+  .tooth-arch-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .tooth-row {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .tooth-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    min-height: 62px;
+    padding: 6px 4px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .tooth-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .tooth-cell[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .tooth-cell.is-empty { visibility: hidden; pointer-events: none; }
+  .tooth-cell .tc-code {
+    font-weight: 700;
+    font-size: 13.5px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .tooth-cell .tc-state {
+    font-size: 10.5px;
+    line-height: 1.15;
+    color: var(--muted);
+  }
+  .tooth-cell .tc-bar {
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+  }
+  .tooth-cell .tc-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #0f766e;
+  }
+  .tooth-cell.st-baby-in { border-color: #2563eb; }
+  .tooth-cell.st-baby-in .tc-code { color: #1d4ed8; }
+  .tooth-cell.st-baby-resorb { border-color: #0284c7; border-style: dashed; }
+  .tooth-cell.st-baby-resorb .tc-code { color: #0369a1; }
+  .tooth-cell.st-baby-shed { border-style: dotted; background: transparent; }
+  .tooth-cell.st-baby-shed .tc-code { color: var(--muted); text-decoration: line-through; }
+  .tooth-cell.st-perm-in { border-color: #d97706; }
+  .tooth-cell.st-perm-in .tc-code { color: #b45309; }
+  .tooth-cell.st-perm-erupt { border-color: #0d9488; background: rgba(13, 148, 136, 0.08); }
+  .tooth-cell.st-perm-erupt .tc-code { color: #0f766e; }
+  .tooth-cell.st-perm-crypt { border-color: var(--line); }
+  .tooth-cell.st-perm-crypt .tc-code { color: var(--heading); }
+  html[data-theme="dark"] .tooth-cell.st-baby-in .tc-code { color: #93c5fd; }
+  html[data-theme="dark"] .tooth-cell.st-baby-resorb .tc-code { color: #7dd3fc; }
+  html[data-theme="dark"] .tooth-cell.st-perm-in .tc-code { color: #fbbf24; }
+  html[data-theme="dark"] .tooth-cell.st-perm-erupt .tc-code { color: #5eead4; }
+  .tooth-detail {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .tooth-detail-copy { flex: 1 1 260px; min-width: 0; text-align: justify; hyphens: auto; }
+  .tooth-detail-jump {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #006670;
+    background: #006670;
+    color: #ffffff;
+    font: 600 13px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+  }
+  .tooth-detail-jump:hover { background: #007f8b; }
+
+  /* Orthodontic pathway cross-link grid */
+  .pathway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 0;
+  }
+  .pathway-card {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .pathway-card:hover { border-color: var(--accent); text-decoration: none; }
+  .pathway-card strong {
+    display: block;
+    color: var(--heading);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .pathway-card span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted);
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .print-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 6px;
+  }
+  .print-custom-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #006670;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+  .print-custom-btn:hover { background: #007f8b; color: #ffffff; text-decoration: none; }
+
   .dot.baby { background: #3f7de0; }
   .dot.adult { background: #e5b528; }
   .dot.bone { background: #cbb799; }
   .dot.overlay { background: rgba(203, 183, 153, 0.55); border: 1px dashed #e2e8f0; }
-  .download { display: inline-block; margin-top: 4px; }
+  .dot.gum { background: rgba(236, 128, 148, 0.85); }
+  .download { display: inline-block; margin-top: 0; }
+
+  @media (max-width: 780px) {
+    .dev-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tooth-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pathway-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 600px) {
     .dev-theatre { padding: 10px; border-radius: 12px; }
     .dev-theatre model-viewer { height: 50vh; min-height: 300px; }
     .dev-timeline { flex-wrap: wrap; gap: 8px; }
     .dev-play-btn { width: 100%; }
+    .dev-actions { grid-template-columns: 1fr; }
   }
 </style>
 <script type="module" src="vendor/model-viewer/model-viewer.min.js"></script>
 <link rel="stylesheet" href="/site-header.css">
 <!-- vt:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/development/#model","name":"Mixed dentition: development and eruption of the permanent teeth, 6.5 to 12.5 years","description":"Seven stages, one per year from 6.5 to 12.5 years, showing baby teeth (blue) being replaced by adult teeth (yellow) in the right upper and lower jaw.","url":"https://vivatheca.com/development/","image":"https://vivatheca.com/assets/renders/dental-development.webp","version":"1.0","dateModified":"2026-12-10","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Tooth Eruption","termCode":"D014078","url":"https://meshb.nlm.nih.gov/record/ui?ui=D014078","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Odontogenesis","termCode":"D009805","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009805","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Dentition, Mixed","termCode":"D003818","url":"https://meshb.nlm.nih.gov/record/ui?ui=D003818","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"deciduous tooth","identifier":"UBERON:0007115","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007115"},{"@type":"AnatomicalStructure","name":"secondary dentition","identifier":"UBERON:0007774","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007774"},{"@type":"AnatomicalStructure","name":"maxilla","identifier":"UBERON:0002397","sameAs":"http://purl.obolibrary.org/obo/UBERON_0002397"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"}],"citation":[{"@type":"CreativeWork","name":"AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.","url":"https://doi.org/10.1002/ajpa.21258"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Orthodontics and paediatric dentistry, Tooth Eruption, Odontogenesis, Dentition, Mixed"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["3DModel","LearningResource"],"@id":"https://vivatheca.com/development/#model","name":"Mixed dentition: development and eruption of the permanent teeth, 6.5 to 12.5 years","description":"Seven stages, one per year from 6.5 to 12.5 years, showing baby teeth (blue) being replaced by adult teeth (yellow) in the right upper and lower jaw.","url":"https://vivatheca.com/development/","image":"https://vivatheca.com/assets/renders/dental-development.webp","version":"2.1","dateModified":"2027-01-01","inLanguage":["en","ja","vi"],"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"publisher":{"@type":"Organization","@id":"https://vivatheca.com/#org","name":"Vivatheca","url":"https://vivatheca.com/","email":"vivatheca@gmail.com"},"learningResourceType":"3D model","educationalUse":"patient education","audience":[{"@type":"MedicalAudience","audienceType":"Clinician"},{"@type":"MedicalAudience","audienceType":"MedicalStudent"}],"about":[{"@type":"DefinedTerm","name":"Tooth Eruption","termCode":"D014078","url":"https://meshb.nlm.nih.gov/record/ui?ui=D014078","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Odontogenesis","termCode":"D009805","url":"https://meshb.nlm.nih.gov/record/ui?ui=D009805","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"DefinedTerm","name":"Dentition, Mixed","termCode":"D003818","url":"https://meshb.nlm.nih.gov/record/ui?ui=D003818","inDefinedTermSet":"https://www.nlm.nih.gov/mesh/"},{"@type":"AnatomicalStructure","name":"deciduous tooth","identifier":"UBERON:0007115","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007115"},{"@type":"AnatomicalStructure","name":"secondary dentition","identifier":"UBERON:0007774","sameAs":"http://purl.obolibrary.org/obo/UBERON_0007774"},{"@type":"AnatomicalStructure","name":"maxilla","identifier":"UBERON:0002397","sameAs":"http://purl.obolibrary.org/obo/UBERON_0002397"},{"@type":"AnatomicalStructure","name":"mandible","identifier":"UBERON:0001684","sameAs":"http://purl.obolibrary.org/obo/UBERON_0001684"}],"citation":[{"@type":"CreativeWork","name":"AlQahtani SJ, Hector MP, Liversidge HM. Brief communication: the London atlas of human tooth development and eruption. Am J Phys Anthropol. 2010;142(3):481-490.","url":"https://doi.org/10.1002/ajpa.21258"}],"creativeWorkStatus":"Not yet clinically reviewed","disambiguatingDescription":"Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body.","keywords":"Orthodontics and paediatric dentistry, Tooth Eruption, Odontogenesis, Dentition, Mixed"}</script>
 <!-- /vt:jsonld -->
 </head>
 <body>
@@ -241,10 +636,11 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 
   <div class="dev-theatre">
     <div class="dev-theatre-bar">
-      <div class="dev-bone-modes" role="group" aria-label="Bone cutaway view" data-i18n-aria="boneViewAria">
-        <span class="dev-bone-label" data-i18n="boneView">Bone view:</span>
+      <div class="dev-bone-modes" role="group" aria-label="Tissue and bone cutaway view" data-i18n-aria="boneViewAria">
+        <span class="dev-bone-label" data-i18n="boneView">Layers:</span>
         <button type="button" id="bone-window" data-bone-mode="window" aria-pressed="true" data-i18n="boneWindow">Cut window</button>
         <button type="button" id="bone-overlay" data-bone-mode="overlay" aria-pressed="false" data-i18n="boneOverlay">See-through bone overlay</button>
+        <button type="button" id="gum-toggle" aria-pressed="false" data-i18n="gumToggle">Show gums</button>
       </div>
       <div class="dev-age-pill" id="age-readout" aria-live="polite">6.5 years</div>
     </div>
@@ -252,6 +648,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     <model-viewer id="mv"
       src="models/mixed-dentition-timeline.glb"
       animation-name="DevelopmentTimeline"
+      data-vt-parts-skip="gum"
       alt="3D model of the right side of a child's upper and lower jaw, with the cheek side of the bone cut away to show baby teeth and growing adult teeth."
       camera-controls camera-orbit="-82deg 82deg auto" touch-action="pan-y" interaction-prompt="none"
       shadow-intensity="0" exposure="1.08" loading="eager">
@@ -281,6 +678,20 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
       <button type="button" data-age="12.5" aria-pressed="false">12<small data-i18n="years">years</small></button>
     </div>
 
+    <div class="dev-milestones" role="group" aria-label="Orthodontic checkpoints" data-i18n-aria="milestonesAria">
+      <div class="dev-milestones-head">
+        <span class="dev-milestones-title" data-i18n="milestonesTitle">Key checkpoints</span>
+      </div>
+      <div class="dev-milestones-row" id="milestone-buttons">
+        <button type="button" data-milestone="m1" data-milestone-age="6.5" aria-pressed="true"><span class="ms-age">6.5</span> <span data-i18n="msM1">First molars</span></button>
+        <button type="button" data-milestone="check" data-milestone-age="8.0" aria-pressed="false"><span class="ms-age">8.0</span> <span data-i18n="msCheck">Front teeth &amp; check</span></button>
+        <button type="button" data-milestone="canine" data-milestone-age="9.5" aria-pressed="false"><span class="ms-age">9.5</span> <span data-i18n="msCanine">Upper eye tooth</span></button>
+        <button type="button" data-milestone="leeway" data-milestone-age="11.0" aria-pressed="false"><span class="ms-age">11.0</span> <span data-i18n="msLeeway">Leeway space</span></button>
+        <button type="button" data-milestone="m2" data-milestone-age="12.5" aria-pressed="false"><span class="ms-age">12.5</span> <span data-i18n="msM2">12-year molars</span></button>
+      </div>
+      <div class="dev-milestone-note pitk-skip" id="milestone-note" aria-live="polite"></div>
+    </div>
+
     <div class="controls" role="group" aria-label="Model controls" data-i18n-aria="controls">
       <button type="button" data-orbit="-82deg 82deg auto" aria-pressed="true" data-i18n="cheek">Cheek side</button>
       <button type="button" data-orbit="-42deg 78deg auto" aria-pressed="false" data-i18n="oblique">3/4 view</button>
@@ -295,11 +706,53 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
       <li><span class="dot adult"></span><span data-i18n="adult">Adult teeth</span></li>
       <li><span class="dot bone"></span><span data-i18n="bone">Bone</span></li>
       <li><span class="dot overlay"></span><span data-i18n="boneOverlayLegend">Outer bone contour overlay</span></li>
+      <li><span class="dot gum"></span><span data-i18n="gumLegend">Gums (see-through)</span></li>
     </ul>
   </div>
 
+  <nav class="dev-actions" aria-label="Use this model in clinic" data-i18n-aria="actionsAria">
+    <a class="dev-action-card is-primary" href="/show?model=dental-development">
+      <span class="dev-action-title" data-i18n="actShowTitle">Show to a patient</span>
+      <span class="dev-action-sub" data-i18n="actShowSub">Full screen, draw pen, visit pack</span>
+    </a>
+    <a class="dev-action-card" href="/print?model=dental-development">
+      <span class="dev-action-title" data-i18n="actPrintTitle">Customise 3D print</span>
+      <span class="dev-action-sub" data-i18n="actPrintSub">Multi-colour 3MF, base, label</span>
+    </a>
+    <a class="dev-action-card" href="/templates#dental-development">
+      <span class="dev-action-title" data-i18n="actSlideTitle">Slides &amp; handouts</span>
+      <span class="dev-action-sub" data-i18n="actSlideSub">Editable PowerPoint files</span>
+    </a>
+    <a class="dev-action-card" href="/create?model=dental-development">
+      <span class="dev-action-title" data-i18n="actLeafletTitle">Patient leaflet</span>
+      <span class="dev-action-sub" data-i18n="actLeafletSub">Draft a take-home sheet</span>
+    </a>
+  </nav>
+
   <section class="stage" id="stage" aria-live="polite"></section>
   <p class="small" data-i18n="stageSources">Ages and order of eruption for each stage: London Atlas, ADA and AAPD charts.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup> Root formation: Moorrees et al.<sup class="cite"><a href="#ref-3">3</a></sup></p>
+
+  <section class="tooth-map-section pitk-skip" id="tooth-map" aria-labelledby="tooth-map-h">
+    <div class="tooth-map-head">
+      <h2 id="tooth-map-h" data-i18n="toothMapH">Live tooth chart (right upper and lower jaw)</h2>
+      <div class="notation-bar" role="group" aria-label="Tooth numbering system" data-i18n-aria="notationAria">
+        <span class="notation-label" data-i18n="notationLabel">Numbering:</span>
+        <button type="button" data-notation="fdi" aria-pressed="true">FDI</button>
+        <button type="button" data-notation="universal" aria-pressed="false" data-i18n="notUniversal">Universal</button>
+        <button type="button" data-notation="palmer" aria-pressed="false" data-i18n="notPalmer">Palmer</button>
+      </div>
+    </div>
+    <p class="small" data-i18n="toothMapIntro">Updates live as you move the age slider. Click any tooth to see its typical eruption age and root growth, or jump the 3D model straight to it.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-3">3</a></sup><sup class="cite"><a href="#ref-4">4</a></sup></p>
+    <div class="tooth-map-legend" aria-hidden="true">
+      <span class="tm-key"><span class="tm-swatch in-mouth"></span><span data-i18n="tmBabyIn">Baby in mouth</span></span>
+      <span class="tm-key"><span class="tm-swatch resorbing"></span><span data-i18n="tmBabyResorb">Baby root melting</span></span>
+      <span class="tm-key"><span class="tm-swatch perm-in"></span><span data-i18n="tmPermIn">Adult in mouth</span></span>
+      <span class="tm-key"><span class="tm-swatch erupting"></span><span data-i18n="tmPermErupt">Coming through</span></span>
+      <span class="tm-key"><span class="tm-swatch crypt"></span><span data-i18n="tmPermCrypt">Growing in bone</span></span>
+    </div>
+    <div id="tooth-map-grid"></div>
+    <div class="tooth-detail" id="tooth-detail" aria-live="polite"></div>
+  </section>
 
   <section class="vt-video" id="video" data-video="dental-development"></section>
 
@@ -309,7 +762,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 
   <section>
     <h2 data-i18n="showsH">What the model shows</h2>
-    <p data-i18n="shows1">The model shows the right side of the upper and lower jaw. Baby teeth are blue, adult teeth are gold, and jaw bone is cream. Choose <b>Cut window</b> to open a clear view deep inside the jaw, or <b>See-through bone overlay</b> to show the natural outer shape of the bone over the growing teeth. Tap <b>See-through all bone</b> to view every root at once.</p>
+    <p data-i18n="shows1">The model shows the right side of the upper and lower jaw. Baby teeth are blue, adult teeth are gold, and jaw bone is cream. Choose <b>Cut window</b> to open a clear view deep inside the jaw, or <b>See-through bone overlay</b> to show the natural outer shape of the bone over the growing teeth. Turn on <b>Show gums</b> to see the gum line around the necks of the teeth, or tap <b>See-through all bone</b> to view every root at once.</p>
     <p data-i18n="shows2">Drag the age slider, tap <b>Play growth</b>, or pick an age button to watch the jaws grow and teeth come through from 6.5 to 12.5 years. The ages are averages from large studies of how teeth grow.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-2">2</a></sup></p>
   </section>
 
@@ -322,14 +775,14 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 
   <section id="clinical-images">
     <h2 data-i18n="clinH">What this looks like on a real X-ray</h2>
-    <p class="clinical-note" data-i18n="clinNote">Dentists see growing teeth on one large X-ray of all the teeth and both jaws. These two are from real people. Their authors released them into the public domain; the licence is not the model licence.</p>
+    <p class="clinical-note" data-i18n="clinNote">Dentists see growing teeth on one large X-ray of all the teeth and both jaws. Tap <b>Explore with labels</b> under either X-ray to zoom in and highlight key growing teeth. These two are from real people. Their authors released them into the public domain; the licence is not the model licence.</p>
     <figure class="clin-fig" id="img-1">
-      <img src="/images/clinical/development/opg-age-8-healthy.jpg" width="1200" height="623" loading="lazy" alt="Panoramic X-ray of an 8-year-old. Baby teeth are in the mouth and many adult teeth are growing inside the jaws below and above them.">
+      <img src="/images/clinical/development/opg-age-8-healthy.jpg" data-labels="/images/clinical/development/opg-age-8-healthy.labels.json" width="1200" height="623" loading="lazy" alt="Panoramic X-ray of an 8-year-old. Baby teeth are in the mouth and many adult teeth are growing inside the jaws below and above them.">
       <figcaption><span data-i18n="clin1"><b>Image 1. Age 8 years 7 months.</b> A mix of baby teeth and adult teeth. You can see adult teeth growing inside the jaw under the baby teeth, as in the 8 and 9 year models. Its author describes it as a healthy child with no missing teeth. The round shapes at the very back are wisdom teeth starting to form.</span>
         <span class="credit">Roquex, own work. <a href="https://commons.wikimedia.org/wiki/File:Pano8.png">Wikimedia Commons: Pano8.png</a>. Licence: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> (public domain). Changes: resized.</span></figcaption>
     </figure>
     <figure class="clin-fig" id="img-2">
-      <img src="/images/clinical/development/opg-age-19-healthy.jpg" width="1200" height="621" loading="lazy" alt="Panoramic X-ray of a 19-year-old with a full set of adult teeth, including all four wisdom teeth.">
+      <img src="/images/clinical/development/opg-age-19-healthy.jpg" data-labels="/images/clinical/development/opg-age-19-healthy.labels.json" width="1200" height="621" loading="lazy" alt="Panoramic X-ray of a 19-year-old with a full set of adult teeth, including all four wisdom teeth.">
       <figcaption><span data-i18n="clin2"><b>Image 2. Age 19, for comparison.</b> All the baby teeth have gone and every adult tooth is in place, including the wisdom teeth at the back. (The thin bright lines behind the front teeth are retainers from braces.)</span>
         <span class="credit">Roquex, own work. <a href="https://commons.wikimedia.org/wiki/File:Idealpano.png">Wikimedia Commons: Idealpano.png</a>. Licence: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> (public domain). Changes: resized.</span></figcaption>
     </figure>
@@ -345,18 +798,44 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
     <p data-i18n="ask4">The first point is a sign that teeth are late coming through, from a review of late teeth.<sup class="cite"><a href="#ref-7">7</a></sup> The other points are general advice to see a dentist, not findings from a specific study. Your dentist can take an X-ray to see the growing teeth, as this model does.</p>
   </section>
 
+  <section id="ortho-pathway">
+    <h2 data-i18n="pathwayH">More models for growing teeth and jaws</h2>
+    <p data-i18n="pathwayIntro">Use these paired models to show what can happen when teeth run out of room or grow off track.</p>
+    <div class="pathway-grid">
+      <a class="pathway-card" href="/ectopic-canine/">
+        <strong data-i18n="pwCanineT" data-justify-skip>Eye tooth off track</strong>
+        <span data-i18n="pwCanineD">When the upper adult eye tooth grows towards the roof of the mouth around ages 9 to 11.</span>
+      </a>
+      <a class="pathway-card" href="/models/alveolar-bone-graft">
+        <strong data-i18n="pwAbgT" data-justify-skip>Bone graft for a cleft in the upper jaw</strong>
+        <span data-i18n="pwAbgD">Adding bone to the gap in the upper jaw before the adult eye tooth comes down.</span>
+      </a>
+      <a class="pathway-card" href="/orthognathic/">
+        <strong data-i18n="pwOrthoT" data-justify-skip>Jaw surgery for bite mismatch</strong>
+        <span data-i18n="pwOrthoD">Moving the upper and lower jaws into line once a young person stops growing.</span>
+      </a>
+      <a class="pathway-card" href="/models/impacted-wisdom-tooth">
+        <strong data-i18n="pwWisdomT" data-justify-skip>Stuck lower wisdom tooth</strong>
+        <span data-i18n="pwWisdomD">When the last back tooth runs out of room in the late teens.</span>
+      </a>
+    </div>
+  </section>
+
   <section>
     <h2 data-i18n="printH">3D printing</h2>
-    <p><a class="download" id="download" href="downloads/vivatheca-dental-development-age-6-5-1.5x.zip">Download 3D print files</a></p>
-    <p class="small" data-i18n="print1">Each download has the upper and lower jaw as separate STL parts: bone, adult teeth and baby teeth, so you can print them in different colours. Size: 1.5 times life size, because a child's teeth are small. The parts overlap; load them as one object in your slicer. Life-size (1.0x) files are available on request.</p>
+    <div class="print-cta-row">
+      <a class="print-custom-btn" href="/print?model=dental-development" data-i18n="printCustomBtn" data-justify-skip>Open in 3D print customiser (3MF / STL)</a>
+      <a class="download" id="download" href="downloads/vivatheca-dental-development-age-6-5-1.5x.zip" data-justify-skip>Download 3D print files</a>
+    </div>
+    <p class="small" data-i18n="print1">Each download has the sculpted upper and lower jaw as separate STL parts: bone, adult teeth and baby teeth, so you can print them in different colours. Size: 1.5 times life size, because a child's teeth are small. The parts overlap; load them as one object in your slicer. Life-size (1.0x) files are available on request.</p>
   </section>
 
   <section class="disclaimer">
     <h2 data-i18n="aboutH">About this model</h2>
     <p data-i18n="about1"><strong>Not yet clinically reviewed.</strong> Educational model only. It shows typical anatomy or disease, not any real patient, and is simplified and may contain errors. Not for diagnosis, treatment planning, surgical guides or use in or on the body. It does not replace advice from your dentist. <a href="/disclaimer">Full disclaimer</a></p>
     <p class="small" data-i18n="about2">Prototype. Tooth timings are typical ages, checked against the American Dental Association and AAPD eruption charts and the London Atlas.<sup class="cite"><a href="#ref-4">4</a></sup><sup class="cite"><a href="#ref-5">5</a></sup><sup class="cite"><a href="#ref-1">1</a></sup> The baby teeth are made by resizing adult tooth shapes to typical baby tooth widths and lengths, with gently flared primary molar roots.<sup class="cite"><a href="#ref-8">8</a></sup> Their crown and root shapes are therefore simplified rather than exact baby tooth scans. A growing jaw is shown by shrinking the back of an adult jaw to the average child size for each age, from the University of Michigan growth study.<sup class="cite"><a href="#ref-10">10</a></sup><sup class="cite"><a href="#ref-11">11</a></sup> The upright back part of the jaw (the ramus) is 76% of adult height in the 6-year model and 89% in the 12-year model; the jaw body is 80% and 94% of adult length (boys and girls averaged). The ramus grows later than the jaw body, with a growth spurt at puberty.<sup class="cite"><a href="#ref-9">9</a></sup> The missing length is taken from behind the first molar, where the space for the back molars keeps growing through childhood.<sup class="cite"><a href="#ref-12">12</a></sup> The upper jaw behind the first molar is shortened by the same amount, which is our estimate. This is a simplification: the rest of the jaw keeps its adult shape, and the averages come from 2D X-rays of American children from the 1950s to 1970s. Colours (baby teeth blue, adult teeth yellow-gold) follow the Schour and Massler chart.<sup class="cite"><a href="#ref-2">2</a></sup> Adult and baby teeth are in their typical places; real teeth vary in position and angle.</p>
-    <p class="small" data-i18n="about3">Growing adult teeth stay inside the jaw until they come through. Before its root starts to form, each adult tooth grows in its own pocket of bone (a crypt); it starts moving towards the gum as its root grows.<sup class="cite"><a href="#ref-13">13</a></sup> Front teeth and premolars grow on the tongue side of, and under or between the roots of, the baby teeth they replace.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-14">14</a></sup> A tooth breaks through the bone about a year before it comes through the gum.<sup class="cite"><a href="#ref-1">1</a></sup> When it comes through the gum, its tip is about 2.7 mm above the bone, the normal height of the gum attached above the bone.<sup class="cite"><a href="#ref-15">15</a></sup> A sculpted buccal window opens the outer cortical bone while keeping the lower jaw border, ramus and palate intact, and the matching cut-away bone plate can be overlaid as a see-through shell to show the natural outer contour.<sup class="cite"><a href="#ref-16">16</a></sup><sup class="cite"><a href="#ref-17">17</a></sup> After it comes through the gum, a tooth takes on average 15 months to reach the biting level for a first molar and 27.5 months for a second molar.<sup class="cite"><a href="#ref-18">18</a></sup> We found no study that gives this time for the other teeth, so they use the first molar figure. The depth of every tooth at every age is listed in <a href="https://github.com/CBCT-2026/Vivatheca/blob/main/tools/development/tooth-positions.txt">tooth-positions.txt</a>.</p>
-    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: high-resolution mandible, maxilla and permanent teeth extracted, sculpted with a buccal window and matching translucent outer bone overlay, resized and animated across ages 6.5 to 12.5. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="small" data-i18n="about3">Growing adult teeth stay inside the jaw until they come through. Before its root starts to form, each adult tooth grows in its own pocket of bone (a crypt); it starts moving towards the gum as its root grows.<sup class="cite"><a href="#ref-13">13</a></sup> Front teeth and premolars grow on the tongue side of, and under or between the roots of, the baby teeth they replace.<sup class="cite"><a href="#ref-2">2</a></sup><sup class="cite"><a href="#ref-14">14</a></sup> A tooth breaks through the bone about a year before it comes through the gum.<sup class="cite"><a href="#ref-1">1</a></sup> When it comes through the gum, its tip is about 2.7 mm above the bone, the normal height of the gum attached above the bone.<sup class="cite"><a href="#ref-15">15</a></sup> A sculpted buccal window opens the outer cortical bone while keeping the lower jaw border, ramus and palate intact, and the matching cut-away bone plate and translucent gingival collar can be toggled over the ridge to show the natural outer contour.<sup class="cite"><a href="#ref-16">16</a></sup><sup class="cite"><a href="#ref-17">17</a></sup> After it comes through the gum, a tooth takes on average 15 months to reach the biting level for a first molar and 27.5 months for a second molar.<sup class="cite"><a href="#ref-18">18</a></sup> We found no study that gives this time for the other teeth, so they use the first molar figure. Clinical milestone notes on leeway space (~0.9 mm per side in the upper arch and ~1.7 mm per side in the lower arch) and upper canine supervision follow Nance, Gianelly, Ericson and Kurol, and Cobourne et al.<sup class="cite"><a href="#ref-16">16</a></sup><sup class="cite"><a href="#ref-19">19</a></sup><sup class="cite"><a href="#ref-20">20</a></sup><sup class="cite"><a href="#ref-21">21</a></sup> The depth of every tooth at every age is listed in <a href="https://github.com/CBCT-2026/Vivatheca/blob/main/tools/development/tooth-positions.txt">tooth-positions.txt</a>.</p>
+    <p class="small credit" data-i18n="credit">3D model: made by Vivatheca from Z-Anatomy (the libre 3D atlas of anatomy, CC BY-SA 4.0), which uses BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 Japan). Changed: high-resolution mandible, maxilla and permanent teeth extracted, sculpted with a buccal window, matching translucent outer bone overlay and gingival collar, resized and animated across ages 6.5 to 12.5. This model is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
   </section>
 
   <section class="refs">
@@ -381,11 +860,14 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
       <li id="ref-16">Ericson S, Kurol J. Longitudinal study and analysis of clinical supervision of maxillary canine eruption. Community Dent Oral Epidemiol. 1986;14(3):172-176. <a href="https://doi.org/10.1111/j.1600-0528.1986.tb01526.x">doi.org/10.1111/j.1600-0528.1986.tb01526.x</a></li>
       <li id="ref-17">Bhattad MS, Baliga S, Vibhute P. A digital volumetric tomography (DVT) study in the mandibular molar region for miniscrew placement during mixed dentition. Dental Press J Orthod. 2015;20(2):55-60. <a href="https://doi.org/10.1590/2176-9451.20.2.055-060.oar">doi.org/10.1590/2176-9451.20.2.055-060.oar</a></li>
       <li id="ref-18">Ekstrand KR, Christiansen J, Christiansen ME. Time and duration of eruption of first and second permanent molars: a longitudinal investigation. Community Dent Oral Epidemiol. 2003;31(5):344-350. <a href="https://doi.org/10.1034/j.1600-0528.2003.00016.x">doi.org/10.1034/j.1600-0528.2003.00016.x</a></li>
+      <li id="ref-19">Nance HN. The limitations of orthodontic treatment. Am J Orthod Oral Surg. 1947;33(4):177-223. <a href="https://doi.org/10.1016/0096-6347(47)90051-3">doi.org/10.1016/0096-6347(47)90051-3</a></li>
+      <li id="ref-20">Gianelly AA. Leeway space and the resolution of crowding in the mixed dentition. Semin Orthod. 1995;1(3):188-194. <a href="https://doi.org/10.1016/S1073-8746(95)80022-0">doi.org/10.1016/S1073-8746(95)80022-0</a></li>
+      <li id="ref-21">Cobourne MT, Seehra J, Papageorgiou SN. The palatal displaced maxillary canine: early diagnosis and interceptive correction - a guideline for the general dental practitioner. Br Dent J. 2025;239(7):463-470. <a href="https://doi.org/10.1038/s41415-025-8892-z">doi.org/10.1038/s41415-025-8892-z</a></li>
     </ol>
   </details>
   </section>
 
-  <p class="small" data-i18n="version">Version 1.0, 10 December 2026.</p>
+  <p class="small" data-i18n="version">Version 2.1, 1 January 2027.</p>
 </main>
 <!-- CONTACT: copy of app/contact.ts. When the Instagram/X handles are known, turn the
      Instagram / X buttons (no destination yet) into links: add href. -->
@@ -403,6 +885,7 @@ self.ModelViewerElement = { dracoDecoderLocation: new URL('vendor/draco/', locat
 <script src="i18n.js"></script>
 <script src="theme.js"></script>
 <script src="viewer.js"></script>
+<script src="/clinical-zoom.js"></script>
 <script src="/contact.js"></script>
 <script src="/model-page.js"></script>
 <script src="/fullscreen.js"></script>

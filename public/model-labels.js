@@ -165,6 +165,7 @@
     reconPlate: T(['Locking reconstruction plate (2.4 mm)', '{再建|さいけん}プレート（2.4 mm）', 'Nẹp tái tạo khóa (2,4 mm)'], ['Strong bar spanning the bone pieces', 'あごと{移植|いしょく}の{骨|ほね}を{支|ささ}える{太|ふと}い{板|いた}', 'Thanh nẹp dày giữ các đoạn xương ghép'], ['champy', 'mesh']),
     scm: T(['Sternocleidomastoid muscle', '{胸鎖乳突筋|きょうさにゅうとつきん}', 'Cơ ức đòn chũm'], ['Main muscle on the side of the neck', '{首|くび}の{横|よこ}にある{大|おお}きな{筋肉|きんにく}', 'Cơ lớn ở mặt bên cổ'], ['ta2', 'robbins']),
     submandGland: T(['Submandibular gland', '{顎下腺|がっかせん}', 'Tuyến dưới hàm'], ['Salivary gland under the lower jaw', '{下|した}あごの{下|した}にあるだ{液|えき}{腺|せん}', 'Tuyến nước bọt nằm dưới hàm dưới'], ['ta2', 'robbins']),
+    m1Perm: T(['Mandibular first permanent molar', '{下顎|かがく}{第一大臼歯|だいいちだいきゅうし}', 'Răng cối lớn thứ nhất vĩnh viễn hàm dưới'], ['6-year molar behind the baby teeth', '{乳歯|にゅうし}のうしろに{生|は}える6{歳|さい}{臼歯|きゅうし}', 'Răng hàm 6 tuổi mọc phía sau răng sữa'], ['ta2', 'taj', 'alq']),
   };
 
   // ---- Which parts get a label, by GLB path (node or material name -> term). Order = priority when labels overlap.
@@ -180,7 +181,8 @@
     [/^\/models\/impacted-molar\.glb$/, { 'wisdom tooth': 'm3Impacted', nerve: 'ian', 'mandible left': 'mandible', teeth: 'teethLower' }],
     [/^\/models\/wisdom-tooth-normal\.glb$/, { 'wisdom tooth (erupted)': 'm3Erupted', nerve: 'ian', 'mandible left': 'mandible', teeth: 'teethLower' }],
     [/^\/models\/averaged-jaw\//, { mandible: 'mandible', teeth_lower: 'teethLower' }],
-    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'lower-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'lower-adult-teeth': 'permDev', 'baby-teeth': 'deciduous', teeth: 'permDev', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
+    [/^\/development\/models\/mixed-dentition-timeline/, { upper_perm_C_crown: 'canineMax', lower_perm_M1_crown: 'm1Perm', lower_perm_PM2_crown: 'pm2', lower_baby_m2_crown: 'e85', 'upper-gum': 'gingiva', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
+    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'lower-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'lower-adult-teeth': 'permDev', 'baby-teeth': 'deciduous', teeth: 'permDev', 'upper-gum': 'gingiva', 'lower-gum': 'gingiva', gum: 'gingiva', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
     [/^\/periodontitis\//, { lost: 'boneLoss', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\/models\/abscess/, { lesion: 'abscess', tract: 'sinusTract', pulp: 'necrosis', decay: 'caries', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\//, { pulp: 'pulp', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
@@ -340,7 +342,7 @@
     if (block) { block.insertAdjacentElement('afterend', sourcesBox); paintSources(); return; }
     let after = viewer.matches('model-viewer') && /^(DIV|SECTION)$/.test(viewer.parentElement.tagName) && viewer.parentElement.children.length <= 4 && !viewer.parentElement.matches('main, article, .wrap, .container') ? viewer.parentElement : viewer;
     let next = after.nextElementSibling;
-    while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .vt-parts, .vt-share') || next.getAttribute('role') === 'group')) { after = next; next = next.nextElementSibling; }
+    while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map, .vt-parts, .vt-share') || next.getAttribute('role') === 'group')) { after = next; next = next.nextElementSibling; }
     after.insertAdjacentElement('afterend', sourcesBox);
     paintSources();
   }

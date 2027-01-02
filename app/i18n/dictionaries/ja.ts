@@ -1434,7 +1434,9 @@ const ja: Dictionary = {
     all: 'すべて{表示|ひょうじ}',
     names: {
       ghost_head: 'Outer head',
-      gum: 'Gums',
+      gum: '{歯|は}ぐき',
+      bone_overlay: '{骨|ほね}オーバーレイ',
+      'baby-teeth': '{乳歯|にゅうし}',
       bone: '{骨|ほね}',
       teeth: '{歯|は}',
       canine: '{犬歯|けんし}',
