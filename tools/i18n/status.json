@@ -142,12 +142,12 @@
    "page": "development",
    "tracked": true,
    "file": "i18n.js",
-   "needed": 84,
+   "needed": 76,
    "missing": [],
    "byStatus": {
     "reviewed": 0,
     "changed": 0,
-    "unreviewed": 84
+    "unreviewed": 76
    }
   },
   {

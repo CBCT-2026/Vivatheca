@@ -104,6 +104,14 @@
 
   // Where the panel goes: after the viewer's own button groups, so the page's main choices stay first.
   function place(viewer, panel) {
+    const frame = viewer.closest('.dev-theatre');
+    if (frame) {
+      let after = frame;
+      let next = after.nextElementSibling;
+      while (next && next.matches('.stage, p.small')) { after = next; next = next.nextElementSibling; }
+      after.insertAdjacentElement('afterend', panel);
+      return;
+    }
     let after = viewer;
     let next = viewer.nextElementSibling;
     while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map') || next.getAttribute('role') === 'group')) {

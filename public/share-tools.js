@@ -557,8 +557,15 @@
     const parts = doc.querySelector('.vt-parts');
     let after = parts && parts.isConnected ? parts : view.el;
     if (after === view.el) {
-      let next = after.nextElementSibling;
-      while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map') || next.getAttribute('role') === 'group')) { after = next; next = next.nextElementSibling; }
+      const frame = view.el.closest('.dev-theatre');
+      if (frame) {
+        after = frame;
+        let next = after.nextElementSibling;
+        while (next && next.matches('.stage, p.small')) { after = next; next = next.nextElementSibling; }
+      } else {
+        let next = after.nextElementSibling;
+        while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map') || next.getAttribute('role') === 'group')) { after = next; next = next.nextElementSibling; }
+      }
     }
     after.insertAdjacentElement('afterend', panel);
   }

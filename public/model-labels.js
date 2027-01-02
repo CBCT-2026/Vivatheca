@@ -182,7 +182,7 @@
     [/^\/models\/wisdom-tooth-normal\.glb$/, { 'wisdom tooth (erupted)': 'm3Erupted', nerve: 'ian', 'mandible left': 'mandible', teeth: 'teethLower' }],
     [/^\/models\/averaged-jaw\//, { mandible: 'mandible', teeth_lower: 'teethLower' }],
     [/^\/development\/models\/mixed-dentition-timeline/, { upper_perm_C_crown: 'canineMax', lower_perm_M1_crown: 'm1Perm', lower_perm_PM2_crown: 'pm2', lower_baby_m2_crown: 'e85', 'upper-gum': 'gingiva', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
-    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'lower-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'lower-adult-teeth': 'permDev', 'baby-teeth': 'deciduous', teeth: 'permDev', 'upper-gum': 'gingiva', 'lower-gum': 'gingiva', gum: 'gingiva', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
+    [/^\/development\//, { 'upper-baby-teeth': 'deciduous', 'upper-adult-teeth': 'permDev', 'upper-gum': 'gingiva', 'upper-bone': 'maxilla', 'lower-bone': 'mandible' }],
     [/^\/periodontitis\//, { lost: 'boneLoss', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\/models\/abscess/, { lesion: 'abscess', tract: 'sinusTract', pulp: 'necrosis', decay: 'caries', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
     [/^\/endodontic\//, { pulp: 'pulp', gum: 'gingiva', bone: 'alveolar', teeth: 'teethLower' }],
@@ -340,6 +340,15 @@
     // App pages: after the whole viewer block (the compare panel or the model stage), outside its dark frame.
     const block = viewer.closest('.compare, .model-experience');
     if (block) { block.insertAdjacentElement('afterend', sourcesBox); paintSources(); return; }
+    const theatre = viewer.closest('.dev-theatre');
+    if (theatre) {
+      let after = theatre;
+      let next = after.nextElementSibling;
+      while (next && next.matches('.stage, p.small, .vt-parts, .vt-share')) { after = next; next = next.nextElementSibling; }
+      after.insertAdjacentElement('afterend', sourcesBox);
+      paintSources();
+      return;
+    }
     let after = viewer.matches('model-viewer') && /^(DIV|SECTION)$/.test(viewer.parentElement.tagName) && viewer.parentElement.children.length <= 4 && !viewer.parentElement.matches('main, article, .wrap, .container') ? viewer.parentElement : viewer;
     let next = after.nextElementSibling;
     while (next && (next.matches('.controls, .stages, .choose, .ages, .phase, .stages-head, p.small, p.status, .legend, #legend, .hint, .dev-timeline, .dev-milestones, .dev-tooth-map, .vt-parts, .vt-share') || next.getAttribute('role') === 'group')) { after = next; next = next.nextElementSibling; }

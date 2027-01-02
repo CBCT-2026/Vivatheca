@@ -270,6 +270,7 @@ function renderToothMap() {
   toothMapGrid.innerHTML =
     '<div class="tooth-arch-group"><div class="tooth-arch-title" data-justify-skip>' + tr('tmUpperPerm', 'Upper jaw — adult teeth (front to back)') + '</div>' + makeRow('upper', 'perm') +
     '<div class="tooth-arch-title" data-justify-skip>' + tr('tmUpperBaby', 'Upper jaw — baby teeth') + '</div>' + makeRow('upper', 'prim') + '</div>' +
+    '<div class="tooth-occlusal-line" aria-hidden="true"></div>' +
     '<div class="tooth-arch-group"><div class="tooth-arch-title" data-justify-skip>' + tr('tmLowerBaby', 'Lower jaw — baby teeth') + '</div>' + makeRow('lower', 'prim') +
     '<div class="tooth-arch-title" data-justify-skip>' + tr('tmLowerPerm', 'Lower jaw — adult teeth (front to back)') + '</div>' + makeRow('lower', 'perm') + '</div>';
 
@@ -343,13 +344,17 @@ function setBoneMode(mode) {
   applyBoneMaterials();
 }
 
+const ICON_PLAY = '<svg class="dev-btn-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor"/></svg>';
+const ICON_PAUSE = '<svg class="dev-btn-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.75" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.75" fill="currentColor"/></svg>';
+
 function setPlaying(next) {
   playing = Boolean(next);
   if (playBtn) {
     playBtn.setAttribute('aria-pressed', String(playing));
     const key = playing ? 'pauseGrowth' : 'playGrowth';
     const trText = I18N.text(key);
-    playBtn.innerHTML = trText ? I18N.ruby(trText) : (playing ? '&#10074;&#10074; Pause' : '&#9654; Play growth');
+    const label = trText ? I18N.ruby(trText) : (playing ? 'Pause' : 'Play growth');
+    playBtn.innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + '<span>' + label + '</span>';
   }
   if (!playing) {
     if (rafId) cancelAnimationFrame(rafId);
